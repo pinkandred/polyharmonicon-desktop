@@ -1,0 +1,284 @@
+##### FOLLOW LAB: production SNAP / TRANSPOSE (real noteFreqFollow) vs lab proposals #####
+SNAP in production flips an unseeded coin on equidistant notes: the shown line is the modal result; 'amb' = share of notes whose result varies run to run.
+
+--- pop I-V-vi-IV × arp up ---
+  OFF (source) C3 E3 G3 E3 C3 E3 G3 E3 C3 E3 G3 E3 C3 E3 G3 E3
+               step 3.5  leaps>5th 0%  repeats 0%  contour 100%  chord-tone 56%  clash 19%  dev(max) 0
+  SNAP         C3 E3 G3 E3 B2 D3 G3 D3 C3 E3 A3 E3 C3 F3 F3 F3
+               step 3.5  leaps>5th 0%  repeats 13%  contour 87%  chord-tone 100%  clash 0%  dev(max) 2  amb 6%
+  TRANSPOSE    C3 E3 G3 E3 G3 B3 D4 B3 A3 C4 E4 C4 F3 A3 C4 A3
+               step 3.5  leaps>5th 0%  repeats 0%  contour 93%  chord-tone 100%  clash 0%  dev(max) 9
+  SNAP-DET*    C3 E3 G3 E3 B2 D3 G3 D3 C3 E3 A3 E3 C3 F3 A3 F3
+               step 4.1  leaps>5th 0%  repeats 0%  contour 100%  chord-tone 100%  clash 0%  dev(max) 2
+  SNAP-PASS*   C3 E3 G3 E3 B2 D3 G3 D3 C3 E3 A3 E3 C3 F3 A3 F3
+               step 4.1  leaps>5th 0%  repeats 0%  contour 100%  chord-tone 100%  clash 0%  dev(max) 2
+  TRANS-FOLD*  C3 E3 G3 E3 G2 B2 D3 B2 A2 C3 E3 C3 F3 A3 C4 A3
+               step 3.8  leaps>5th 7%  repeats 0%  contour 93%  chord-tone 100%  clash 0%  dev(max) 5
+--- pop I-V-vi-IV × melody ---
+  OFF (source) G3 A3 G3 F3 E3 D3 E3 C3 G3 A3 G3 F3 E3 D3 E3 C3 G3 A3 G3 F3 E3 D3 E3 C3 G3 A3 G3 F3 E3 D3 E3 C3
+               step 2.6  leaps>5th 0%  repeats 0%  contour 100%  chord-tone 47%  clash 16%  dev(max) 0
+  SNAP         G3 G3 G3 E3 E3 E3 E3 C3 G3 G3 G3 G3 D3 D3 D3 B2 A3 A3 A3 E3 E3 C3 E3 C3 F3 A3 A3 F3 F3 C3 F3 C3
+               step 2.5  leaps>5th 3%  repeats 48%  contour 52%  chord-tone 100%  clash 0%  dev(max) 2  amb 16%
+  TRANSPOSE    G3 A3 G3 F3 E3 D3 E3 C3 D4 E4 D4 C4 B3 A3 B3 G3 E4 F4 E4 D4 C4 B3 C4 A3 C4 D4 C4 B3 A3 G3 A3 F3
+               step 2.6  leaps>5th 6%  repeats 0%  contour 100%  chord-tone 62%  clash 16%  dev(max) 9
+  SNAP-DET*    G3 G3 G3 E3 E3 C3 E3 C3 G3 B3 G3 G3 D3 D3 D3 B2 A3 A3 A3 E3 E3 C3 E3 C3 A3 A3 F3 F3 F3 C3 F3 C3
+               step 3.0  leaps>5th 6%  repeats 39%  contour 61%  chord-tone 100%  clash 0%  dev(max) 2
+  SNAP-PASS*   G3 A3 G3 E3 E3 D3 E3 C3 G3 A3 G3 F3 D3 D3 D3 B2 A3 A3 A3 E3 E3 D3 E3 C3 A3 A3 F3 F3 F3 C3 F3 C3
+               step 2.7  leaps>5th 6%  repeats 29%  contour 71%  chord-tone 84%  clash 0%  dev(max) 2
+  TRANS-FOLD*  G3 A3 G3 F3 E3 D3 E3 C3 D3 E3 D3 C3 B2 A2 B2 G2 E3 F3 E3 D3 C3 B2 C3 A2 C4 D4 C4 B3 A3 G3 A3 F3
+               step 2.6  leaps>5th 6%  repeats 0%  contour 100%  chord-tone 62%  clash 16%  dev(max) 6
+--- pop I-V-vi-IV × bass ---
+  OFF (source) C2 C2 G2 C2 C2 C2 G2 C2 C2 C2 G2 C2 C2 C2 G2 C2
+               step 3.7  leaps>5th 0%  repeats 47%  contour 100%  chord-tone 69%  clash 19%  dev(max) 0
+  SNAP         C2 C2 G2 C2 B1 B1 G2 B1 C2 C2 A2 C2 C2 C2 A2 C2
+               step 4.5  leaps>5th 40%  repeats 33%  contour 100%  chord-tone 100%  clash 0%  dev(max) 2  amb 6%
+  TRANSPOSE    C2 C2 G2 C2 G2 G2 D3 G2 A2 A2 E3 A2 F2 F2 C3 F2
+               step 4.6  leaps>5th 0%  repeats 27%  contour 100%  chord-tone 100%  clash 0%  dev(max) 9
+  SNAP-DET*    C2 C2 G2 C2 B1 B1 G2 B1 C2 C2 A2 C2 C2 C2 A2 C2
+               step 4.5  leaps>5th 40%  repeats 33%  contour 100%  chord-tone 100%  clash 0%  dev(max) 2
+  SNAP-PASS*   C2 C2 G2 C2 B1 B1 G2 B1 C2 C2 A2 C2 C2 C2 A2 C2
+               step 4.5  leaps>5th 40%  repeats 33%  contour 100%  chord-tone 100%  clash 0%  dev(max) 2
+  TRANS-FOLD*  C2 C2 G2 C2 G1 G1 D2 G1 A1 A1 E2 A1 F2 F2 C3 F2
+               step 4.7  leaps>5th 7%  repeats 27%  contour 100%  chord-tone 100%  clash 0%  dev(max) 5
+--- C E7 Am (secondary dominant) × arp up ---
+  OFF (source) C3 E3 G3 E3 C3 E3 G3 E3 C3 E3 G3 E3
+               step 3.5  leaps>5th 0%  repeats 0%  contour 100%  chord-tone 75%  clash 17%  dev(max) 0
+  SNAP         C3 E3 G3 E3 B2 E3 Ab3 E3 C3 E3 A3 E3
+               step 4.2  leaps>5th 0%  repeats 0%  contour 100%  chord-tone 100%  clash 0%  dev(max) 2  amb 0%
+  TRANSPOSE    C3 E3 G3 E3 E3 Ab3 B3 Ab3 A3 C4 E4 C4
+               step 2.9  leaps>5th 0%  repeats 9%  contour 82%  chord-tone 100%  clash 0%  dev(max) 9
+  SNAP-DET*    C3 E3 G3 E3 B2 E3 Ab3 E3 C3 E3 A3 E3
+               step 4.2  leaps>5th 0%  repeats 0%  contour 100%  chord-tone 100%  clash 0%  dev(max) 2
+  SNAP-PASS*   C3 E3 G3 E3 B2 E3 Ab3 E3 C3 E3 A3 E3
+               step 4.2  leaps>5th 0%  repeats 0%  contour 100%  chord-tone 100%  clash 0%  dev(max) 2
+  TRANS-FOLD*  C3 E3 G3 E3 E3 Ab3 B3 Ab3 A2 C3 E3 C3
+               step 3.8  leaps>5th 9%  repeats 9%  contour 91%  chord-tone 100%  clash 0%  dev(max) 4
+--- C E7 Am (secondary dominant) × melody ---
+  OFF (source) G3 A3 G3 F3 E3 D3 E3 C3 G3 A3 G3 F3 E3 D3 E3 C3 G3 A3 G3 F3 E3 D3 E3 C3
+               step 2.6  leaps>5th 0%  repeats 0%  contour 100%  chord-tone 46%  clash 29%  dev(max) 0
+  SNAP         G3 G3 G3 E3 E3 C3 E3 C3 Ab3 Ab3 Ab3 E3 E3 E3 E3 B2 A3 A3 A3 E3 E3 C3 E3 C3
+               step 2.6  leaps>5th 9%  repeats 48%  contour 52%  chord-tone 100%  clash 0%  dev(max) 2  amb 8%
+  TRANSPOSE    G3 A3 G3 F3 E3 D3 E3 C3 B3 Db4 B3 A3 Ab3 F#3 Ab3 E3 E4 F4 E4 D4 C4 B3 C4 A3
+               step 2.8  leaps>5th 9%  repeats 0%  contour 100%  chord-tone 62%  clash 17%  dev(max) 9
+  SNAP-DET*    G3 G3 G3 E3 E3 C3 E3 C3 Ab3 Ab3 Ab3 E3 E3 E3 E3 B2 A3 A3 A3 E3 E3 C3 E3 C3
+               step 2.6  leaps>5th 9%  repeats 48%  contour 52%  chord-tone 100%  clash 0%  dev(max) 2
+  SNAP-PASS*   G3 A3 G3 E3 E3 D3 E3 C3 Ab3 Ab3 Ab3 E3 E3 D3 E3 B2 A3 A3 A3 E3 E3 D3 E3 C3
+               step 2.6  leaps>5th 9%  repeats 30%  contour 70%  chord-tone 83%  clash 0%  dev(max) 2
+  TRANS-FOLD*  G3 A3 G3 F3 E3 D3 E3 C3 B3 Db4 B3 A3 Ab3 F#3 Ab3 E3 E3 F3 E3 D3 C3 B2 C3 A2
+               step 2.3  leaps>5th 4%  repeats 4%  contour 96%  chord-tone 62%  clash 17%  dev(max) 4
+--- C E7 Am (secondary dominant) × bass ---
+  OFF (source) C2 C2 G2 C2 C2 C2 G2 C2 C2 C2 G2 C2
+               step 3.8  leaps>5th 0%  repeats 45%  contour 100%  chord-tone 58%  clash 33%  dev(max) 0
+  SNAP         C2 C2 G2 C2 B1 B1 Ab2 B1 C2 C2 A2 C2
+               step 4.7  leaps>5th 36%  repeats 27%  contour 100%  chord-tone 100%  clash 0%  dev(max) 2  amb 0%
+  TRANSPOSE    C2 C2 G2 C2 E2 E2 B2 E2 A2 A2 E3 A2
+               step 4.6  leaps>5th 0%  repeats 27%  contour 100%  chord-tone 100%  clash 0%  dev(max) 9
+  SNAP-DET*    C2 C2 G2 C2 B1 B1 Ab2 B1 C2 C2 A2 C2
+               step 4.7  leaps>5th 36%  repeats 27%  contour 100%  chord-tone 100%  clash 0%  dev(max) 2
+  SNAP-PASS*   C2 C2 G2 C2 B1 B1 Ab2 B1 C2 C2 A2 C2
+               step 4.7  leaps>5th 36%  repeats 27%  contour 100%  chord-tone 100%  clash 0%  dev(max) 2
+  TRANS-FOLD*  C2 C2 G2 C2 E2 E2 B2 E2 A1 A1 E2 A1
+               step 4.8  leaps>5th 0%  repeats 27%  contour 100%  chord-tone 100%  clash 0%  dev(max) 4
+--- C Ab Eb Bb (flat side) × arp up ---
+  OFF (source) C3 E3 G3 E3 C3 E3 G3 E3 C3 E3 G3 E3 C3 E3 G3 E3
+               step 3.5  leaps>5th 0%  repeats 0%  contour 100%  chord-tone 38%  clash 44%  dev(max) 0
+  SNAP         C3 E3 G3 E3 C3 Eb3 Ab3 Eb3 Bb2 Eb3 G3 Eb3 Bb2 F3 F3 F3
+               step 3.8  leaps>5th 0%  repeats 13%  contour 87%  chord-tone 100%  clash 0%  dev(max) 2  amb 6%
+  TRANSPOSE    C3 E3 G3 E3 Ab3 C4 Eb4 C4 Eb3 G3 Bb3 G3 Bb3 D4 F4 D4
+               step 3.7  leaps>5th 7%  repeats 0%  contour 87%  chord-tone 100%  clash 0%  dev(max) 10
+  SNAP-DET*    C3 E3 G3 E3 C3 Eb3 Ab3 Eb3 Bb2 Eb3 G3 Eb3 Bb2 F3 F3 D3
+               step 4.0  leaps>5th 0%  repeats 7%  contour 93%  chord-tone 100%  clash 0%  dev(max) 2
+  SNAP-PASS*   C3 E3 G3 E3 C3 Eb3 Ab3 Eb3 Bb2 Eb3 G3 Eb3 Bb2 F3 F3 D3
+               step 4.0  leaps>5th 0%  repeats 7%  contour 93%  chord-tone 100%  clash 0%  dev(max) 2
+  TRANS-FOLD*  C3 E3 G3 E3 Ab2 C3 Eb3 C3 Eb3 G3 Bb3 G3 Bb2 D3 F3 D3
+               step 4.0  leaps>5th 13%  repeats 0%  contour 93%  chord-tone 100%  clash 0%  dev(max) 4
+--- C Ab Eb Bb (flat side) × melody ---
+  OFF (source) G3 A3 G3 F3 E3 D3 E3 C3 G3 A3 G3 F3 E3 D3 E3 C3 G3 A3 G3 F3 E3 D3 E3 C3 G3 A3 G3 F3 E3 D3 E3 C3
+               step 2.6  leaps>5th 0%  repeats 0%  contour 100%  chord-tone 31%  clash 44%  dev(max) 0
+  SNAP         G3 G3 G3 E3 E3 E3 E3 C3 Ab3 Ab3 Ab3 Eb3 Eb3 Eb3 Eb3 C3 G3 Bb3 G3 Eb3 Eb3 Eb3 Eb3 Bb2 F3 Bb3 F3 F3 F3 D3 F3 Bb2
+               step 2.4  leaps>5th 3%  repeats 48%  contour 52%  chord-tone 100%  clash 0%  dev(max) 2  amb 9%
+  TRANSPOSE    G3 A3 G3 F3 E3 D3 E3 C3 Eb4 F4 Eb4 D4 C4 Bb3 C4 Ab3 Bb3 C4 Bb3 Ab3 G3 F3 G3 Eb3 F4 G4 F4 Eb4 D4 C4 D4 Bb3
+               step 2.9  leaps>5th 6%  repeats 0%  contour 100%  chord-tone 62%  clash 12%  dev(max) 10
+  SNAP-DET*    G3 G3 G3 E3 E3 C3 E3 C3 Ab3 Ab3 Ab3 Eb3 Eb3 Eb3 Eb3 C3 G3 Bb3 G3 Eb3 Eb3 Eb3 Eb3 Bb2 F3 Bb3 F3 F3 F3 D3 F3 D3
+               step 2.5  leaps>5th 3%  repeats 42%  contour 58%  chord-tone 100%  clash 0%  dev(max) 2
+  SNAP-PASS*   G3 A3 G3 E3 E3 D3 E3 C3 Ab3 Ab3 Ab3 Eb3 Eb3 Eb3 Eb3 C3 G3 Bb3 G3 F3 Eb3 Eb3 Eb3 Bb2 F3 Bb3 F3 F3 F3 D3 F3 D3
+               step 2.5  leaps>5th 3%  repeats 32%  contour 68%  chord-tone 91%  clash 0%  dev(max) 2
+  TRANS-FOLD*  G3 A3 G3 F3 E3 D3 E3 C3 Eb3 F3 Eb3 D3 C3 Bb2 C3 Ab2 Bb3 C4 Bb3 Ab3 G3 F3 G3 Eb3 F3 G3 F3 Eb3 D3 C3 D3 Bb2
+               step 2.5  leaps>5th 3%  repeats 0%  contour 100%  chord-tone 62%  clash 12%  dev(max) 4
+--- C Ab Eb Bb (flat side) × bass ---
+  OFF (source) C2 C2 G2 C2 C2 C2 G2 C2 C2 C2 G2 C2 C2 C2 G2 C2
+               step 3.7  leaps>5th 0%  repeats 47%  contour 100%  chord-tone 50%  clash 6%  dev(max) 0
+  SNAP         C2 C2 G2 C2 C2 C2 Ab2 C2 Bb1 Bb1 G2 Bb1 D2 D2 F2 D2
+               step 4.0  leaps>5th 27%  repeats 33%  contour 100%  chord-tone 100%  clash 0%  dev(max) 2  amb 19%
+  TRANSPOSE    C2 C2 G2 C2 Ab2 Ab2 Eb3 Ab2 Eb2 Eb2 Bb2 Eb2 Bb2 Bb2 F3 Bb2
+               step 5.1  leaps>5th 7%  repeats 27%  contour 100%  chord-tone 100%  clash 0%  dev(max) 10
+  SNAP-DET*    C2 C2 G2 C2 C2 C2 Ab2 C2 Bb1 Bb1 G2 Bb1 Bb1 Bb1 F2 Bb1
+               step 4.3  leaps>5th 27%  repeats 40%  contour 100%  chord-tone 100%  clash 0%  dev(max) 2
+  SNAP-PASS*   C2 C2 G2 C2 C2 C2 Ab2 C2 Bb1 C2 G2 Bb1 Bb1 C2 F2 Bb1
+               step 4.3  leaps>5th 20%  repeats 27%  contour 100%  chord-tone 88%  clash 0%  dev(max) 2
+  TRANS-FOLD*  C2 C2 G2 C2 Ab1 Ab1 Eb2 Ab1 Eb2 Eb2 Bb2 Eb2 Bb1 Bb1 F2 Bb1
+               step 4.8  leaps>5th 0%  repeats 27%  contour 100%  chord-tone 100%  clash 0%  dev(max) 4
+--- soul Cmaj7 Am7 Dm7 G7 × arp up ---
+  OFF (source) C3 E3 G3 E3 C3 E3 G3 E3 C3 E3 G3 E3 C3 E3 G3 E3
+               step 3.5  leaps>5th 0%  repeats 0%  contour 100%  chord-tone 62%  clash 31%  dev(max) 0
+  SNAP         C3 E3 G3 E3 C3 E3 G3 E3 C3 F3 A3 F3 B2 F3 G3 F3
+               step 3.8  leaps>5th 0%  repeats 0%  contour 100%  chord-tone 100%  clash 0%  dev(max) 2  amb 6%
+  TRANSPOSE    C3 E3 G3 E3 A3 C4 E4 C4 D3 F3 A3 F3 G3 B3 D4 B3
+               step 3.9  leaps>5th 7%  repeats 0%  contour 87%  chord-tone 100%  clash 0%  dev(max) 9
+  SNAP-DET*    C3 E3 G3 E3 C3 E3 G3 E3 C3 F3 A3 F3 B2 F3 G3 F3
+               step 3.8  leaps>5th 0%  repeats 0%  contour 100%  chord-tone 100%  clash 0%  dev(max) 2
+  SNAP-PASS*   C3 E3 G3 E3 C3 E3 G3 E3 C3 F3 A3 F3 B2 F3 G3 F3
+               step 3.8  leaps>5th 0%  repeats 0%  contour 100%  chord-tone 100%  clash 0%  dev(max) 2
+  TRANS-FOLD*  C3 E3 G3 E3 A2 C3 E3 C3 D3 F3 A3 F3 G2 B2 D3 B2
+               step 4.1  leaps>5th 7%  repeats 0%  contour 93%  chord-tone 100%  clash 0%  dev(max) 5
+--- soul Cmaj7 Am7 Dm7 G7 × melody ---
+  OFF (source) G3 A3 G3 F3 E3 D3 E3 C3 G3 A3 G3 F3 E3 D3 E3 C3 G3 A3 G3 F3 E3 D3 E3 C3 G3 A3 G3 F3 E3 D3 E3 C3
+               step 2.6  leaps>5th 0%  repeats 0%  contour 100%  chord-tone 59%  clash 22%  dev(max) 0
+  SNAP         G3 B3 G3 E3 E3 C3 E3 C3 G3 A3 G3 E3 E3 C3 E3 C3 A3 A3 A3 F3 F3 D3 F3 C3 G3 G3 G3 F3 F3 D3 F3 B2
+               step 3.0  leaps>5th 3%  repeats 26%  contour 74%  chord-tone 100%  clash 0%  dev(max) 2  amb 19%
+  TRANSPOSE    G3 A3 G3 F3 E3 D3 E3 C3 E4 F4 E4 D4 C4 B3 C4 A3 A3 B3 A3 G3 F3 E3 F3 D3 D4 E4 D4 C4 B3 A3 B3 G3
+               step 2.6  leaps>5th 6%  repeats 3%  contour 97%  chord-tone 62%  clash 22%  dev(max) 9
+  SNAP-DET*    G3 B3 G3 E3 E3 C3 E3 C3 G3 A3 G3 E3 E3 C3 E3 C3 A3 A3 F3 F3 F3 D3 F3 C3 G3 B3 G3 F3 F3 D3 F3 B2
+               step 3.3  leaps>5th 3%  repeats 19%  contour 81%  chord-tone 100%  clash 0%  dev(max) 2
+  SNAP-PASS*   G3 A3 G3 E3 E3 D3 E3 C3 G3 A3 G3 E3 E3 D3 E3 C3 A3 A3 F3 F3 F3 D3 F3 C3 G3 A3 G3 F3 F3 D3 F3 B2
+               step 2.8  leaps>5th 3%  repeats 19%  contour 81%  chord-tone 88%  clash 0%  dev(max) 2
+  TRANS-FOLD*  G3 A3 G3 F3 E3 D3 E3 C3 E3 F3 E3 D3 C3 B2 C3 A2 A3 B3 A3 G3 F3 E3 F3 D3 D3 E3 D3 C3 B2 A2 B2 G2
+               step 2.3  leaps>5th 3%  repeats 3%  contour 97%  chord-tone 62%  clash 22%  dev(max) 5
+--- soul Cmaj7 Am7 Dm7 G7 × bass ---
+  OFF (source) C2 C2 G2 C2 C2 C2 G2 C2 C2 C2 G2 C2 C2 C2 G2 C2
+               step 3.7  leaps>5th 0%  repeats 47%  contour 100%  chord-tone 75%  clash 19%  dev(max) 0
+  SNAP         C2 C2 G2 C2 C2 C2 G2 C2 C2 C2 A2 C2 B1 B1 G2 B1
+               step 4.2  leaps>5th 27%  repeats 40%  contour 100%  chord-tone 100%  clash 0%  dev(max) 2  amb 6%
+  TRANSPOSE    C2 C2 G2 C2 A2 A2 E3 A2 D2 D2 A2 D2 G2 G2 D3 G2
+               step 5.1  leaps>5th 7%  repeats 27%  contour 100%  chord-tone 100%  clash 0%  dev(max) 9
+  SNAP-DET*    C2 C2 G2 C2 C2 C2 G2 C2 C2 C2 A2 C2 B1 B1 G2 B1
+               step 4.2  leaps>5th 27%  repeats 40%  contour 100%  chord-tone 100%  clash 0%  dev(max) 2
+  SNAP-PASS*   C2 C2 G2 C2 C2 C2 G2 C2 C2 C2 A2 C2 B1 B1 G2 B1
+               step 4.2  leaps>5th 27%  repeats 40%  contour 100%  chord-tone 100%  clash 0%  dev(max) 2
+  TRANS-FOLD*  C2 C2 G2 C2 A1 A1 E2 A1 D2 D2 A2 D2 G1 G1 D2 G1
+               step 4.7  leaps>5th 0%  repeats 27%  contour 100%  chord-tone 100%  clash 0%  dev(max) 5
+--- chromatic mediants C E Ab C × arp up ---
+  OFF (source) C3 E3 G3 E3 C3 E3 G3 E3 C3 E3 G3 E3 C3 E3 G3 E3
+               step 3.5  leaps>5th 0%  repeats 0%  contour 100%  chord-tone 69%  clash 31%  dev(max) 0
+  SNAP         C3 E3 G3 E3 B2 E3 Ab3 E3 C3 Eb3 Ab3 Eb3 C3 E3 G3 E3
+               step 3.9  leaps>5th 0%  repeats 0%  contour 100%  chord-tone 100%  clash 0%  dev(max) 1  amb 0%
+  TRANSPOSE    C3 E3 G3 E3 E3 Ab3 B3 Ab3 Ab3 C4 Eb4 C4 C3 E3 G3 E3
+               step 3.5  leaps>5th 7%  repeats 13%  contour 87%  chord-tone 100%  clash 0%  dev(max) 8
+  SNAP-DET*    C3 E3 G3 E3 B2 E3 Ab3 E3 C3 Eb3 Ab3 Eb3 C3 E3 G3 E3
+               step 3.9  leaps>5th 0%  repeats 0%  contour 100%  chord-tone 100%  clash 0%  dev(max) 1
+  SNAP-PASS*   C3 E3 G3 E3 B2 E3 Ab3 E3 C3 Eb3 Ab3 Eb3 C3 E3 G3 E3
+               step 3.9  leaps>5th 0%  repeats 0%  contour 100%  chord-tone 100%  clash 0%  dev(max) 1
+  TRANS-FOLD*  C3 E3 G3 E3 E3 Ab3 B3 Ab3 Ab2 C3 Eb3 C3 C3 E3 G3 E3
+               step 3.5  leaps>5th 7%  repeats 13%  contour 87%  chord-tone 100%  clash 0%  dev(max) 4
+--- chromatic mediants C E Ab C × melody ---
+  OFF (source) G3 A3 G3 F3 E3 D3 E3 C3 G3 A3 G3 F3 E3 D3 E3 C3 G3 A3 G3 F3 E3 D3 E3 C3 G3 A3 G3 F3 E3 D3 E3 C3
+               step 2.6  leaps>5th 0%  repeats 0%  contour 100%  chord-tone 41%  clash 41%  dev(max) 0
+  SNAP         G3 G3 G3 E3 E3 C3 E3 C3 Ab3 Ab3 Ab3 E3 E3 E3 E3 B2 Ab3 Ab3 Ab3 Eb3 Eb3 Eb3 Eb3 C3 G3 G3 G3 E3 E3 C3 E3 C3
+               step 2.3  leaps>5th 6%  repeats 52%  contour 48%  chord-tone 100%  clash 0%  dev(max) 2  amb 6%
+  TRANSPOSE    G3 A3 G3 F3 E3 D3 E3 C3 B3 Db4 B3 A3 Ab3 F#3 Ab3 E3 Eb4 F4 Eb4 D4 C4 Bb3 C4 Ab3 G3 A3 G3 F3 E3 D3 E3 C3
+               step 2.7  leaps>5th 6%  repeats 0%  contour 97%  chord-tone 62%  clash 12%  dev(max) 9
+  SNAP-DET*    G3 G3 G3 E3 E3 C3 E3 C3 Ab3 Ab3 Ab3 E3 E3 E3 E3 B2 Ab3 Ab3 Ab3 Eb3 Eb3 Eb3 Eb3 C3 G3 G3 G3 E3 E3 C3 E3 C3
+               step 2.3  leaps>5th 6%  repeats 52%  contour 48%  chord-tone 100%  clash 0%  dev(max) 2
+  SNAP-PASS*   G3 A3 G3 E3 E3 D3 E3 C3 Ab3 Ab3 Ab3 E3 E3 D3 E3 B2 Ab3 Ab3 Ab3 Eb3 Eb3 Eb3 Eb3 C3 G3 A3 G3 E3 E3 D3 E3 C3
+               step 2.4  leaps>5th 6%  repeats 32%  contour 68%  chord-tone 84%  clash 0%  dev(max) 2
+  TRANS-FOLD*  G3 A3 G3 F3 E3 D3 E3 C3 B3 Db4 B3 A3 Ab3 F#3 Ab3 E3 Eb3 F3 Eb3 D3 C3 Bb2 C3 Ab2 G3 A3 G3 F3 E3 D3 E3 C3
+               step 2.7  leaps>5th 6%  repeats 0%  contour 97%  chord-tone 62%  clash 12%  dev(max) 4
+--- chromatic mediants C E Ab C × bass ---
+  OFF (source) C2 C2 G2 C2 C2 C2 G2 C2 C2 C2 G2 C2 C2 C2 G2 C2
+               step 3.7  leaps>5th 0%  repeats 47%  contour 100%  chord-tone 69%  clash 31%  dev(max) 0
+  SNAP         C2 C2 G2 C2 B1 B1 Ab2 B1 C2 C2 Ab2 C2 C2 C2 G2 C2
+               step 4.3  leaps>5th 27%  repeats 33%  contour 100%  chord-tone 100%  clash 0%  dev(max) 1  amb 0%
+  TRANSPOSE    C2 C2 G2 C2 E2 E2 B2 E2 Ab2 Ab2 Eb3 Ab2 C2 C2 G2 C2
+               step 4.8  leaps>5th 7%  repeats 27%  contour 100%  chord-tone 100%  clash 0%  dev(max) 8
+  SNAP-DET*    C2 C2 G2 C2 B1 B1 Ab2 B1 C2 C2 Ab2 C2 C2 C2 G2 C2
+               step 4.3  leaps>5th 27%  repeats 33%  contour 100%  chord-tone 100%  clash 0%  dev(max) 1
+  SNAP-PASS*   C2 C2 G2 C2 B1 B1 Ab2 B1 C2 C2 Ab2 C2 C2 C2 G2 C2
+               step 4.3  leaps>5th 27%  repeats 33%  contour 100%  chord-tone 100%  clash 0%  dev(max) 1
+  TRANS-FOLD*  C2 C2 G2 C2 E2 E2 B2 E2 Ab1 Ab1 Eb2 Ab1 C2 C2 G2 C2
+               step 4.8  leaps>5th 7%  repeats 27%  contour 100%  chord-tone 100%  clash 0%  dev(max) 4
+--- strange C F# Eb A Db × arp up ---
+  OFF (source) C3 E3 G3 E3 C3 E3 G3 E3 C3 E3 G3 E3 C3 E3 G3 E3 C3 E3 G3 E3
+               step 3.5  leaps>5th 0%  repeats 0%  contour 100%  chord-tone 35%  clash 45%  dev(max) 0
+  SNAP         C3 E3 G3 E3 Db3 F#3 F#3 F#3 Bb2 Eb3 G3 Eb3 Db3 E3 A3 E3 Db3 F3 Ab3 F3
+               step 3.5  leaps>5th 5%  repeats 11%  contour 89%  chord-tone 100%  clash 0%  dev(max) 2  amb 0%
+  TRANSPOSE    C3 E3 G3 E3 F#3 Bb3 Db4 Bb3 Eb3 G3 Bb3 G3 A3 Db4 E4 Db4 Db3 F3 Ab3 F3
+               step 3.8  leaps>5th 5%  repeats 0%  contour 89%  chord-tone 100%  clash 0%  dev(max) 9
+  SNAP-DET*    C3 E3 G3 E3 Db3 F#3 F#3 F#3 Bb2 Eb3 G3 Eb3 Db3 E3 A3 E3 Db3 F3 Ab3 F3
+               step 3.5  leaps>5th 5%  repeats 11%  contour 89%  chord-tone 100%  clash 0%  dev(max) 2
+  SNAP-PASS*   C3 E3 G3 E3 Db3 F#3 F#3 E3 Bb2 Eb3 G3 Eb3 Db3 E3 A3 E3 Db3 F3 Ab3 F3
+               step 3.5  leaps>5th 0%  repeats 5%  contour 95%  chord-tone 95%  clash 0%  dev(max) 2
+  TRANS-FOLD*  C3 E3 G3 E3 F#3 Bb3 Db4 Bb3 Eb3 G3 Bb3 G3 A2 Db3 E3 Db3 Db3 F3 Ab3 F3
+               step 3.6  leaps>5th 5%  repeats 5%  contour 89%  chord-tone 100%  clash 0%  dev(max) 6
+--- strange C F# Eb A Db × melody ---
+  OFF (source) G3 A3 G3 F3 E3 D3 E3 C3 G3 A3 G3 F3 E3 D3 E3 C3 G3 A3 G3 F3 E3 D3 E3 C3 G3 A3 G3 F3 E3 D3 E3 C3 G3 A3 G3 F3 E3 D3 E3 C3
+               step 2.6  leaps>5th 0%  repeats 0%  contour 100%  chord-tone 28%  clash 52%  dev(max) 0
+  SNAP         G3 G3 G3 E3 E3 E3 E3 C3 F#3 Bb3 F#3 F#3 F#3 Db3 F#3 Db3 G3 Bb3 G3 G3 Eb3 Eb3 Eb3 Bb2 A3 A3 A3 E3 E3 Db3 E3 Db3 Ab3 Ab3 Ab3 F3 F3 Db3 F3 Db3
+               step 2.7  leaps>5th 3%  repeats 41%  contour 59%  chord-tone 100%  clash 0%  dev(max) 2  amb 5%
+  TRANSPOSE    G3 A3 G3 F3 E3 D3 E3 C3 Db4 Eb4 Db4 B3 Bb3 Ab3 Bb3 F#3 Bb3 C4 Bb3 Ab3 G3 F3 G3 Eb3 E4 F#4 E4 D4 Db4 B3 Db4 A3 Ab3 Bb3 Ab3 G3 F3 Eb3 F3 Db3
+               step 2.7  leaps>5th 5%  repeats 0%  contour 97%  chord-tone 62%  clash 12%  dev(max) 9
+  SNAP-DET*    G3 G3 G3 E3 E3 C3 E3 C3 F#3 Bb3 F#3 F#3 F#3 Db3 F#3 Db3 G3 Bb3 G3 Eb3 Eb3 Eb3 Eb3 Bb2 A3 A3 A3 E3 E3 Db3 E3 Db3 Ab3 Ab3 Ab3 F3 F3 Db3 F3 Db3
+               step 2.9  leaps>5th 3%  repeats 36%  contour 64%  chord-tone 100%  clash 0%  dev(max) 2
+  SNAP-PASS*   G3 A3 G3 E3 E3 D3 E3 C3 F#3 Bb3 F#3 F#3 F#3 Db3 F#3 Db3 G3 Bb3 G3 F3 Eb3 Eb3 Eb3 Bb2 A3 A3 A3 E3 E3 Db3 E3 Db3 Ab3 Ab3 Ab3 F3 F3 Db3 F3 Db3
+               step 2.9  leaps>5th 3%  repeats 28%  contour 72%  chord-tone 92%  clash 0%  dev(max) 2
+  TRANS-FOLD*  G3 A3 G3 F3 E3 D3 E3 C3 Db4 Eb4 Db4 B3 Bb3 Ab3 Bb3 F#3 Bb3 C4 Bb3 Ab3 G3 F3 G3 Eb3 E3 F#3 E3 D3 Db3 B2 Db3 A2 Ab3 Bb3 Ab3 G3 F3 Eb3 F3 Db3
+               step 2.7  leaps>5th 5%  repeats 0%  contour 100%  chord-tone 62%  clash 12%  dev(max) 6
+--- strange C F# Eb A Db × bass ---
+  OFF (source) C2 C2 G2 C2 C2 C2 G2 C2 C2 C2 G2 C2 C2 C2 G2 C2 C2 C2 G2 C2
+               step 3.7  leaps>5th 0%  repeats 47%  contour 100%  chord-tone 25%  clash 55%  dev(max) 0
+  SNAP         C2 C2 G2 C2 Db2 Db2 F#2 Db2 Bb1 Bb1 G2 Bb1 Db2 Db2 A2 Db2 Db2 Db2 Ab2 Db2
+               step 4.2  leaps>5th 21%  repeats 32%  contour 100%  chord-tone 100%  clash 0%  dev(max) 2  amb 0%
+  TRANSPOSE    C2 C2 G2 C2 F#2 F#2 Db3 F#2 Eb2 Eb2 Bb2 Eb2 A2 A2 E3 A2 Db2 Db2 Ab2 Db2
+               step 4.9  leaps>5th 5%  repeats 26%  contour 100%  chord-tone 100%  clash 0%  dev(max) 9
+  SNAP-DET*    C2 C2 G2 C2 Db2 Db2 F#2 Db2 Bb1 Bb1 G2 Bb1 Db2 Db2 A2 Db2 Db2 Db2 Ab2 Db2
+               step 4.2  leaps>5th 21%  repeats 32%  contour 100%  chord-tone 100%  clash 0%  dev(max) 2
+  SNAP-PASS*   C2 C2 G2 C2 Db2 Db2 F#2 Db2 Bb1 C2 G2 Bb1 Db2 Db2 A2 Db2 Db2 Db2 Ab2 Db2
+               step 4.2  leaps>5th 16%  repeats 26%  contour 100%  chord-tone 95%  clash 0%  dev(max) 2
+  TRANS-FOLD*  C2 C2 G2 C2 F#2 F#2 Db3 F#2 Eb2 Eb2 Bb2 Eb2 A1 A1 E2 A1 Db2 Db2 Ab2 Db2
+               step 4.7  leaps>5th 0%  repeats 26%  contour 100%  chord-tone 100%  clash 0%  dev(max) 6
+
+=== Averages over 21 fixtures, per pattern and mode ===
+step = mean semitone motion between consecutive notes; leaps = share of >7st jumps; rep = repeated notes; contour = share of source up/down moves preserved; ct = chord-tone share; clash = notes a semitone from a chord tone (m2/M7 against the chord); dev = worst register deviation from the source note (semitones); bnd = mean jump across chord changes
+  [arp up]
+    OFF (source) step 3.48  leaps 0.0%  rep 0%  contour 100%  ct 53%  clash 28%  dev 0.0  bnd 3.8  distinct 3.0
+    SNAP         step 3.54  leaps 0.3%  rep 9%  contour 91%  ct 100%  clash 0%  dev 2.0  bnd 4.1  distinct 6.7
+    TRANSPOSE    step 3.69  leaps 5.0%  rep 1%  contour 92%  ct 100%  clash 0%  dev 8.0  bnd 4.8  distinct 8.8
+    SNAP-DET*    step 3.85  leaps 0.3%  rep 2%  contour 98%  ct 100%  clash 0%  dev 2.0  bnd 4.2  distinct 7.1
+    SNAP-PASS*   step 3.85  leaps 0.0%  rep 2%  contour 98%  ct 99%  clash 0%  dev 2.0  bnd 4.1  distinct 7.1
+    TRANS-FOLD*  step 3.79  leaps 6.1%  rep 1%  contour 93%  ct 100%  clash 0%  dev 4.6  bnd 5.3  distinct 8.5
+  [melody]
+    OFF (source) step 2.54  leaps 0.0%  rep 0%  contour 100%  ct 45%  clash 28%  dev 0.0  bnd 7.0  distinct 6.0
+    SNAP         step 2.45  leaps 4.3%  rep 46%  contour 54%  ct 100%  clash 0%  dev 2.0  bnd 7.4  distinct 7.8
+    TRANSPOSE    step 2.63  leaps 5.9%  rep 1%  contour 99%  ct 62%  clash 15%  dev 8.2  bnd 8.1  distinct 12.0
+    SNAP-DET*    step 2.73  leaps 4.5%  rep 38%  contour 62%  ct 100%  clash 0%  dev 2.0  bnd 7.5  distinct 8.0
+    SNAP-PASS*   step 2.63  leaps 4.5%  rep 28%  contour 72%  ct 87%  clash 0%  dev 2.0  bnd 7.5  distinct 7.9
+    TRANS-FOLD*  step 2.53  leaps 4.8%  rep 1%  contour 98%  ct 62%  clash 15%  dev 4.9  bnd 7.0  distinct 11.5
+  [bass]
+    OFF (source) step 3.73  leaps 0.0%  rep 47%  contour 100%  ct 57%  clash 21%  dev 0.0  bnd 0.0  distinct 2.0
+    SNAP         step 3.97  leaps 19.6%  rep 32%  contour 100%  ct 100%  clash 0%  dev 1.9  bnd 1.1  distinct 5.1
+    TRANSPOSE    step 4.69  leaps 2.8%  rep 27%  contour 100%  ct 100%  clash 0%  dev 7.9  bnd 4.8  distinct 6.5
+    SNAP-DET*    step 4.31  leaps 25.5%  rep 34%  contour 100%  ct 100%  clash 0%  dev 2.0  bnd 1.0  distinct 4.9
+    SNAP-PASS*   step 4.40  leaps 26.0%  rep 29%  contour 100%  ct 95%  clash 0%  dev 2.0  bnd 1.0  distinct 4.9
+    TRANS-FOLD*  step 4.68  leaps 2.2%  rep 27%  contour 100%  ct 100%  clash 0%  dev 4.6  bnd 4.7  distinct 6.6
+  [pedal]
+    OFF (source) step 0.00  leaps 0.0%  rep 100%  contour 100%  ct 59%  clash 23%  dev 0.0  bnd 0.0  distinct 1.0
+    SNAP         step 0.37  leaps 0.0%  rep 83%  contour 100%  ct 100%  clash 0%  dev 1.4  bnd 1.2  distinct 2.5
+    TRANSPOSE    step 0.96  leaps 2.8%  rep 80%  contour 100%  ct 100%  clash 0%  dev 7.9  bnd 4.8  distinct 3.5
+    SNAP-DET*    step 0.20  leaps 0.0%  rep 87%  contour 100%  ct 100%  clash 0%  dev 1.4  bnd 1.0  distinct 2.3
+    SNAP-PASS*   step 0.48  leaps 0.0%  rep 72%  contour 100%  ct 91%  clash 0%  dev 1.4  bnd 0.9  distinct 2.3
+    TRANS-FOLD*  step 0.94  leaps 2.2%  rep 80%  contour 100%  ct 100%  clash 0%  dev 4.6  bnd 4.7  distinct 3.5
+  [scale run]
+    OFF (source) step 2.71  leaps 9.7%  rep 0%  contour 100%  ct 43%  clash 31%  dev 0.0  bnd 12.0  distinct 8.0
+    SNAP         step 2.72  leaps 9.7%  rep 49%  contour 51%  ct 100%  clash 0%  dev 2.0  bnd 12.1  distinct 9.7
+    TRANSPOSE    step 2.61  leaps 6.3%  rep 0%  contour 100%  ct 52%  clash 21%  dev 8.2  bnd 10.9  distinct 14.6
+    SNAP-DET*    step 2.74  leaps 9.7%  rep 49%  contour 51%  ct 100%  clash 0%  dev 2.0  bnd 12.2  distinct 9.7
+    SNAP-PASS*   step 2.77  leaps 9.7%  rep 35%  contour 65%  ct 86%  clash 0%  dev 2.0  bnd 12.3  distinct 10.0
+    TRANS-FOLD*  step 2.74  leaps 6.9%  rep 0%  contour 100%  ct 52%  clash 21%  dev 5.1  bnd 12.4  distinct 14.0
+  [countermelody]
+    OFF (source) step 2.18  leaps 0.0%  rep 0%  contour 100%  ct 42%  clash 27%  dev 0.0  bnd 5.0  distinct 4.0
+    SNAP         step 1.94  leaps 0.2%  rep 53%  contour 47%  ct 100%  clash 0%  dev 2.0  bnd 4.8  distinct 5.4
+    TRANSPOSE    step 2.38  leaps 5.8%  rep 1%  contour 97%  ct 53%  clash 15%  dev 8.0  bnd 6.7  distinct 9.4
+    SNAP-DET*    step 2.33  leaps 0.0%  rep 45%  contour 55%  ct 100%  clash 0%  dev 2.0  bnd 5.3  distinct 5.6
+    SNAP-PASS*   step 2.15  leaps 0.0%  rep 39%  contour 61%  ct 89%  clash 0%  dev 2.0  bnd 5.0  distinct 5.3
+    TRANS-FOLD*  step 2.27  leaps 4.9%  rep 1%  contour 96%  ct 53%  clash 15%  dev 5.0  bnd 5.8  distinct 9.1
+
+SNAP run-to-run ambiguity: mean 10% of notes (max 33%)

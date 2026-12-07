@@ -1,0 +1,11 @@
+
+== PATTERN CHANGES and MUTATION: drift is written into the stored pattern; leaving and returning keeps it, and forgets the home ==
+control (no pattern change): at the MUT HOME boundary the grid returns to the authored one: noteKept 1.00
+after leaving the pattern and coming back before the boundary: drifted grid unchanged = true, noteKept vs authored 0.71 — the home was forgotten, so MUT HOME no longer restores
+
+== UNDO: per-loop drift never takes an undo snapshot; MUTATE does (one level only) ==
+after 10 loops of MUT 100: hasUndo = false  → the drift cannot be undone; only MUT HOME (if set) returns toward the authored grid
+MUTATE ×2 then UNDO: back to authored = false, back to after-first-MUTATE = true  (single level: the first MUTATE's undo point was replaced)
+
+== MUTATION on a CHORD track writes to a hidden step grid; the progression is untouched ==
+chord track, MUT 100, 40 loops: hidden lit cells 10, progression changed = false, patternHasData(active) = true (true only because of the hidden cells)

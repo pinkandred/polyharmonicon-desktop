@@ -1,0 +1,199 @@
+##### VOICE-LEADING LAB: plain (production, SMOOTH off) vs SMOOTH (production, real code) vs PROPOSED #####
+Metrics per transition: total = sum of voice motion (semitones, voices aligned from the top), max = biggest single-voice leap,
+common = pitches retained exactly, bass = bass motion, root-bass = share of chords with the root lowest, drift = centroid start→end, range = centroid max−min.
+
+--- pop I-V-vi-IV  [simple major pop] ---
+  plain    C3 E3 G3      | G3 B3 D4      | A3 C4 E4      | F3 A3 C4      
+           total 12.3  max 7  common 1.00  bass 4.3  root-bass 100%  drift 5.0  range 8.7
+  SMOOTH   C3 E3 G3      | B2 D3 G3      | C3 E3 A3      | C3 F3 A3      
+           total 3.0  max 2  common 1.00  bass 0.7  root-bass 25%  drift 1.0  range 2.0
+  PROPOSED C3 E3 G3      | B2 D3 G3      | C3 E3 A3      | C3 F3 A3      
+           total 3.0  max 2  common 1.00  bass 0.7  root-bass 25%  drift 1.0  range 2.0
+  PROP-ROOT C3 E3 G3      | B2 D3 G3      | A2 C3 E3      | A2 C3 F3      
+           total 3.7  max 3  common 1.00  bass 1.0  root-bass 50%  drift 3.0  range 3.3
+--- pop I-vi-IV-V  [simple major pop] ---
+  plain    C3 E3 G3      | A3 C4 E4      | F3 A3 C4      | G3 B3 D4      
+           total 14.3  max 9  common 0.67  bass 5.0  root-bass 100%  drift 7.0  range 8.7
+  SMOOTH   C3 E3 G3      | C3 E3 A3      | C3 F3 A3      | B2 D3 G3      
+           total 3.0  max 3  common 1.33  bass 0.3  root-bass 25%  drift 1.0  range 2.0
+  PROPOSED C3 E3 G3      | C3 E3 A3      | C3 F3 A3      | D3 G3 B3      
+           total 3.0  max 2  common 1.33  bass 0.7  root-bass 25%  drift 3.0  range 3.0
+  PROP-ROOT C3 E3 G3      | C3 E3 A3      | C3 F3 A3      | D3 G3 B3      
+           total 3.0  max 2  common 1.33  bass 0.7  root-bass 25%  drift 3.0  range 3.0
+--- C F G C  [simple major pop] ---
+  plain    C3 E3 G3      | F3 A3 C4      | G3 B3 D4      | C3 E3 G3      
+           total 14.0  max 7  common 0.33  bass 4.7  root-bass 100%  drift 0.0  range 7.0
+  SMOOTH   C3 E3 G3      | C3 F3 A3      | B2 D3 G3      | C3 E3 G3      
+           total 4.0  max 3  common 0.67  bass 0.7  root-bass 50%  drift 0.0  range 2.0
+  PROPOSED C3 E3 G3      | C3 F3 A3      | D3 G3 B3      | E3 G3 C4      
+           total 4.0  max 2  common 0.67  bass 1.3  root-bass 25%  drift 4.0  range 4.0
+  PROP-ROOT C3 E3 G3      | C3 F3 A3      | D3 G3 B3      | E3 G3 C4      
+           total 4.0  max 2  common 0.67  bass 1.3  root-bass 25%  drift 4.0  range 4.0
+--- Dm G C  [jazz-influenced ii-V (triads)] ---
+  plain    D3 F3 A3      | G3 B3 D4      | C3 E3 G3      
+           total 18.5  max 7  common 0.50  bass 6.0  root-bass 100%  drift 1.7  range 7.0
+  SMOOTH   D3 F3 A3      | D3 G3 B3      | E3 G3 C4      
+           total 3.5  max 2  common 1.00  bass 1.0  root-bass 33%  drift 2.3  range 2.3
+  PROPOSED D3 F3 A3      | D3 G3 B3      | E3 G3 C4      
+           total 3.5  max 2  common 1.00  bass 1.0  root-bass 33%  drift 2.3  range 2.3
+  PROP-ROOT D3 F3 A3      | D3 G3 B3      | E3 G3 C4      
+           total 3.5  max 2  common 1.00  bass 1.0  root-bass 33%  drift 2.3  range 2.3
+--- C E7 Am (secondary dominant)  [chromatic / secondary] ---
+  plain    C3 E3 G3      | E3 Ab3 B3     | A3 C4 E4      
+           total 13.0  max 5  common 0.50  bass 4.5  root-bass 100%  drift 8.7  range 8.7
+  SMOOTH   C3 E3 G3      | B2 E3 Ab3     | C3 E3 A3      
+           total 2.0  max 1  common 1.00  bass 1.0  root-bass 33%  drift 0.7  range 0.7
+  PROPOSED C3 E3 G3      | B2 E3 Ab3     | C3 E3 A3      
+           total 2.0  max 1  common 1.00  bass 1.0  root-bass 33%  drift 0.7  range 0.7
+  PROP-ROOT C3 E3 G3      | B2 E3 Ab3     | C3 E3 A3      
+           total 2.0  max 1  common 1.00  bass 1.0  root-bass 33%  drift 0.7  range 0.7
+--- C Bb F C (bVII)  [rock / bVII-heavy] ---
+  plain    C3 E3 G3      | Bb3 D4 F4     | F3 A3 C4      | C3 E3 G3      
+           total 20.0  max 10  common 0.00  bass 6.7  root-bass 100%  drift 0.0  range 10.0
+  SMOOTH   C3 E3 G3      | Bb2 D3 F3     | A2 C3 F3      | C3 E3 G3      
+           total 6.0  max 4  common 0.67  bass 2.0  root-bass 75%  drift 0.0  range 3.0
+  PROPOSED C3 E3 G3      | Bb2 D3 F3     | A2 C3 F3      | G2 C3 E3      
+           total 4.0  max 2  common 0.67  bass 1.7  root-bass 50%  drift 4.0  range 4.0
+  PROP-ROOT C3 E3 G3      | Bb2 D3 F3     | A2 C3 F3      | G2 C3 E3      
+           total 4.0  max 2  common 0.67  bass 1.7  root-bass 50%  drift 4.0  range 4.0
+--- C Ab Eb Bb (flat side)  [rock / bVII-heavy] ---
+  plain    C3 E3 G3      | Ab3 C4 Eb4    | Eb3 G3 Bb3    | Bb3 D4 F4     
+           total 20.0  max 8  common 0.33  bass 6.7  root-bass 100%  drift 10.0  range 10.0
+  SMOOTH   C3 E3 G3      | C3 Eb3 Ab3    | Eb3 G3 Bb3    | D3 F3 Bb3     
+           total 4.7  max 4  common 1.00  bass 1.3  root-bass 50%  drift 2.0  range 3.0
+  PROPOSED C3 E3 G3      | C3 Eb3 Ab3    | Bb2 Eb3 G3    | Bb2 D3 F3     
+           total 2.7  max 2  common 1.00  bass 0.7  root-bass 50%  drift 2.0  range 2.0
+  PROP-ROOT C3 E3 G3      | C3 Eb3 Ab3    | Bb2 Eb3 G3    | Bb2 D3 F3     
+           total 2.7  max 2  common 1.00  bass 0.7  root-bass 50%  drift 2.0  range 2.0
+--- Cm Ab Eb Bb  [minor] ---
+  plain    C3 Eb3 G3     | Ab3 C4 Eb4    | Eb3 G3 Bb3    | Bb3 D4 F4     
+           total 20.3  max 9  common 0.33  bass 6.7  root-bass 100%  drift 10.3  range 10.3
+  SMOOTH   C3 Eb3 G3     | C3 Eb3 Ab3    | Eb3 G3 Bb3    | D3 F3 Bb3     
+           total 4.3  max 4  common 1.33  bass 1.3  root-bass 50%  drift 2.3  range 3.3
+  PROPOSED C3 Eb3 G3     | C3 Eb3 Ab3    | Bb2 Eb3 G3    | Bb2 D3 F3     
+           total 2.3  max 2  common 1.33  bass 0.7  root-bass 50%  drift 1.7  range 2.0
+  PROP-ROOT C3 Eb3 G3     | C3 Eb3 Ab3    | Bb2 Eb3 G3    | Bb2 D3 F3     
+           total 2.3  max 2  common 1.33  bass 0.7  root-bass 50%  drift 1.7  range 2.0
+--- Cm Fm G Cm (harmonic-minor V)  [minor] ---
+  plain    C3 Eb3 G3     | F3 Ab3 C4     | G3 B3 D4      | C3 Eb3 G3     
+           total 14.7  max 8  common 0.33  bass 4.7  root-bass 100%  drift 0.0  range 7.3
+  SMOOTH   C3 Eb3 G3     | C3 F3 Ab3     | B2 D3 G3      | C3 Eb3 G3     
+           total 3.3  max 3  common 0.67  bass 0.7  root-bass 50%  drift 0.0  range 1.7
+  PROPOSED C3 Eb3 G3     | C3 F3 Ab3     | B2 D3 G3      | C3 Eb3 G3     
+           total 3.3  max 3  common 0.67  bass 0.7  root-bass 50%  drift 0.0  range 1.7
+  PROP-ROOT C3 Eb3 G3     | C3 F3 Ab3     | B2 D3 G3      | C3 Eb3 G3     
+           total 3.3  max 3  common 0.67  bass 0.7  root-bass 50%  drift 0.0  range 1.7
+--- Dorian Cm F Cm F  [modal] ---
+  plain    C3 Eb3 G3     | F3 A3 C4      | C3 Eb3 G3     | F3 A3 C4      
+           total 16.0  max 6  common 0.00  bass 5.0  root-bass 100%  drift 5.3  range 5.3
+  SMOOTH   C3 Eb3 G3     | C3 F3 A3      | C3 Eb3 G3     | C3 F3 A3      
+           total 4.0  max 2  common 1.00  bass 0.0  root-bass 50%  drift 1.3  range 1.3
+  PROPOSED C3 Eb3 G3     | C3 F3 A3      | C3 Eb3 G3     | C3 F3 A3      
+           total 4.0  max 2  common 1.00  bass 0.0  root-bass 50%  drift 1.3  range 1.3
+  PROP-ROOT C3 Eb3 G3     | C3 F3 A3      | C3 Eb3 G3     | C3 F3 A3      
+           total 4.0  max 2  common 1.00  bass 0.0  root-bass 50%  drift 1.3  range 1.3
+--- Mixolydian C Bb F C  [modal] ---
+  plain    C3 E3 G3      | Bb3 D4 F4     | F3 A3 C4      | C3 E3 G3      
+           total 20.0  max 10  common 0.00  bass 6.7  root-bass 100%  drift 0.0  range 10.0
+  SMOOTH   C3 E3 G3      | Bb2 D3 F3     | A2 C3 F3      | C3 E3 G3      
+           total 6.0  max 4  common 0.67  bass 2.0  root-bass 75%  drift 0.0  range 3.0
+  PROPOSED C3 E3 G3      | Bb2 D3 F3     | A2 C3 F3      | G2 C3 E3      
+           total 4.0  max 2  common 0.67  bass 1.7  root-bass 50%  drift 4.0  range 4.0
+  PROP-ROOT C3 E3 G3      | Bb2 D3 F3     | A2 C3 F3      | G2 C3 E3      
+           total 4.0  max 2  common 0.67  bass 1.7  root-bass 50%  drift 4.0  range 4.0
+--- Lydian C D C D  [modal] ---
+  plain    C3 E3 G3      | D3 F#3 A3     | C3 E3 G3      | D3 F#3 A3     
+           total 6.0  max 2  common 0.00  bass 2.0  root-bass 100%  drift 2.0  range 2.0
+  SMOOTH   C3 E3 G3      | D3 F#3 A3     | C3 E3 G3      | D3 F#3 A3     
+           total 6.0  max 2  common 0.00  bass 2.0  root-bass 100%  drift 2.0  range 2.0
+  PROPOSED C3 E3 G3      | D3 F#3 A3     | C3 E3 G3      | D3 F#3 A3     
+           total 6.0  max 2  common 0.00  bass 2.0  root-bass 100%  drift 2.0  range 2.0
+  PROP-ROOT C3 E3 G3      | D3 F#3 A3     | C3 E3 G3      | D3 F#3 A3     
+           total 6.0  max 2  common 0.00  bass 2.0  root-bass 100%  drift 2.0  range 2.0
+--- soul Cmaj7 Am7 Dm7 G7  [soul / R&B extended] ---
+  plain    C3 E3 G3 B3   | A3 C4 E4 G4   | D3 F3 A3 C4   | G3 B3 D4 F4   
+           total 27.7  max 9  common 0.67  bass 7.0  root-bass 100%  drift 6.8  range 8.5
+  SMOOTH   C3 E3 G3 B3   | E3 G3 A3 C4   | D3 F3 A3 C4   | D3 F3 G3 B3   
+           total 5.7  max 4  common 2.00  bass 2.0  root-bass 50%  drift 0.8  range 2.5
+  PROPOSED C3 E3 G3 B3   | C3 E3 G3 A3   | C3 D3 F3 A3   | B2 D3 F3 G3   
+           total 3.0  max 2  common 2.33  bass 0.3  root-bass 25%  drift 2.2  range 2.2
+  PROP-ROOT C3 E3 G3 B3   | A2 E3 G3 C4   | A2 D3 F3 C4   | G2 D3 F3 B3   
+           total 3.7  max 3  common 2.00  bass 1.7  root-bass 75%  drift 2.2  range 2.2
+--- soul Fmaj7 Em7 Dm7 Cmaj7  [soul / R&B extended] ---
+  plain    F3 A3 C4 E4   | E3 G3 B3 D4   | D3 F3 A3 C4   | C3 E3 G3 B3   
+           total 6.7  max 2  common 0.00  bass 1.7  root-bass 100%  drift 5.0  range 5.0
+  SMOOTH   F3 A3 C4 E4   | G3 B3 D4 E4   | F3 A3 C4 D4   | E3 G3 B3 C4   
+           total 6.7  max 2  common 1.00  bass 1.7  root-bass 25%  drift 2.0  range 3.5
+  PROPOSED F3 A3 C4 E4   | E3 G3 B3 D4   | F3 A3 C4 D4   | E3 G3 B3 C4   
+           total 5.3  max 2  common 0.67  bass 1.0  root-bass 50%  drift 2.0  range 2.0
+  PROP-ROOT F3 A3 C4 E4   | E3 G3 B3 D4   | D3 F3 A3 C4   | C3 E3 G3 B3   
+           total 6.7  max 2  common 0.00  bass 1.7  root-bass 100%  drift 5.0  range 5.0
+--- jazz Dm7 G7 Cmaj7 Cmaj7  [jazz-influenced ii-V-I] ---
+  plain    D3 F3 A3 C4   | G3 B3 D4 F4   | C3 E3 G3 B3   | C3 E3 G3 B3   
+           total 16.0  max 7  common 2.00  bass 4.0  root-bass 100%  drift 1.5  range 6.8
+  SMOOTH   D3 F3 A3 C4   | D3 F3 G3 B3   | E3 G3 B3 C4   | E3 G3 B3 C4   
+           total 4.0  max 4  common 2.67  bass 0.7  root-bass 25%  drift 1.5  range 2.2
+  PROPOSED D3 F3 A3 C4   | D3 F3 G3 B3   | C3 E3 G3 B3   | C3 E3 G3 B3   
+           total 2.0  max 2  common 2.67  bass 0.7  root-bass 75%  drift 1.5  range 1.5
+  PROP-ROOT D3 F3 A3 C4   | D3 F3 G3 B3   | C3 E3 G3 B3   | C3 E3 G3 B3   
+           total 2.0  max 2  common 2.67  bass 0.7  root-bass 75%  drift 1.5  range 1.5
+--- jazz Em7 A7 Dm7 G7 Cmaj7 (iii-VI-ii-V-I)  [jazz-influenced ii-V-I] ---
+  plain    E3 G3 B3 D4   | A3 Db4 E4 Ab4 | D3 F3 A3 C4   | G3 B3 D4 F4   | C3 E3 G3 B3   
+           total 25.0  max 8  common 0.75  bass 6.0  root-bass 100%  drift 3.5  range 9.0
+  SMOOTH   E3 G3 B3 D4   | E3 Ab3 A3 Db4 | F3 A3 C4 D4   | F3 G3 B3 D4   | E3 G3 B3 C4   
+           total 4.0  max 3  common 1.50  bass 0.5  root-bass 20%  drift 0.5  range 1.5
+  PROPOSED E3 G3 B3 D4   | E3 Ab3 A3 Db4 | D3 F3 A3 C4   | D3 F3 G3 B3   | C3 E3 G3 B3   
+           total 4.0  max 3  common 1.50  bass 1.0  root-bass 60%  drift 3.5  range 3.5
+  PROP-ROOT E3 G3 B3 D4   | E3 Ab3 A3 Db4 | D3 F3 A3 C4   | D3 F3 G3 B3   | C3 E3 G3 B3   
+           total 4.0  max 3  common 1.50  bass 1.0  root-bass 60%  drift 3.5  range 3.5
+--- chromatic mediants C E Ab C  [chromatic mediants] ---
+  plain    C3 E3 G3      | E3 Ab3 B3     | Ab3 C4 Eb4    | C3 E3 G3      
+           total 16.0  max 8  common 0.67  bass 5.3  root-bass 100%  drift 0.0  range 8.0
+  SMOOTH   C3 E3 G3      | B2 E3 Ab3     | C3 Eb3 Ab3    | C3 E3 G3      
+           total 2.0  max 1  common 1.00  bass 0.7  root-bass 50%  drift 0.0  range 0.0
+  PROPOSED C3 E3 G3      | B2 E3 Ab3     | C3 Eb3 Ab3    | C3 E3 G3      
+           total 2.0  max 1  common 1.00  bass 0.7  root-bass 50%  drift 0.0  range 0.0
+  PROP-ROOT C3 E3 G3      | B2 E3 Ab3     | C3 Eb3 Ab3    | C3 E3 G3      
+           total 2.0  max 1  common 1.00  bass 0.7  root-bass 50%  drift 0.0  range 0.0
+--- chromatic mediants C Eb Gb(F#) A  [chromatic mediants] ---
+  plain    C3 E3 G3      | Eb3 G3 Bb3    | F#3 Bb3 Db4   | A3 Db4 E4     
+           total 9.0  max 3  common 1.00  bass 3.0  root-bass 100%  drift 9.0  range 9.0
+  SMOOTH   C3 E3 G3      | Eb3 G3 Bb3    | F#3 Bb3 Db4   | A3 Db4 E4     
+           total 9.0  max 3  common 1.00  bass 3.0  root-bass 100%  drift 9.0  range 9.0
+  PROPOSED C3 E3 G3      | Bb2 Eb3 G3    | Bb2 Db3 F#3   | A2 Db3 E3     
+           total 3.0  max 2  common 1.00  bass 1.0  root-bass 50%  drift 3.0  range 3.0
+  PROP-ROOT C3 E3 G3      | Bb2 Eb3 G3    | Bb2 Db3 F#3   | A2 Db3 E3     
+           total 3.0  max 2  common 1.00  bass 1.0  root-bass 50%  drift 3.0  range 3.0
+--- drone Dm C Dm Bb  [drone / modal] ---
+  plain    D3 F3 A3      | C3 E3 G3      | D3 F3 A3      | Bb3 D4 F4     
+           total 11.7  max 9  common 0.00  bass 4.0  root-bass 100%  drift 8.3  range 10.0
+  SMOOTH   D3 F3 A3      | C3 E3 G3      | D3 F3 A3      | D3 F3 Bb3     
+           total 3.7  max 2  common 0.67  bass 1.3  root-bass 75%  drift 0.3  range 2.0
+  PROPOSED D3 F3 A3      | C3 E3 G3      | D3 F3 A3      | D3 F3 Bb3     
+           total 3.7  max 2  common 0.67  bass 1.3  root-bass 75%  drift 0.3  range 2.0
+  PROP-ROOT D3 F3 A3      | C3 E3 G3      | D3 F3 A3      | D3 F3 Bb3     
+           total 3.7  max 2  common 0.67  bass 1.3  root-bass 75%  drift 0.3  range 2.0
+--- strange C F# Eb A Db  [deliberately strange] ---
+  plain    C3 E3 G3      | F#3 Bb3 Db4   | Eb3 G3 Bb3    | A3 Db4 E4     | Db3 F3 Ab3    
+           total 17.2  max 8  common 0.25  bass 5.8  root-bass 100%  drift 1.0  range 9.0
+  SMOOTH   C3 E3 G3      | Bb2 Db3 F#3   | Bb2 Eb3 G3    | A2 Db3 E3     | Ab2 Db3 F3    
+           total 4.2  max 3  common 0.50  bass 1.0  root-bass 40%  drift 3.0  range 3.0
+  PROPOSED C3 E3 G3      | Db3 F#3 Bb3   | Eb3 G3 Bb3    | E3 A3 Db4     | F3 Ab3 Db4    
+           total 4.2  max 3  common 0.50  bass 1.2  root-bass 40%  drift 5.0  range 5.0
+  PROP-ROOT C3 E3 G3      | Db3 F#3 Bb3   | Eb3 G3 Bb3    | E3 A3 Db4     | F3 Ab3 Db4    
+           total 4.2  max 3  common 0.50  bass 1.2  root-bass 40%  drift 5.0  range 5.0
+--- strange C Db Dm Ebm E  [deliberately strange] ---
+  plain    C3 E3 G3      | Db3 F3 Ab3    | D3 F3 A3      | Eb3 F#3 Bb3   | E3 Ab3 B3     
+           total 3.0  max 2  common 0.25  bass 1.0  root-bass 100%  drift 4.0  range 4.0
+  SMOOTH   C3 E3 G3      | Db3 F3 Ab3    | D3 F3 A3      | Eb3 F#3 Bb3   | E3 Ab3 B3     
+           total 3.0  max 2  common 0.25  bass 1.0  root-bass 100%  drift 4.0  range 4.0
+  PROPOSED C3 E3 G3      | Db3 F3 Ab3    | D3 F3 A3      | Eb3 F#3 Bb3   | E3 Ab3 B3     
+           total 3.0  max 2  common 0.25  bass 1.0  root-bass 100%  drift 4.0  range 4.0
+  PROP-ROOT C3 E3 G3      | Db3 F3 Ab3    | D3 F3 A3      | Eb3 F#3 Bb3   | E3 Ab3 B3     
+           total 3.0  max 2  common 0.25  bass 1.0  root-bass 100%  drift 4.0  range 4.0
+
+=== Averages over 21 fixtures ===
+  plain     total/transition 15.31  worst single leap 6.9  common tones 0.46  bass move 4.79  root-in-bass 100.00%  centroid range 7.82
+  SMOOTH    total/transition 4.38  worst single leap 2.8  common tones 1.00  bass move 1.18  root-in-bass 52.46%  centroid range 2.58
+  PROPOSED  total/transition 3.43  worst single leap 2.0  common tones 1.00  bass move 0.96  root-in-bass 50.79%  centroid range 2.49
+  PROP-ROOT total/transition 3.56  worst single leap 2.1  common tones 0.95  bass move 1.08  root-in-bass 56.75%  centroid range 2.69

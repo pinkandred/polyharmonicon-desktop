@@ -1,0 +1,12 @@
+
+== EUCLID: the instrument's generator against Bjorklund, every length 1…32, every pulse count (equal up to rotation?) ==
+cases 560: same pattern as Bjorklund up to rotation: 560, different: 0  (identical without rotation: 64)
+PH E(5,8) = .x.xx.xx   Bjorklund E(5,8) = x.xx.xx.
+PH E(3,8) = ..x..x.x   Bjorklund E(3,8) = x..x..x.
+PH E(7,12)= .x.x.xx.x.xx   Bjorklund E(7,12)= x.xx.x.xx.x.
+
+== EUCLID on a MELODIC track wipes every other row: the melody becomes one repeated pitch (lastPlayed row) ==
+before: 7 notes, 4 distinct pitches; after E(5,16) on row 7: 5 notes, 1 distinct pitches · onKept 0.29 onAdd 0.60 noteKept 0.14 rhythmEd 0.50 (rot 0.38) dens× 0.71 syncΔ 7.00 contour 0.00 pcΔ 0.71 regΔ -1.43 ivΔ 1.00 accent 1.00 motif 0.00
+
+== EUCLID is a one-shot WRITE, not a live rule: shortening the track afterwards truncates, it does not redistribute (T-1 redistributes) ==
+E(5,16) steps [3, 6, 9, 12, 15] → length 12 plays steps [3, 6, 9]: 3 pulses (E(5,12) would keep 5)

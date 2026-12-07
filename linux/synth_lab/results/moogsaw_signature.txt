@@ -1,0 +1,21 @@
+moog_m043 f0 98.1: plateau scale 0.862
+   H1: residual sin -0.3699 cos -0.2844  (|H| re plateau-scaled ideal +2.92 dB)
+   H2: residual sin -0.0762 cos +0.0133  (|H| re plateau-scaled ideal +1.23 dB)
+   H3: residual sin -0.0160 cos +0.0264  (|H| re plateau-scaled ideal +0.43 dB)
+   H4: residual sin +0.0020 cos +0.0141  (|H| re plateau-scaled ideal -0.06 dB)
+   H5: residual sin +0.0041 cos +0.0091  (|H| re plateau-scaled ideal -0.17 dB)
+   H6: residual sin +0.0068 cos +0.0049  (|H| re plateau-scaled ideal -0.36 dB)
+moog_m057 f0 220.6: plateau scale 0.894
+   H1: residual sin -0.4365 cos -0.1205  (|H| re plateau-scaled ideal +3.18 dB)
+   H2: residual sin -0.0887 cos +0.0294  (|H| re plateau-scaled ideal +1.43 dB)
+   H3: residual sin -0.0255 cos +0.0288  (|H| re plateau-scaled ideal +0.67 dB)
+   H4: residual sin -0.0063 cos +0.0119  (|H| re plateau-scaled ideal +0.23 dB)
+   H5: residual sin -0.0013 cos +0.0045  (|H| re plateau-scaled ideal +0.06 dB)
+   H6: residual sin +0.0037 cos -0.0019  (|H| re plateau-scaled ideal -0.20 dB)
+moog_m071 f0 495.4: plateau scale 0.774
+   H1: residual sin -0.7053 cos -0.0268  (|H| re plateau-scaled ideal +4.64 dB)
+   H2: residual sin -0.1935 cos +0.0695  (|H| re plateau-scaled ideal +2.89 dB)
+   H3: residual sin -0.0905 cos +0.0555  (|H| re plateau-scaled ideal +2.16 dB)
+   H4: residual sin -0.0514 cos +0.0334  (|H| re plateau-scaled ideal +1.68 dB)
+   H5: residual sin -0.0322 cos +0.0249  (|H| re plateau-scaled ideal +1.35 dB)
+   H6: residual sin -0.0163 cos +0.0157  (|H| re plateau-scaled ideal +0.84 dB)

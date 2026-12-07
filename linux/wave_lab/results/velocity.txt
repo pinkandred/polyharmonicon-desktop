@@ -1,0 +1,21 @@
+VELOCITY AND SCAN CONTOUR (through VoicePool; filter ENV off so only the oscillator moves; note 130.8 Hz, 0.5 s held)
+centroid/energy>2k/level over the first 300 ms of the note
+
+  table 13 Sync
+   classic voice  583 Hz/-20.6 dB  583 Hz/-20.6 dB  583 Hz/-20.6 dB  583 Hz/-20.6 dB  583 Hz/-20.6 dB  583 Hz/-20.6 dB
+   new, VEL>SCAN 0, SCAN ENV 0  596 Hz/-23.5 dB  596 Hz/-23.5 dB  596 Hz/-23.5 dB  596 Hz/-23.5 dB  596 Hz/-23.5 dB  596 Hz/-23.5 dB
+   new, VEL>SCAN 100 %  237 Hz/-29.9 dB  311 Hz/-26.8 dB  596 Hz/-23.5 dB  756 Hz/-22.5 dB  873 Hz/-20.9 dB 1185 Hz/-20.8 dB
+   new, VEL>SCAN 100 % + SCAN ENV +60 %  625 Hz/-23.5 dB  824 Hz/-21.7 dB 1291 Hz/-19.9 dB 1680 Hz/ -5.1 dB 2036 Hz/ -1.8 dB 1983 Hz/ -2.2 dB
+
+  table 2 Bright Saw
+   classic voice  256 Hz/-19.1 dB  256 Hz/-19.1 dB  256 Hz/-19.1 dB  256 Hz/-19.1 dB  256 Hz/-19.1 dB  256 Hz/-19.1 dB
+   new, VEL>SCAN 0, SCAN ENV 0  276 Hz/-19.1 dB  276 Hz/-19.1 dB  276 Hz/-19.1 dB  276 Hz/-19.1 dB  276 Hz/-19.1 dB  276 Hz/-19.1 dB
+   new, VEL>SCAN 100 %  356 Hz/-15.6 dB  319 Hz/-16.9 dB  276 Hz/-19.1 dB  241 Hz/-22.1 dB  222 Hz/-25.3 dB  220 Hz/-26.2 dB
+   new, VEL>SCAN 100 % + SCAN ENV +60 %  269 Hz/-19.5 dB  232 Hz/-23.4 dB  227 Hz/-25.2 dB  252 Hz/-22.4 dB  269 Hz/-21.1 dB  267 Hz/-21.2 dB
+
+  table 4 Vocal
+   classic voice  603 Hz/-21.4 dB  603 Hz/-21.4 dB  603 Hz/-21.4 dB  603 Hz/-21.4 dB  603 Hz/-21.4 dB  603 Hz/-21.4 dB
+   new, VEL>SCAN 0, SCAN ENV 0  622 Hz/-26.8 dB  622 Hz/-26.8 dB  622 Hz/-26.8 dB  622 Hz/-26.8 dB  622 Hz/-26.8 dB  622 Hz/-26.8 dB
+   new, VEL>SCAN 100 %  502 Hz/-29.7 dB  540 Hz/-28.2 dB  622 Hz/-26.8 dB  732 Hz/-26.3 dB  818 Hz/-26.3 dB  868 Hz/-23.8 dB
+   new, VEL>SCAN 100 % + SCAN ENV +60 %  642 Hz/-26.7 dB  774 Hz/-26.3 dB  905 Hz/-18.0 dB 1113 Hz/-10.2 dB 1267 Hz/ -7.9 dB 1246 Hz/ -8.2 dB
+   columns: velocity 0.15 0.30 0.50 0.70 0.85 1.00 (VEL>AMP 0 so the level is the same at every velocity; classic has no other velocity path)

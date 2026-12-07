@@ -1,0 +1,42 @@
+
+BAND-LIMITING SWEEP — source saw64 (see name), semitone steps 24 Hz…12.5 kHz, 48 kHz
+err = brightness (spectral centroid, ≤20 kHz) of the rendered tone vs the ideal truncation, dB; jump = largest change of err between semitone neighbours (notes up to 6 kHz; above that even the ideal loses a harmonic per semitone);
+alias = inharmonic energy (total, dB re total) — energy that is not on a harmonic of the note
+candidate max|err|≤6k mean err jump dB jump @Hz worst alias
+OLD octave bands      1.72     -0.44     1.724      3255      -80.6
+NEW 1/oct zone 0.0      2.59     -0.65     1.867      5166      -80.6
+NEW 1/oct zone 1.0      3.34     -1.30     0.715      5166      -80.6
+NEW 2/oct zone 0.0      1.28     -0.35     1.276      3653      -80.6
+NEW 2/oct zone 0.5      1.70     -0.52     0.694      5166      -80.6
+NEW 2/oct zone 1.0      1.95     -0.68     0.501      5166      -80.6
+NEW 3/oct zone 0.5      1.20     -0.31     0.720      5166      -80.6
+NEW 4/oct zone 0.5      0.90     -0.26     0.843      5799      -80.6
+NEW 4/oct zone 0.5 +cubic<240      0.90     -0.25     0.843      5799      -80.8
+
+BAND-LIMITING SWEEP — source flat64 (see name), semitone steps 24 Hz…12.5 kHz, 48 kHz
+err = brightness (spectral centroid, ≤20 kHz) of the rendered tone vs the ideal truncation, dB; jump = largest change of err between semitone neighbours (notes up to 6 kHz; above that even the ideal loses a harmonic per semitone);
+alias = inharmonic energy (total, dB re total) — energy that is not on a harmonic of the note
+candidate max|err|≤6k mean err jump dB jump @Hz worst alias
+OLD octave bands      5.38     -1.40     5.377      1627      -63.5
+NEW 1/oct zone 0.0      6.02     -1.99     5.603       323      -63.5
+NEW 1/oct zone 1.0      7.92     -3.68     1.902      5166      -63.6
+NEW 2/oct zone 0.0      3.52     -1.06     3.522      3653      -63.5
+NEW 2/oct zone 0.5      4.34     -1.56     1.842      5166      -63.5
+NEW 2/oct zone 1.0      4.46     -2.04     1.632      5166      -63.5
+NEW 3/oct zone 0.5      3.17     -0.95     2.093      3870      -63.5
+NEW 4/oct zone 0.5      2.13     -0.78     2.035      5799      -63.5
+NEW 4/oct zone 0.5 +cubic<240      2.13     -0.78     2.035      5799      -64.0
+
+BAND-LIMITING SWEEP — source flat400 (see name), semitone steps 24 Hz…12.5 kHz, 48 kHz
+err = brightness (spectral centroid, ≤20 kHz) of the rendered tone vs the ideal truncation, dB; jump = largest change of err between semitone neighbours (notes up to 6 kHz; above that even the ideal loses a harmonic per semitone);
+alias = inharmonic energy (total, dB re total) — energy that is not on a harmonic of the note
+candidate max|err|≤6k mean err jump dB jump @Hz worst alias
+OLD octave bands      5.38     -2.69     5.377      1627      -42.0
+NEW 1/oct zone 0.0      6.02     -2.98     5.494      1292      -34.8
+NEW 1/oct zone 1.0      7.92     -5.57     1.902      5166      -39.9
+NEW 2/oct zone 0.0      3.52     -1.56     3.522      3653      -34.8
+NEW 2/oct zone 0.5      4.34     -2.33     1.842      5166      -34.8
+NEW 2/oct zone 1.0      4.46     -3.06     1.632      5166      -35.5
+NEW 3/oct zone 0.5      3.17     -1.49     2.093      3870      -34.8
+NEW 4/oct zone 0.5      2.13     -1.19     2.035      5799      -34.8
+NEW 4/oct zone 0.5 +cubic<240      2.13     -1.14     2.035      5799      -42.6

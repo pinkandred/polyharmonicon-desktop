@@ -1,0 +1,11 @@
+
+== DICE / determinism: the same project seed, two runs of 64 loops with trig 30 · vel 40 · oct 20 · zone ADJACENT · ratchet 30 ==
+DICE FREE  run A == run B: false   distinct loops in 64: 64   first loop equal to an earlier one: none   exact cycle of the whole run: none
+DICE 1     run A == run B: true   distinct loops in 64: 64   first loop equal to an earlier one: none   exact cycle of the whole run: none
+DICE 2     run A == run B: true   distinct loops in 64: 32   first loop equal to an earlier one: loop 1   exact cycle of the whole run: none
+DICE 4     run A == run B: true   distinct loops in 64: 16   first loop equal to an earlier one: loop 1   exact cycle of the whole run: none
+DICE 8     run A == run B: true   distinct loops in 64: 8   first loop equal to an earlier one: loop 1   exact cycle of the whole run: none
+
+== DICE does not govern: MUTATION · play direction RND/BROWN · RANDOMIZE · SCRAMBLE · chord STRUM roll · live notes (checked by running twice with the same seed) ==
+MUT 50 under DICE 2, same seed: grids identical after 32 loops = false
+play dir RND under DICE 2, same seed: step order identical = false

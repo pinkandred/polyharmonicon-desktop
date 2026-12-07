@@ -1,0 +1,27 @@
+
+== ROLE-AWARE MUTATION at distance 0.3: what each role keeps (200 trials per phrase) ==
+four-on-the-floor  anchors 4/15 kept 1.00 · note-count ratio 1.03 ± 0.08 | onKept 0.97 onAdd 0.11 noteKept 0.96 rhythmEd 0.08 dens× 1.10 syncΔ 0.06 contour 0.96 pcΔ 0.04 regΔ -0.04 ivΔ 0.12
+syncopated-drums   anchors 3/25 kept 1.00 · note-count ratio 0.99 ± 0.05 | onKept 0.99 onAdd 0.00 noteKept 0.96 rhythmEd 0.01 dens× 0.99 syncΔ 0.00 contour 0.95 pcΔ 0.03 regΔ -0.05 ivΔ 0.05
+bass-ostinato      anchors 2/7 kept 1.00 · note-count ratio 1.01 ± 0.07 | onKept 0.97 onAdd 0.04 noteKept 0.88 rhythmEd 0.03 dens× 1.01 syncΔ -0.21 contour 0.92 pcΔ 0.08 regΔ -0.09 ivΔ 0.23
+bass-pedal         anchors 2/2 kept 1.00 · note-count ratio 1.07 ± 0.17 | onKept 1.00 onAdd 0.04 noteKept 1.00 rhythmEd 0.01 dens× 1.07 syncΔ 0.13 contour 1.00 pcΔ 0.02 regΔ 0.00 ivΔ 0.05
+simple-melody      anchors 3/7 kept 1.00 · note-count ratio 1.00 ± 0.06 | onKept 0.97 onAdd 0.04 noteKept 0.91 rhythmEd 0.03 dens× 1.00 syncΔ 0.21 contour 0.97 pcΔ 0.07 regΔ 0.03 ivΔ 0.09
+chord-rhythm       anchors 18/18 kept 1.00 · note-count ratio 1.03 ± 0.04 | onKept 1.00 onAdd 0.08 noteKept 1.00 rhythmEd 0.04 dens× 1.09 syncΔ 0.17 contour 1.00 pcΔ 0.02 regΔ 0.06 ivΔ 0.08
+sparse-ambient     anchors 1/4 kept 1.00 · note-count ratio 0.96 ± 0.09 | onKept 0.91 onAdd 0.05 noteKept 0.78 rhythmEd 0.02 dens× 0.96 syncΔ 0.15 contour 0.91 pcΔ 0.11 regΔ 0.08 ivΔ 0.35
+dense-electronic   anchors 2/16 kept 1.00 · note-count ratio 0.99 ± 0.03 | onKept 0.97 onAdd 0.00 noteKept 0.90 rhythmEd 0.03 dens× 0.97 syncΔ 0.16 contour 0.92 pcΔ 0.06 regΔ -0.04 ivΔ 0.16
+
+== DIMENSION LOCKS: 'mutate it but don't touch the rhythm' / 'keep the notes' (distance 0.4, 200 trials) ==
+simple-melody      free             onKept 0.97 onAdd 0.03 noteKept 0.91 rhythmEd 0.03 dens× 1.00 syncΔ 0.12 contour 0.96 pcΔ 0.06 regΔ 0.01 ivΔ 0.11
+simple-melody      rhythm locked    onKept 1.00 onAdd 0.00 noteKept 0.92 rhythmEd 0.00 dens× 1.00 syncΔ 0.00 contour 0.95 pcΔ 0.06 regΔ 0.06 ivΔ 0.09
+simple-melody      pitch locked     onKept 0.90 onAdd 0.09 noteKept 0.90 rhythmEd 0.09 dens× 0.99 syncΔ 0.40 contour 1.00 pcΔ 0.06 regΔ 0.01 ivΔ 0.12
+simple-melody      velocity locked  onKept 0.97 onAdd 0.03 noteKept 0.91 rhythmEd 0.03 dens× 1.00 syncΔ 0.12 contour 0.96 pcΔ 0.06 regΔ 0.01 ivΔ 0.11
+simple-melody      density locked   onKept 0.97 onAdd 0.03 noteKept 0.91 rhythmEd 0.03 dens× 1.00 syncΔ 0.27 contour 0.95 pcΔ 0.04 regΔ 0.04 ivΔ 0.08
+syncopated-drums   free             onKept 0.99 onAdd 0.00 noteKept 0.96 rhythmEd 0.01 dens× 0.99 syncΔ 0.00 contour 0.95 pcΔ 0.03 regΔ -0.05 ivΔ 0.05
+syncopated-drums   rhythm locked    onKept 1.00 onAdd 0.00 noteKept 1.00 rhythmEd 0.00 dens× 1.00 syncΔ 0.00 contour 1.00 pcΔ 0.00 regΔ 0.00 ivΔ 0.00
+syncopated-drums   pitch locked     onKept 0.99 onAdd 0.00 noteKept 0.96 rhythmEd 0.01 dens× 0.99 syncΔ 0.00 contour 0.95 pcΔ 0.03 regΔ -0.05 ivΔ 0.05
+syncopated-drums   velocity locked  onKept 0.99 onAdd 0.00 noteKept 0.96 rhythmEd 0.01 dens× 0.99 syncΔ 0.00 contour 0.94 pcΔ 0.04 regΔ -0.05 ivΔ 0.06
+syncopated-drums   density locked   onKept 1.00 onAdd 0.00 noteKept 0.97 rhythmEd 0.00 dens× 1.00 syncΔ 0.00 contour 1.00 pcΔ 0.00 regΔ 0.00 ivΔ 0.00
+bass-ostinato      free             onKept 0.96 onAdd 0.03 noteKept 0.87 rhythmEd 0.03 dens× 1.00 syncΔ -0.17 contour 0.92 pcΔ 0.09 regΔ -0.10 ivΔ 0.22
+bass-ostinato      rhythm locked    onKept 1.00 onAdd 0.00 noteKept 0.86 rhythmEd 0.00 dens× 1.00 syncΔ 0.00 contour 0.87 pcΔ 0.11 regΔ -0.19 ivΔ 0.31
+bass-ostinato      pitch locked     onKept 0.90 onAdd 0.09 noteKept 0.90 rhythmEd 0.09 dens× 1.00 syncΔ -0.49 contour 1.00 pcΔ 0.05 regΔ 0.11 ivΔ 0.08
+bass-ostinato      velocity locked  onKept 0.96 onAdd 0.03 noteKept 0.87 rhythmEd 0.03 dens× 1.00 syncΔ -0.17 contour 0.92 pcΔ 0.09 regΔ -0.10 ivΔ 0.22
+bass-ostinato      density locked   onKept 0.98 onAdd 0.03 noteKept 0.86 rhythmEd 0.02 dens× 1.00 syncΔ 0.01 contour 0.89 pcΔ 0.09 regΔ -0.17 ivΔ 0.25

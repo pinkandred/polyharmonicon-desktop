@@ -1,0 +1,96 @@
+##### CURRENT CHORD-SUGGESTION AUDIT (production code, driven through @testable import) #####
+
+=== 1. What the engine suggests: key C, every scale, every degree (rank order, left = pad 1) ===
+
+-- scale Major (row-0 tonic = C) --
+  from I[C]           -> IV[F]  iv (Min)[Fm]  V[G]  vi[Am]  bVI (Maj)[Ab]  ii[Dm]  bVII (Maj)[Bb]
+  from ii[Dm]         -> V[G]  vi[Am]  vii°[Bdim]  bVII (Maj)[Bb]  iv (Min)[Fm]  iii[Em]  bVI (Maj)[Ab]
+  from iii[Em]        -> vi[Am]  vii°[Bdim]  I[C]  IV[F]  iv (Min)[Fm]  bVI (Maj)[Ab]  bVII (Maj)[Bb]
+  from IV[F]          -> bVII (Maj)[Bb]  I[C]  ii[Dm]  iv (Min)[Fm]  vii°[Bdim]  bVI (Maj)[Ab]  V[G]
+  from V[G]           -> I[C]  ii[Dm]  iii[Em]  bVII (Maj)[Bb]  vi[Am]  iv (Min)[Fm]  bVI (Maj)[Ab]
+  from vi[Am]         -> ii[Dm]  iii[Em]  IV[F]  iv (Min)[Fm]  bVI (Maj)[Ab]  vii°[Bdim]  bVII (Maj)[Bb]
+  from vii°[Bdim]     -> iii[Em]  V[G]  bVII (Maj)[Bb]  IV[F]  iv (Min)[Fm]  I[C]  bVI (Maj)[Ab]
+
+-- scale Minor (row-0 tonic = C) --
+  from i[Cm]          -> iv[Fm]  IV (Maj)[F]  v[Gm]  VI[Ab]  V (Maj)[G]  ii°[Ddim]
+  from ii°[Ddim]      -> v[Gm]  V (Maj)[G]  VII[Bb]  VI[Ab]  IV (Maj)[F]  III[Eb]
+  from III[Eb]        -> VI[Ab]  VII[Bb]  i[Cm]  V (Maj)[G]  iv[Fm]  IV (Maj)[F]
+  from iv[Fm]         -> VII[Bb]  i[Cm]  ii°[Ddim]  IV (Maj)[F]  VI (Maj)[Ab]  v[Gm]  V (Maj)[G]
+  from v[Gm]          -> i[Cm]  ii°[Ddim]  III[Eb]  V (Maj)[G]  VI[Ab]  IV (Maj)[F]
+  from VI[Ab]         -> III[Eb]  iv[Fm]  ii°[Ddim]  IV (Maj)[F]  VII[Bb]  V (Maj)[G]
+  from VII[Bb]        -> III[Eb]  iv[Fm]  v[Gm]  IV (Maj)[F]  V (Maj)[G]  i[Cm]  VI (Maj)[Ab]
+
+-- scale Dorian (row-0 tonic = C) --
+  from i[Cm]          -> iv[F]  IV (Maj)[F]  v[Gm]  VI[Adim]  V (Maj)[G]  VI (Maj)[Ab]  ii°[Dm]
+  from ii°[Dm]        -> v[Gm]  V (Maj)[G]  VI[Adim]  VII[Bb]  IV (Maj)[F]  III[Eb]  VI (Maj)[Ab]
+  from III[Eb]        -> VI (Maj)[Ab]  VII[Bb]  i[Cm]  VI[Adim]  V (Maj)[G]  iv[F]  IV (Maj)[F]
+  from iv[F]          -> VII[Bb]  i[Cm]  ii°[Dm]  VI (Maj)[Ab]  v[Gm]  V (Maj)[G]
+  from v[Gm]          -> i[Cm]  ii°[Dm]  III[Eb]  V (Maj)[G]  VI[Adim]  IV (Maj)[F]  VI (Maj)[Ab]
+  from VI[Adim]       -> ii°[Dm]  iv[F]  IV (Maj)[F]  VI (Maj)[Ab]  III[Eb]  VII[Bb]  V (Maj)[G]
+  from VII[Bb]        -> III[Eb]  iv[F]  v[Gm]  IV (Maj)[F]  V (Maj)[G]  i[Cm]  VI (Maj)[Ab]
+
+-- scale Phrygian (row-0 tonic = C) --
+  from i[Cm]          -> iv[Fm]  IV (Maj)[F]  v[Gdim]  VI[Ab]  V (Maj)[G]  VI (Maj)[Ab]  ii°[Db]
+  from ii°[Db]        -> VI[Ab]  VII[Bbm]  VI (Maj)[Ab]  v[Gdim]  IV (Maj)[F]  III[Eb]  V (Maj)[G]
+  from III[Eb]        -> VI[Ab]  VI (Maj)[Ab]  VII[Bbm]  i[Cm]  V (Maj)[G]  iv[Fm]  IV (Maj)[F]
+  from iv[Fm]         -> VII[Bbm]  i[Cm]  ii°[Db]  IV (Maj)[F]  VI (Maj)[Ab]  v[Gdim]  V (Maj)[G]
+  from v[Gdim]        -> i[Cm]  III[Eb]  ii°[Db]  V (Maj)[G]  VI[Ab]  IV (Maj)[F]  VI (Maj)[Ab]
+  from VI[Ab]         -> ii°[Db]  III[Eb]  iv[Fm]  IV (Maj)[F]  VII[Bbm]  V (Maj)[G]
+  from VII[Bbm]       -> III[Eb]  iv[Fm]  v[Gdim]  IV (Maj)[F]  i[Cm]  V (Maj)[G]  VI (Maj)[Ab]
+
+-- scale Lydian (row-0 tonic = C) --
+  from I[C]           -> iv (Min)[Fm]  V[G]  vi[Am]  IV[F#dim]  bVI (Maj)[Ab]  ii[D]  bVII (Maj)[Bb]
+  from ii[D]          -> V[G]  vi[Am]  vii°[Bm]  bVII (Maj)[Bb]  iii[Em]  iv (Min)[Fm]  bVI (Maj)[Ab]
+  from iii[Em]        -> vi[Am]  vii°[Bm]  I[C]  IV[F#dim]  iv (Min)[Fm]  bVI (Maj)[Ab]  bVII (Maj)[Bb]
+  from IV[F#dim]      -> vii°[Bm]  ii[D]  I[C]  iv (Min)[Fm]  bVI (Maj)[Ab]  V[G]  bVII (Maj)[Bb]
+  from V[G]           -> I[C]  ii[D]  iii[Em]  bVII (Maj)[Bb]  vi[Am]  iv (Min)[Fm]  bVI (Maj)[Ab]
+  from vi[Am]         -> ii[D]  iii[Em]  IV[F#dim]  iv (Min)[Fm]  bVI (Maj)[Ab]  vii°[Bm]  bVII (Maj)[Bb]
+  from vii°[Bm]       -> iii[Em]  IV[F#dim]  V[G]  bVII (Maj)[Bb]  I[C]  iv (Min)[Fm]  bVI (Maj)[Ab]
+
+-- scale Mixolydian (row-0 tonic = C) --
+  from I[C]           -> IV[F]  iv (Min)[Fm]  V[Gm]  vi[Am]  bVI (Maj)[Ab]  ii[Dm]  bVII (Maj)[Bb]
+  from ii[Dm]         -> V[Gm]  vi[Am]  vii°[Bb]  bVII (Maj)[Bb]  iv (Min)[Fm]  iii[Edim]  bVI (Maj)[Ab]
+  from iii[Edim]      -> vi[Am]  I[C]  vii°[Bb]  bVII (Maj)[Bb]  IV[F]  iv (Min)[Fm]  bVI (Maj)[Ab]
+  from IV[F]          -> vii°[Bb]  bVII (Maj)[Bb]  I[C]  ii[Dm]  iv (Min)[Fm]  bVI (Maj)[Ab]  V[Gm]
+  from V[Gm]          -> I[C]  ii[Dm]  iii[Edim]  bVII (Maj)[Bb]  vi[Am]  iv (Min)[Fm]  bVI (Maj)[Ab]
+  from vi[Am]         -> ii[Dm]  iii[Edim]  IV[F]  iv (Min)[Fm]  bVI (Maj)[Ab]  vii°[Bb]  bVII (Maj)[Bb]
+  from vii°[Bb]       -> IV[F]  V[Gm]  iv (Min)[Fm]  iii[Edim]  I[C]  bVI (Maj)[Ab]
+
+=== 2. Transposition invariance (all 12 roots, all scales/degrees: same labels, same order, same relative pcs?) ===
+  checked 462 transposed situations, mismatches: 0
+
+=== 3. History sensitivity ===
+  computeSuggestions(from: ChordRef) takes ONE chord. Previous chords, the progression holder, the track's progression,
+  recent picks, repetition and phrase position are not inputs. Same chord => same row, always (deterministic, no RNG).
+  call twice from I: identical = true
+
+=== 4. Row shape: size, duplicated sounds, fixed borrowed block ===
+  row sizes (count: situations): 6:8 7:34
+  rows containing two pads with the identical triad: 12
+  borrowed-block pads (label has (Min)/(Maj)): 118 of 286 cells — the block is the SAME 3 chords for every anchor chord
+
+=== 5. Gravity: which chords occupy pad 1 / top 3 in major (key C) and minor (key Cm) ===
+  Major: pad-1 histogram vi×1 bVII×1 iii×1 ii×1 IV×1 I×1 V×1
+         top-3 histogram V×3 ii×3 iii×3 I×3 vii°×2 bVII×2 vi×2 IV×2 iv×1
+         share of top-3 slots that are in the pop set ["I", "IV", "V", "vi"]: 10/21
+  Minor: pad-1 histogram bIII×2 i×1 v×1 iv×1 bVII×1 bVI×1
+         top-3 histogram bVII×3 iv×3 bIII×3 i×3 ii°×3 v×3 bVI×1 IV×1 V×1
+         share of top-3 slots that are in the pop set ["III", "VI", "VII", "i", "iv", "v"]: 9/21
+
+=== 6. Root-motion intervals (semitones up from anchor root) offered at pad 1, and at any pad, major & minor keys ===
+  Major: pad-1 intervals 5×7
+         all-pad intervals 0×1 1×5 2×5 3×3 4×1 5×8 6×5 7×6 8×6 9×5 10×2 11×2
+  Minor: pad-1 intervals 5×6 7×1
+         all-pad intervals 0×2 1×2 2×7 3×2 4×1 5×8 6×2 7×8 8×3 9×6 10×2 11×1
+
+=== 7. Walks: always press pad N repeatedly from I (key C major) — each step re-anchors on the picked chord's own (scale,degree) ===
+  pad 1: C → F → Bb → Eb → Ab → Eb → Ab → Eb → Ab → Eb → Ab → Eb → Ab
+  pad 2: C → Fm → Cm → F → C → Fm → Cm → F → C → Fm → Cm → F → C
+  pad 3: C → G → Em → C → G → Em → C → G → Em → C → G → Em → C
+  pad 4: C → Am → Fm → F → Fm → F → Fm → F → Fm → F → Fm → F → Fm
+
+=== 8. Coverage vs Rock Corpus (RS200, dt): P(actual next chord ∈ the engine's row), count-weighted over chord changes ===
+  major-tonic songs: top1 27.9%  top3 55.7%  top5 66.0%  top7 80.2%   mean rank when hit 2.92   (anchors not representable: 161 changes)
+     most-frequent real moves the row does NOT offer: V→IV 518, bVII→I 373, vi→I 221, vi→V 170, ii→I 135, IV→vi 96, I→iii 89, I→v 88
+  minor-tonic songs: top1 12.5%  top3 23.7%  top5 37.0%  top7 57.5%   mean rank when hit 4.03   (anchors not representable: 27 changes)
+     most-frequent real moves the row does NOT offer: i→bVII 359, V→i 276, bVI→i 274, i→ii 168, ii→i 150, i→bIII 118, IV→i 81, IV→bIII 75

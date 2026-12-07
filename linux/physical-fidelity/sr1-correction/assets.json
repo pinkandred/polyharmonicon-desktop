@@ -1,0 +1,20 @@
+{
+  "linux/ui/assets/physical/sr1-supplied-reel-left.png": {
+    "sha256": "f0bcf48369599a370aec0fa50a3855bd227383010eac57be4790229e8bdc4d01",
+    "processing": "none; byte-for-byte original",
+    "original_filename": "image-gen-1(2).png",
+    "repository_asset": "../../ui/assets/physical/sr1-supplied-reel-left.png"
+  },
+  "linux/ui/assets/physical/sr1-supplied-reel-right.png": {
+    "sha256": "1f7264b63b2c8d62501550b9119bf5eb54764f31ca47c32b08a35ffbc33b1f2a",
+    "processing": "none; byte-for-byte original",
+    "original_filename": "image-gen-2(2).png",
+    "repository_asset": "../../ui/assets/physical/sr1-supplied-reel-right.png"
+  },
+  "linux/ui/assets/physical/sr1-supplied-tape.png": {
+    "sha256": "d52c0f80481bd74e245e00258e17baee57c42f3b12d9f352942460d992fcab73",
+    "processing": "unaltered 4x10 tape-material crop at x=204, y=620",
+    "original_filename": "Vintage Reel-to-Reel UI Asset Kit.png",
+    "repository_asset": "../../ui/assets/physical/sr1-supplied-tape.png"
+  }
+}

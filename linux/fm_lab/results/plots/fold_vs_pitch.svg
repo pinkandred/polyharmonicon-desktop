@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="440" font-family="sans-serif" font-size="12">
+<rect width="760" height="440" fill="#fcfbf7"/>
+<text x="70" y="24" font-size="15" font-weight="bold">Fold-back vs pitch: PAIRS, ratio 3, index 4.1 rad (all sidebands)</text>
+<line x1="212.3" y1="40" x2="212.3" y2="385" stroke="#ddd"/>
+<text x="212.3" y="401" text-anchor="middle">500</text>
+<line x1="354.5" y1="40" x2="354.5" y2="385" stroke="#ddd"/>
+<text x="354.5" y="401" text-anchor="middle">1000</text>
+<line x1="496.8" y1="40" x2="496.8" y2="385" stroke="#ddd"/>
+<text x="496.8" y="401" text-anchor="middle">2000</text>
+<line x1="70" y1="385.0" x2="580" y2="385.0" stroke="#ddd"/><text x="64" y="389.0" text-anchor="end">-150</text>
+<line x1="70" y1="341.9" x2="580" y2="341.9" stroke="#ddd"/><text x="64" y="345.9" text-anchor="end">-131</text>
+<line x1="70" y1="298.8" x2="580" y2="298.8" stroke="#ddd"/><text x="64" y="302.8" text-anchor="end">-112</text>
+<line x1="70" y1="255.6" x2="580" y2="255.6" stroke="#ddd"/><text x="64" y="259.6" text-anchor="end">-93.8</text>
+<line x1="70" y1="212.5" x2="580" y2="212.5" stroke="#ddd"/><text x="64" y="216.5" text-anchor="end">-75</text>
+<line x1="70" y1="169.4" x2="580" y2="169.4" stroke="#ddd"/><text x="64" y="173.4" text-anchor="end">-56.2</text>
+<line x1="70" y1="126.2" x2="580" y2="126.2" stroke="#ddd"/><text x="64" y="130.2" text-anchor="end">-37.5</text>
+<line x1="70" y1="83.1" x2="580" y2="83.1" stroke="#ddd"/><text x="64" y="87.1" text-anchor="end">-18.8</text>
+<line x1="70" y1="40.0" x2="580" y2="40.0" stroke="#ddd"/><text x="64" y="44.0" text-anchor="end">0</text>
+<text x="325.0" y="428" text-anchor="middle">note Hz</text>
+<text x="16" y="212.5" transform="rotate(-90 16 212.5)" text-anchor="middle">non-partial energy dB re total</text>
+<path d="M94.2,364.9 L199.0,360.6 L268.1,346.0 L360.8,175.0 L450.2,94.9 L512.2,57.0 L573.5,45.4" fill="none" stroke="#2a78c2" stroke-width="2"/>
+<line x1="594" y1="54" x2="614" y2="54" stroke="#2a78c2" stroke-width="3"/><text x="620" y="58">CLASSIC</text>
+<path d="M94.2,369.6 L199.0,366.8 L268.1,365.5 L360.8,365.3 L450.2,348.6 L512.2,328.2 L573.5,294.1" fill="none" stroke="#d9822b" stroke-width="2"/>
+<line x1="594" y1="74" x2="614" y2="74" stroke="#d9822b" stroke-width="3"/><text x="620" y="78">PRISM</text>
+</svg>

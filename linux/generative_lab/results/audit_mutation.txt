@@ -1,0 +1,141 @@
+
+== MUTATION drift: the authored grid vs the grid after k loops (mean of trials; 8 trials, unseeded dice) ==
+fixture            MUT%  loop | metrics against the ORIGINAL authored phrase
+four-on-the-floor  5    1    | onKept 0.98 onAdd 0.04 noteKept 0.99 rhythmEd 0.03 dens× 1.03 syncΔ 0.00 contour 0.79 pcΔ 0.05 regΔ 0.59 ivΔ 0.24
+four-on-the-floor  5    4    | onKept 0.98 onAdd 0.11 noteKept 0.99 rhythmEd 0.07 dens× 1.11 syncΔ 0.00 contour 0.43 pcΔ 0.13 regΔ 2.27 ivΔ 0.63
+four-on-the-floor  5    16   | onKept 0.98 onAdd 0.34 noteKept 0.96 rhythmEd 0.26 dens× 1.48 syncΔ 0.00 contour 0.14 pcΔ 0.25 regΔ 4.73 ivΔ 0.86
+four-on-the-floor  5    64   | onKept 1.00 onAdd 0.49 noteKept 0.84 rhythmEd 0.48 dens× 1.97 syncΔ 0.00 contour 0.05 pcΔ 0.38 regΔ 8.36 ivΔ 0.74
+four-on-the-floor  20   1    | onKept 0.98 onAdd 0.13 noteKept 0.99 rhythmEd 0.09 dens× 1.14 syncΔ 0.00 contour 0.78 pcΔ 0.11 regΔ 1.58 ivΔ 0.41
+four-on-the-floor  20   4    | onKept 0.98 onAdd 0.33 noteKept 0.97 rhythmEd 0.26 dens× 1.48 syncΔ 0.12 contour 0.43 pcΔ 0.21 regΔ 4.23 ivΔ 0.78
+four-on-the-floor  20   16   | onKept 1.00 onAdd 0.50 noteKept 0.84 rhythmEd 0.49 dens× 1.98 syncΔ 0.00 contour 0.20 pcΔ 0.41 regΔ 8.49 ivΔ 0.80
+four-on-the-floor  20   64   | onKept 1.00 onAdd 0.50 noteKept 0.52 rhythmEd 0.50 dens× 2.00 syncΔ 0.00 contour 0.27 pcΔ 0.49 regΔ 11.26 ivΔ 0.63
+four-on-the-floor  50   1    | onKept 1.00 onAdd 0.29 noteKept 0.97 rhythmEd 0.20 dens× 1.41 syncΔ 0.00 contour 0.45 pcΔ 0.20 regΔ 3.19 ivΔ 0.73
+four-on-the-floor  50   4    | onKept 1.00 onAdd 0.46 noteKept 0.89 rhythmEd 0.43 dens× 1.86 syncΔ 0.00 contour 0.11 pcΔ 0.36 regΔ 7.02 ivΔ 0.85
+four-on-the-floor  50   16   | onKept 1.00 onAdd 0.50 noteKept 0.67 rhythmEd 0.50 dens× 2.00 syncΔ 0.00 contour 0.23 pcΔ 0.48 regΔ 10.59 ivΔ 0.69
+four-on-the-floor  50   64   | onKept 1.00 onAdd 0.50 noteKept 0.48 rhythmEd 0.50 dens× 2.00 syncΔ 0.00 contour 0.30 pcΔ 0.48 regΔ 11.70 ivΔ 0.58
+four-on-the-floor  100  1    | onKept 1.00 onAdd 0.40 noteKept 0.98 rhythmEd 0.34 dens× 1.69 syncΔ 0.00 contour 0.20 pcΔ 0.26 regΔ 5.14 ivΔ 0.82
+four-on-the-floor  100  4    | onKept 1.00 onAdd 0.49 noteKept 0.78 rhythmEd 0.48 dens× 1.95 syncΔ 0.00 contour 0.11 pcΔ 0.40 regΔ 9.23 ivΔ 0.78
+four-on-the-floor  100  16   | onKept 1.00 onAdd 0.50 noteKept 0.50 rhythmEd 0.50 dens× 2.00 syncΔ 0.00 contour 0.30 pcΔ 0.50 regΔ 11.61 ivΔ 0.57
+four-on-the-floor  100  64   | onKept 1.00 onAdd 0.50 noteKept 0.55 rhythmEd 0.50 dens× 2.00 syncΔ 0.00 contour 0.29 pcΔ 0.51 regΔ 11.77 ivΔ 0.48
+sparse-percussion  5    1    | onKept 1.00 onAdd 0.10 noteKept 1.00 rhythmEd 0.04 dens× 1.12 syncΔ 0.62 contour 0.91 pcΔ 0.19 regΔ 0.32 ivΔ 0.31
+sparse-percussion  5    4    | onKept 1.00 onAdd 0.30 noteKept 1.00 rhythmEd 0.15 dens× 1.47 syncΔ 0.62 contour 0.81 pcΔ 0.32 regΔ 1.17 ivΔ 0.57
+sparse-percussion  5    16   | onKept 0.95 onAdd 0.56 noteKept 0.92 rhythmEd 0.42 dens× 2.25 syncΔ -0.25 contour 0.62 pcΔ 0.56 regΔ 2.27 ivΔ 0.80
+sparse-percussion  5    64   | onKept 1.00 onAdd 0.66 noteKept 0.95 rhythmEd 0.61 dens× 2.95 syncΔ -4.62 contour 0.38 pcΔ 0.72 regΔ 5.34 ivΔ 0.79
+sparse-percussion  20   1    | onKept 1.00 onAdd 0.26 noteKept 1.00 rhythmEd 0.12 dens× 1.40 syncΔ 1.00 contour 0.88 pcΔ 0.30 regΔ 1.28 ivΔ 0.54
+sparse-percussion  20   4    | onKept 0.97 onAdd 0.53 noteKept 0.97 rhythmEd 0.37 dens× 2.12 syncΔ 0.00 contour 0.68 pcΔ 0.55 regΔ 2.55 ivΔ 0.82
+sparse-percussion  20   16   | onKept 1.00 onAdd 0.66 noteKept 0.77 rhythmEd 0.62 dens× 2.98 syncΔ -4.88 contour 0.38 pcΔ 0.68 regΔ 5.19 ivΔ 0.71
+sparse-percussion  20   64   | onKept 1.00 onAdd 0.69 noteKept 0.62 rhythmEd 0.69 dens× 3.20 syncΔ -6.00 contour 0.34 pcΔ 0.74 regΔ 7.78 ivΔ 0.53
+sparse-percussion  50   1    | onKept 0.97 onAdd 0.43 noteKept 0.92 rhythmEd 0.27 dens× 1.83 syncΔ -1.12 contour 0.58 pcΔ 0.46 regΔ 2.34 ivΔ 0.68
+sparse-percussion  50   4    | onKept 0.97 onAdd 0.65 noteKept 0.83 rhythmEd 0.59 dens× 2.83 syncΔ -3.75 contour 0.38 pcΔ 0.69 regΔ 3.77 ivΔ 0.85
+sparse-percussion  50   16   | onKept 1.00 onAdd 0.69 noteKept 0.65 rhythmEd 0.69 dens× 3.20 syncΔ -6.00 contour 0.47 pcΔ 0.75 regΔ 6.94 ivΔ 0.63
+sparse-percussion  50   64   | onKept 1.00 onAdd 0.69 noteKept 0.58 rhythmEd 0.69 dens× 3.20 syncΔ -6.00 contour 0.19 pcΔ 0.75 regΔ 8.60 ivΔ 0.39
+sparse-percussion  100  1    | onKept 1.00 onAdd 0.59 noteKept 0.97 rhythmEd 0.46 dens× 2.47 syncΔ -2.00 contour 0.41 pcΔ 0.58 regΔ 3.27 ivΔ 0.83
+sparse-percussion  100  4    | onKept 1.00 onAdd 0.68 noteKept 0.90 rhythmEd 0.67 dens× 3.15 syncΔ -5.62 contour 0.34 pcΔ 0.72 regΔ 6.30 ivΔ 0.69
+sparse-percussion  100  16   | onKept 1.00 onAdd 0.69 noteKept 0.48 rhythmEd 0.69 dens× 3.20 syncΔ -6.00 contour 0.31 pcΔ 0.74 regΔ 8.28 ivΔ 0.39
+sparse-percussion  100  64   | onKept 1.00 onAdd 0.69 noteKept 0.53 rhythmEd 0.69 dens× 3.20 syncΔ -6.00 contour 0.31 pcΔ 0.75 regΔ 8.61 ivΔ 0.45
+bass-ostinato      5    1    | onKept 1.00 onAdd 0.00 noteKept 1.00 rhythmEd 0.00 dens× 1.00 syncΔ 0.00 contour 1.00 pcΔ 0.00 regΔ 0.00 ivΔ 0.00
+bass-ostinato      5    4    | onKept 0.98 onAdd 0.00 noteKept 0.98 rhythmEd 0.01 dens× 0.98 syncΔ -0.25 contour 1.00 pcΔ 0.01 regΔ 0.03 ivΔ 0.02
+bass-ostinato      5    16   | onKept 0.96 onAdd 0.03 noteKept 0.96 rhythmEd 0.03 dens× 1.00 syncΔ -0.50 contour 1.00 pcΔ 0.04 regΔ 0.11 ivΔ 0.07
+bass-ostinato      5    64   | onKept 0.84 onAdd 0.15 noteKept 0.84 rhythmEd 0.15 dens× 1.02 syncΔ -1.12 contour 1.00 pcΔ 0.14 regΔ 0.51 ivΔ 0.31
+bass-ostinato      20   1    | onKept 0.96 onAdd 0.00 noteKept 0.96 rhythmEd 0.02 dens× 0.96 syncΔ 0.00 contour 1.00 pcΔ 0.02 regΔ -0.02 ivΔ 0.06
+bass-ostinato      20   4    | onKept 0.93 onAdd 0.03 noteKept 0.93 rhythmEd 0.05 dens× 0.96 syncΔ -0.50 contour 1.00 pcΔ 0.08 regΔ 0.08 ivΔ 0.15
+bass-ostinato      20   16   | onKept 0.88 onAdd 0.16 noteKept 0.84 rhythmEd 0.13 dens× 1.05 syncΔ -0.88 contour 0.95 pcΔ 0.13 regΔ 0.28 ivΔ 0.26
+bass-ostinato      20   64   | onKept 0.45 onAdd 0.47 noteKept 0.32 rhythmEd 0.41 dens× 0.84 syncΔ 0.00 contour 0.78 pcΔ 0.34 regΔ 1.12 ivΔ 0.50
+bass-ostinato      50   1    | onKept 0.96 onAdd 0.03 noteKept 0.96 rhythmEd 0.03 dens× 1.00 syncΔ 0.00 contour 1.00 pcΔ 0.04 regΔ 0.15 ivΔ 0.10
+bass-ostinato      50   4    | onKept 0.91 onAdd 0.18 noteKept 0.89 rhythmEd 0.13 dens× 1.12 syncΔ -0.75 contour 0.96 pcΔ 0.12 regΔ 0.65 ivΔ 0.30
+bass-ostinato      50   16   | onKept 0.77 onAdd 0.29 noteKept 0.68 rhythmEd 0.24 dens× 1.09 syncΔ 0.62 contour 0.85 pcΔ 0.22 regΔ 0.97 ivΔ 0.45
+bass-ostinato      50   64   | onKept 0.52 onAdd 0.57 noteKept 0.20 rhythmEd 0.50 dens× 1.18 syncΔ 1.50 contour 0.49 pcΔ 0.50 regΔ 1.66 ivΔ 0.62
+bass-ostinato      100  1    | onKept 0.98 onAdd 0.11 noteKept 0.98 rhythmEd 0.06 dens× 1.11 syncΔ -0.25 contour 1.00 pcΔ 0.08 regΔ 0.38 ivΔ 0.21
+bass-ostinato      100  4    | onKept 0.86 onAdd 0.21 noteKept 0.82 rhythmEd 0.17 dens× 1.11 syncΔ -0.25 contour 0.94 pcΔ 0.17 regΔ 0.57 ivΔ 0.30
+bass-ostinato      100  16   | onKept 0.62 onAdd 0.40 noteKept 0.45 rhythmEd 0.38 dens× 1.11 syncΔ 0.88 contour 0.66 pcΔ 0.35 regΔ 1.51 ivΔ 0.42
+bass-ostinato      100  64   | onKept 0.50 onAdd 0.55 noteKept 0.11 rhythmEd 0.47 dens× 1.07 syncΔ 1.12 contour 0.25 pcΔ 0.49 regΔ 1.84 ivΔ 0.68
+simple-melody      5    1    | onKept 1.00 onAdd 0.00 noteKept 1.00 rhythmEd 0.00 dens× 1.00 syncΔ 0.00 contour 1.00 pcΔ 0.00 regΔ 0.00 ivΔ 0.00
+simple-melody      5    4    | onKept 1.00 onAdd 0.02 noteKept 1.00 rhythmEd 0.01 dens× 1.02 syncΔ 0.00 contour 1.00 pcΔ 0.02 regΔ 0.07 ivΔ 0.02
+simple-melody      5    16   | onKept 0.98 onAdd 0.07 noteKept 0.98 rhythmEd 0.05 dens× 1.07 syncΔ 0.50 contour 1.00 pcΔ 0.07 regΔ 0.26 ivΔ 0.08
+simple-melody      5    64   | onKept 0.89 onAdd 0.16 noteKept 0.86 rhythmEd 0.12 dens× 1.07 syncΔ 1.00 contour 0.95 pcΔ 0.14 regΔ 0.47 ivΔ 0.24
+simple-melody      20   1    | onKept 1.00 onAdd 0.06 noteKept 1.00 rhythmEd 0.03 dens× 1.07 syncΔ 0.00 contour 1.00 pcΔ 0.05 regΔ 0.15 ivΔ 0.08
+simple-melody      20   4    | onKept 0.95 onAdd 0.13 noteKept 0.95 rhythmEd 0.09 dens× 1.11 syncΔ 0.00 contour 1.00 pcΔ 0.09 regΔ 0.24 ivΔ 0.21
+simple-melody      20   16   | onKept 0.82 onAdd 0.30 noteKept 0.80 rhythmEd 0.25 dens× 1.21 syncΔ 1.38 contour 0.98 pcΔ 0.21 regΔ 0.55 ivΔ 0.38
+simple-melody      20   64   | onKept 0.52 onAdd 0.53 noteKept 0.36 rhythmEd 0.46 dens× 1.09 syncΔ 2.25 contour 0.79 pcΔ 0.41 regΔ 1.23 ivΔ 0.78
+simple-melody      50   1    | onKept 0.93 onAdd 0.00 noteKept 0.93 rhythmEd 0.03 dens× 0.93 syncΔ 0.00 contour 1.00 pcΔ 0.06 regΔ 0.06 ivΔ 0.07
+simple-melody      50   4    | onKept 0.77 onAdd 0.09 noteKept 0.77 rhythmEd 0.14 dens× 0.86 syncΔ 0.00 contour 1.00 pcΔ 0.18 regΔ 0.24 ivΔ 0.27
+simple-melody      50   16   | onKept 0.55 onAdd 0.38 noteKept 0.45 rhythmEd 0.34 dens× 0.89 syncΔ 2.25 contour 0.86 pcΔ 0.35 regΔ 1.43 ivΔ 0.65
+simple-melody      50   64   | onKept 0.54 onAdd 0.51 noteKept 0.14 rhythmEd 0.48 dens× 1.16 syncΔ 2.50 contour 0.36 pcΔ 0.48 regΔ 2.51 ivΔ 0.63
+simple-melody      100  1    | onKept 0.93 onAdd 0.06 noteKept 0.93 rhythmEd 0.06 dens× 1.00 syncΔ 0.00 contour 1.00 pcΔ 0.11 regΔ 0.23 ivΔ 0.20
+simple-melody      100  4    | onKept 0.79 onAdd 0.22 noteKept 0.77 rhythmEd 0.20 dens× 1.04 syncΔ 0.25 contour 0.96 pcΔ 0.24 regΔ 0.91 ivΔ 0.42
+simple-melody      100  16   | onKept 0.50 onAdd 0.58 noteKept 0.32 rhythmEd 0.47 dens× 1.07 syncΔ 3.75 contour 0.66 pcΔ 0.40 regΔ 1.57 ivΔ 0.62
+simple-melody      100  64   | onKept 0.54 onAdd 0.59 noteKept 0.07 rhythmEd 0.53 dens× 1.29 syncΔ 4.88 contour 0.53 pcΔ 0.46 regΔ 2.28 ivΔ 0.76
+syncopated-melody  5    1    | onKept 1.00 onAdd 0.04 noteKept 1.00 rhythmEd 0.02 dens× 1.04 syncΔ 0.12 contour 1.00 pcΔ 0.03 regΔ -0.06 ivΔ 0.06
+syncopated-melody  5    4    | onKept 1.00 onAdd 0.07 noteKept 1.00 rhythmEd 0.03 dens× 1.08 syncΔ 0.38 contour 1.00 pcΔ 0.06 regΔ -0.10 ivΔ 0.10
+syncopated-melody  5    16   | onKept 0.94 onAdd 0.12 noteKept 0.94 rhythmEd 0.08 dens× 1.08 syncΔ 0.38 contour 1.00 pcΔ 0.14 regΔ -0.26 ivΔ 0.18
+syncopated-melody  5    64   | onKept 0.83 onAdd 0.24 noteKept 0.83 rhythmEd 0.16 dens× 1.10 syncΔ 0.38 contour 1.00 pcΔ 0.20 regΔ -0.18 ivΔ 0.38
+syncopated-melody  20   1    | onKept 0.98 onAdd 0.04 noteKept 0.98 rhythmEd 0.02 dens× 1.02 syncΔ 0.25 contour 1.00 pcΔ 0.05 regΔ -0.13 ivΔ 0.09
+syncopated-melody  20   4    | onKept 0.94 onAdd 0.04 noteKept 0.94 rhythmEd 0.04 dens× 0.98 syncΔ 0.00 contour 1.00 pcΔ 0.07 regΔ -0.12 ivΔ 0.15
+syncopated-melody  20   16   | onKept 0.83 onAdd 0.28 noteKept 0.83 rhythmEd 0.20 dens× 1.19 syncΔ -0.75 contour 1.00 pcΔ 0.24 regΔ -0.41 ivΔ 0.47
+syncopated-melody  20   64   | onKept 0.65 onAdd 0.49 noteKept 0.48 rhythmEd 0.38 dens× 1.31 syncΔ -0.75 contour 0.73 pcΔ 0.50 regΔ -0.58 ivΔ 0.49
+syncopated-melody  50   1    | onKept 0.96 onAdd 0.05 noteKept 0.96 rhythmEd 0.04 dens× 1.02 syncΔ -0.25 contour 1.00 pcΔ 0.07 regΔ -0.04 ivΔ 0.11
+syncopated-melody  50   4    | onKept 0.83 onAdd 0.18 noteKept 0.81 rhythmEd 0.13 dens× 1.02 syncΔ 0.00 contour 1.00 pcΔ 0.20 regΔ 0.01 ivΔ 0.29
+syncopated-melody  50   16   | onKept 0.69 onAdd 0.35 noteKept 0.62 rhythmEd 0.27 dens× 1.08 syncΔ 0.62 contour 0.91 pcΔ 0.28 regΔ -0.18 ivΔ 0.44
+syncopated-melody  50   64   | onKept 0.40 onAdd 0.69 noteKept 0.17 rhythmEd 0.55 dens× 1.27 syncΔ -0.25 contour 0.69 pcΔ 0.55 regΔ -0.66 ivΔ 0.68
+syncopated-melody  100  1    | onKept 0.96 onAdd 0.11 noteKept 0.96 rhythmEd 0.06 dens× 1.08 syncΔ 0.38 contour 1.00 pcΔ 0.13 regΔ -0.17 ivΔ 0.27
+syncopated-melody  100  4    | onKept 0.81 onAdd 0.32 noteKept 0.81 rhythmEd 0.22 dens× 1.21 syncΔ -0.88 contour 1.00 pcΔ 0.26 regΔ -0.52 ivΔ 0.53
+syncopated-melody  100  16   | onKept 0.42 onAdd 0.60 noteKept 0.29 rhythmEd 0.45 dens× 1.04 syncΔ 0.12 contour 0.73 pcΔ 0.58 regΔ -0.78 ivΔ 0.58
+syncopated-melody  100  64   | onKept 0.56 onAdd 0.62 noteKept 0.06 rhythmEd 0.47 dens× 1.38 syncΔ -1.50 contour 0.40 pcΔ 0.57 regΔ -0.70 ivΔ 0.58
+repeating-motif    5    1    | onKept 0.99 onAdd 0.00 noteKept 0.99 rhythmEd 0.01 dens× 0.99 syncΔ 0.00 contour 1.00 pcΔ 0.01 regΔ 0.00 ivΔ 0.02
+repeating-motif    5    4    | onKept 0.98 onAdd 0.00 noteKept 0.98 rhythmEd 0.02 dens× 0.98 syncΔ 0.00 contour 1.00 pcΔ 0.01 regΔ 0.03 ivΔ 0.02
+repeating-motif    5    16   | onKept 0.97 onAdd 0.01 noteKept 0.96 rhythmEd 0.03 dens× 0.98 syncΔ 0.38 contour 0.97 pcΔ 0.03 regΔ 0.07 ivΔ 0.05
+repeating-motif    5    64   | onKept 0.81 onAdd 0.05 noteKept 0.80 rhythmEd 0.17 dens× 0.85 syncΔ 0.88 contour 0.97 pcΔ 0.15 regΔ -0.00 ivΔ 0.20
+repeating-motif    20   1    | onKept 1.00 onAdd 0.01 noteKept 1.00 rhythmEd 0.01 dens× 1.01 syncΔ 0.00 contour 1.00 pcΔ 0.01 regΔ 0.01 ivΔ 0.02
+repeating-motif    20   4    | onKept 0.97 onAdd 0.03 noteKept 0.97 rhythmEd 0.05 dens× 1.00 syncΔ 0.00 contour 1.00 pcΔ 0.03 regΔ 0.06 ivΔ 0.08
+repeating-motif    20   16   | onKept 0.82 onAdd 0.05 noteKept 0.81 rhythmEd 0.16 dens× 0.86 syncΔ 0.62 contour 0.98 pcΔ 0.12 regΔ 0.17 ivΔ 0.21
+repeating-motif    20   64   | onKept 0.58 onAdd 0.18 noteKept 0.45 rhythmEd 0.41 dens× 0.72 syncΔ 2.62 contour 0.82 pcΔ 0.32 regΔ 0.46 ivΔ 0.50
+repeating-motif    50   1    | onKept 0.96 onAdd 0.01 noteKept 0.96 rhythmEd 0.04 dens× 0.97 syncΔ 0.12 contour 1.00 pcΔ 0.04 regΔ 0.00 ivΔ 0.06
+repeating-motif    50   4    | onKept 0.87 onAdd 0.03 noteKept 0.86 rhythmEd 0.12 dens× 0.91 syncΔ 0.12 contour 1.00 pcΔ 0.09 regΔ -0.00 ivΔ 0.15
+repeating-motif    50   16   | onKept 0.67 onAdd 0.15 noteKept 0.62 rhythmEd 0.34 dens× 0.78 syncΔ 1.62 contour 0.94 pcΔ 0.21 regΔ 0.38 ivΔ 0.33
+repeating-motif    50   64   | onKept 0.48 onAdd 0.28 noteKept 0.15 rhythmEd 0.53 dens× 0.67 syncΔ 4.25 contour 0.59 pcΔ 0.41 regΔ 1.50 ivΔ 0.60
+repeating-motif    100  1    | onKept 0.93 onAdd 0.01 noteKept 0.93 rhythmEd 0.06 dens× 0.94 syncΔ 0.50 contour 1.00 pcΔ 0.07 regΔ -0.08 ivΔ 0.08
+repeating-motif    100  4    | onKept 0.76 onAdd 0.06 noteKept 0.75 rhythmEd 0.22 dens× 0.81 syncΔ 1.62 contour 1.00 pcΔ 0.18 regΔ 0.16 ivΔ 0.20
+repeating-motif    100  16   | onKept 0.57 onAdd 0.20 noteKept 0.39 rhythmEd 0.42 dens× 0.71 syncΔ 4.12 contour 0.78 pcΔ 0.35 regΔ 0.65 ivΔ 0.52
+repeating-motif    100  64   | onKept 0.54 onAdd 0.22 noteKept 0.09 rhythmEd 0.45 dens× 0.69 syncΔ 3.25 contour 0.45 pcΔ 0.51 regΔ 1.50 ivΔ 0.66
+arpeggio           5    1    | onKept 1.00 onAdd 0.00 noteKept 1.00 rhythmEd 0.00 dens× 1.00 syncΔ 0.00 contour 1.00 pcΔ 0.00 regΔ 0.00 ivΔ 0.00
+arpeggio           5    4    | onKept 1.00 onAdd 0.00 noteKept 1.00 rhythmEd 0.00 dens× 1.00 syncΔ 0.00 contour 1.00 pcΔ 0.00 regΔ 0.00 ivΔ 0.00
+arpeggio           5    16   | onKept 0.97 onAdd 0.00 noteKept 0.97 rhythmEd 0.03 dens× 0.97 syncΔ 0.38 contour 1.00 pcΔ 0.02 regΔ -0.05 ivΔ 0.04
+arpeggio           5    64   | onKept 0.85 onAdd 0.00 noteKept 0.82 rhythmEd 0.15 dens× 0.85 syncΔ 1.75 contour 0.95 pcΔ 0.08 regΔ -0.24 ivΔ 0.18
+arpeggio           20   1    | onKept 0.99 onAdd 0.00 noteKept 0.99 rhythmEd 0.01 dens× 0.99 syncΔ 0.00 contour 1.00 pcΔ 0.01 regΔ 0.01 ivΔ 0.00
+arpeggio           20   4    | onKept 0.95 onAdd 0.00 noteKept 0.95 rhythmEd 0.05 dens× 0.95 syncΔ 0.75 contour 1.00 pcΔ 0.03 regΔ -0.03 ivΔ 0.04
+arpeggio           20   16   | onKept 0.87 onAdd 0.00 noteKept 0.85 rhythmEd 0.13 dens× 0.87 syncΔ 1.50 contour 0.98 pcΔ 0.07 regΔ 0.07 ivΔ 0.14
+arpeggio           20   64   | onKept 0.58 onAdd 0.00 noteKept 0.48 rhythmEd 0.42 dens× 0.58 syncΔ 2.38 contour 0.84 pcΔ 0.17 regΔ 0.01 ivΔ 0.46
+arpeggio           50   1    | onKept 0.98 onAdd 0.00 noteKept 0.98 rhythmEd 0.02 dens× 0.98 syncΔ 0.25 contour 1.00 pcΔ 0.02 regΔ -0.08 ivΔ 0.03
+arpeggio           50   4    | onKept 0.91 onAdd 0.00 noteKept 0.89 rhythmEd 0.09 dens× 0.91 syncΔ 1.38 contour 0.98 pcΔ 0.06 regΔ -0.12 ivΔ 0.13
+arpeggio           50   16   | onKept 0.72 onAdd 0.00 noteKept 0.63 rhythmEd 0.28 dens× 0.72 syncΔ 3.50 contour 0.87 pcΔ 0.14 regΔ 0.07 ivΔ 0.43
+arpeggio           50   64   | onKept 0.54 onAdd 0.00 noteKept 0.16 rhythmEd 0.46 dens× 0.54 syncΔ 3.62 contour 0.49 pcΔ 0.50 regΔ 0.14 ivΔ 0.72
+arpeggio           100  1    | onKept 0.94 onAdd 0.00 noteKept 0.94 rhythmEd 0.06 dens× 0.94 syncΔ 0.88 contour 1.00 pcΔ 0.04 regΔ 0.04 ivΔ 0.06
+arpeggio           100  4    | onKept 0.80 onAdd 0.00 noteKept 0.77 rhythmEd 0.20 dens× 0.80 syncΔ 2.12 contour 0.98 pcΔ 0.09 regΔ -0.06 ivΔ 0.24
+arpeggio           100  16   | onKept 0.53 onAdd 0.00 noteKept 0.35 rhythmEd 0.47 dens× 0.53 syncΔ 2.88 contour 0.76 pcΔ 0.22 regΔ -0.19 ivΔ 0.55
+arpeggio           100  64   | onKept 0.52 onAdd 0.00 noteKept 0.05 rhythmEd 0.48 dens× 0.52 syncΔ 5.62 contour 0.46 pcΔ 0.57 regΔ -0.11 ivΔ 0.65
+
+== MUTATION steady state: onset density after 512 loops at MUT 20 (one run each). Toggle-a-random-step has a fixed point at 50% density. ==
+four-on-the-floor  authored density 0.50  after 512 loops 1.00  (steps lit: 16/16)
+sparse-percussion  authored density 0.31  after 512 loops 1.00  (steps lit: 16/16)
+bass-ostinato      authored density 0.44  after 512 loops 0.69  (steps lit: 11/16)
+simple-melody      authored density 0.44  after 512 loops 0.50  (steps lit: 8/16)
+syncopated-melody  authored density 0.38  after 512 loops 0.50  (steps lit: 8/16)
+repeating-motif    authored density 0.75  after 512 loops 0.56  (steps lit: 9/16)
+arpeggio           authored density 1.00  after 512 loops 0.56  (steps lit: 9/16)
+
+== MUTATION on drums: a track-level MUT applies to EVERY lane every loop; a lane-level MUT applies to that lane only ==
+track MUT 20           after 64 loops, mean hits per lane  kick 7.12 (authored 4)  snare 7.62 (2)  hat 8.50 (8)
+kick-lane MUT 20 only  after 64 loops, mean hits per lane  kick 6.62 (authored 4)  snare 2.00 (2)  hat 8.00 (8)
+
+== MUT HOME (encoder SHIFT+7): restores the boolean grid only; time series of noteKept at MUT 30, home every 4 loops ==
+1:1.00 2:1.00 3:1.00 4:0.86 5:0.86 6:0.86 7:0.86 8:1.00 9:0.86 10:0.86 11:0.86 12:1.00 13:0.86 14:0.86 15:0.86 16:0.86 
+cells that are OFF but carry a non-zero octave after a restore (stale seqOct left by dropped additions): 0
+
+== MUTATE key (mutateNow, 3 toggles): one call, mean over 200 calls on each fixture ==
+four-on-the-floor  onKept 1.00 onAdd 0.15 noteKept 0.99 rhythmEd 0.09 dens× 1.19 syncΔ 0.00 contour 0.76 pcΔ 0.12 regΔ 1.77 ivΔ 0.47
+sparse-percussion  onKept 0.99 onAdd 0.29 noteKept 0.99 rhythmEd 0.13 dens× 1.41 syncΔ 0.20 contour 0.89 pcΔ 0.28 regΔ 0.92 ivΔ 0.54
+bass-ostinato      onKept 0.82 onAdd 0.19 noteKept 0.81 rhythmEd 0.17 dens× 1.03 syncΔ 0.02 contour 0.99 pcΔ 0.17 regΔ 0.37 ivΔ 0.35
+simple-melody      onKept 0.84 onAdd 0.18 noteKept 0.83 rhythmEd 0.16 dens× 1.05 syncΔ 0.34 contour 0.99 pcΔ 0.19 regΔ 0.40 ivΔ 0.35
+syncopated-melody  onKept 0.82 onAdd 0.23 noteKept 0.81 rhythmEd 0.17 dens× 1.10 syncΔ -0.51 contour 0.99 pcΔ 0.23 regΔ -0.20 ivΔ 0.39
+repeating-motif    onKept 0.84 onAdd 0.06 noteKept 0.83 rhythmEd 0.16 dens× 0.90 syncΔ 0.82 contour 0.99 pcΔ 0.13 regΔ 0.08 ivΔ 0.17
+arpeggio           onKept 0.83 onAdd 0.00 noteKept 0.82 rhythmEd 0.17 dens× 0.83 syncΔ 2.28 contour 0.99 pcΔ 0.07 regΔ -0.01 ivΔ 0.20

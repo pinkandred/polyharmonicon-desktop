@@ -1,0 +1,7 @@
+== STABILITY: silence, DC, NaN/Inf, denormals, extremes — every engine
+  TAPE ECHO   silence peak 0.0e+00 | DC 0.5 → peak 0.07 finite yes | NaN/Inf in: finite out yes, alive after yes | 30 s tail: peak after 20 s 4.6e-07, subnormal samples 0 | extreme corners: peak 0.53
+  MULTI-TAP   silence peak 0.0e+00 | DC 0.5 → peak 2.01 finite yes | NaN/Inf in: finite out yes, alive after yes | 30 s tail: peak after 20 s 8.2e-05, subnormal samples 0 | extreme corners: peak 1.22
+  SLAPBACK    silence peak 0.0e+00 | DC 0.5 → peak 0.00 finite yes | NaN/Inf in: finite out yes, alive after yes | 30 s tail: peak after 20 s 0.0e+00, subnormal samples 0 | extreme corners: peak 1.48
+  REVERSE     silence peak 0.0e+00 | DC 0.5 → peak 0.97 finite yes | NaN/Inf in: finite out yes, alive after yes | 30 s tail: peak after 20 s 1.3e-17, subnormal samples 0 | extreme corners: peak 0.98
+  PITCH SHIFT silence peak 0.0e+00 | DC 0.5 → peak 0.00 finite yes | NaN/Inf in: finite out yes, alive after yes | 30 s tail: peak after 20 s 0.0e+00, subnormal samples 0 | extreme corners: peak 1.35
+  GRANULAR    silence peak 0.0e+00 | DC 0.5 → peak 0.88 finite yes | NaN/Inf in: finite out yes, alive after yes | 30 s tail: peak after 20 s 0.0e+00, subnormal samples 0 | extreme corners: peak 0.83

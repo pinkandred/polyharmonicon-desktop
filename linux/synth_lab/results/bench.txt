@@ -1,0 +1,14 @@
+CPU — VoicePool.render, 256-frame blocks at 48 kHz (budget 5.33 ms), this machine, one core
+  empty pool (FX, master): 79.2 µs/block
+  classic  1 voices: avg   107.8 µs/block ( 2.0 % of budget), worst 0.188 ms,   112 ns per voice-sample
+  classic  8 voices: avg   309.7 µs/block ( 5.8 % of budget), worst 0.353 ms,   113 ns per voice-sample
+  classic 16 voices: avg   544.0 µs/block (10.2 % of budget), worst 0.650 ms,   113 ns per voice-sample
+  analog, 1 VCO/chain  1 voices: avg   124.4 µs/block ( 2.3 % of budget), worst 0.279 ms,   176 ns per voice-sample
+  analog, 1 VCO/chain  8 voices: avg   436.5 µs/block ( 8.2 % of budget), worst 0.628 ms,   174 ns per voice-sample
+  analog, 1 VCO/chain 16 voices: avg   793.9 µs/block (14.9 % of budget), worst 0.863 ms,   174 ns per voice-sample
+  analog, VCO pairs (default)  1 voices: avg   126.0 µs/block ( 2.4 % of budget), worst 0.164 ms,   183 ns per voice-sample
+  analog, VCO pairs (default)  8 voices: avg   456.2 µs/block ( 8.6 % of budget), worst 0.652 ms,   184 ns per voice-sample
+  analog, VCO pairs (default) 16 voices: avg   829.6 µs/block (15.6 % of budget), worst 1.036 ms,   183 ns per voice-sample
+  analog, pairs, RESO 85 % + live filter sweeps  1 voices: avg   125.4 µs/block ( 2.4 % of budget), worst 0.173 ms,   180 ns per voice-sample
+  analog, pairs, RESO 85 % + live filter sweeps  8 voices: avg   454.8 µs/block ( 8.5 % of budget), worst 0.591 ms,   183 ns per voice-sample
+  analog, pairs, RESO 85 % + live filter sweeps 16 voices: avg   823.3 µs/block (15.4 % of budget), worst 1.078 ms,   182 ns per voice-sample

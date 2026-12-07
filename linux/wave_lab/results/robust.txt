@@ -1,0 +1,5 @@
+ROBUSTNESS (new voice)
+   parameter slam every 5.3 ms (scan out of range, motion ±2, audio-rate, contour ±2) × 4 tables × 60 notes: non-finite 0, peak 1.80
+   voice stealing (40 held notes / 1 s into 16 voices): non-finite 0, peak 2.82, largest sample step 0.890
+   16 tables × 3 scans × notes 16 Hz … 19 kHz: non-finite 0
+   classic note held while a new-voice note starts on the same track: non-finite 0, peak 0.46

@@ -1,0 +1,133 @@
+SR-1 tape lab — objective measurements (fs 48 kHz). Tape level = dB re reference (0 VU) at DRIVE 0.4.
+THD/response measurements run with hiss and transport off (they would otherwise mask/smear the harmonics).
+
+== 1. Harmonics vs tape level, 1 kHz (datasheet targets: 15 ips THD3 0.10 % @0, 0.25 % @+4, 1 % @+9, 3 % @+12.5;
+                                     30 ips THD3 0.04 % @0, 0.17 % @+4, 1 % @+10, 3 % @+13)
+  15 ips   level   gain(dB)   H2 %     H3 %     H5 %    THD %
+              -20     -0.00    0.0045   0.0003   0.0000   0.0045
+              -16     -0.00    0.0071   0.0009   0.0000   0.0072
+              -12     -0.00    0.0113   0.0029   0.0001   0.0117
+               -8     -0.01    0.0179   0.0089   0.0004   0.0200
+               -4     -0.01    0.0284   0.0275   0.0012   0.0395
+               +0     -0.02    0.0448   0.0844   0.0036   0.0956
+               +4     -0.07    0.0699   0.2583   0.0105   0.2678
+               +8     -0.21    0.1062   0.7791   0.0267   0.7868
+              +10     -0.35    0.1276   1.3345   0.0361   1.3411
+              +12     -0.60    0.1488   2.2450   0.0334   2.2502
+              +14     -0.99    0.1657   3.6717   0.0186   3.6756
+              +16     -1.58    0.1730   5.7654   0.1969   5.7716
+              +20     -3.54    0.1471  12.0208   1.5209  12.1181
+  30 ips   level   gain(dB)   H2 %     H3 %     H5 %    THD %
+              -20     -0.01    0.0045   0.0000   0.0000   0.0045
+              -16     -0.01    0.0071   0.0002   0.0000   0.0071
+              -12     -0.01    0.0113   0.0007   0.0001   0.0113
+               -8     -0.01    0.0179   0.0027   0.0002   0.0181
+               -4     -0.01    0.0284   0.0102   0.0009   0.0302
+               +0     -0.02    0.0449   0.0392   0.0036   0.0597
+               +4     -0.04    0.0704   0.1505   0.0135   0.1668
+               +8     -0.13    0.1078   0.5694   0.0479   0.5815
+              +10     -0.25    0.1298   1.0895   0.0833   1.1004
+              +12     -0.47    0.1508   2.0346   0.1259   2.0443
+              +14     -0.85    0.1650   3.6450   0.1329   3.6517
+              +16     -1.46    0.1660   6.1320   0.0256   6.1355
+              +20     -3.57    0.1253  13.4784   1.7610  13.5938
+
+== 2. Frequency-dependent saturation: output re input (dB) of the fundamental, by frequency and tape level
+  15 ips   level     40 Hz    100 Hz    1 kHz    10 kHz    16 kHz     (THD3 %: 40 Hz / 1 kHz / 10 kHz)
+               -8     +0.54    -0.25    -0.01    -0.29    -1.06      0.037 / 0.009 / 0.000
+               -4     +0.53    -0.26    -0.01    -0.32    -1.13      0.112 / 0.027 / 0.000
+               +0     +0.49    -0.28    -0.02    -0.40    -1.33      0.341 / 0.084 / 0.000
+               +4     +0.36    -0.33    -0.07    -0.66    -1.87      1.023 / 0.258 / 0.000
+               +8     +0.02    -0.50    -0.21    -1.33    -3.12      2.954 / 0.779 / 0.000
+              +10     -0.33    -0.68    -0.35    -1.95    -4.10      4.855 / 1.334 / 0.000
+              +12     -0.88    -0.97    -0.60    -2.80    -5.32      7.682 / 2.245 / 0.000
+              +14     -1.66    -1.43    -0.99    -3.90    -6.76      11.552 / 3.672 / 0.000
+              +16     -2.72    -2.11    -1.58    -5.24    -8.38      16.340 / 5.765 / 0.000
+              +18     -4.05    -3.06    -2.42    -6.78   -10.13      21.629 / 8.586 / 0.000
+              +20     -5.60    -4.29    -3.54    -8.48   -12.00      26.822 / 12.021 / 0.000
+  30 ips   level     40 Hz    100 Hz    1 kHz    10 kHz    16 kHz     (THD3 %: 40 Hz / 1 kHz / 10 kHz)
+               -8     -2.13    +1.23    -0.01    -0.12    -0.47      0.005 / 0.003 / 0.000
+               -4     -2.14    +1.23    -0.01    -0.13    -0.49      0.018 / 0.010 / 0.000
+               +0     -2.14    +1.22    -0.02    -0.16    -0.57      0.064 / 0.039 / 0.000
+               +4     -2.17    +1.20    -0.04    -0.28    -0.85      0.236 / 0.151 / 0.000
+               +8     -2.26    +1.11    -0.13    -0.69    -1.70      0.873 / 0.569 / 0.000
+              +10     -2.37    +0.99    -0.25    -1.14    -2.50      1.656 / 1.090 / 0.000
+              +12     -2.58    +0.78    -0.47    -1.83    -3.59      3.077 / 2.035 / 0.000
+              +14     -2.95    +0.41    -0.85    -2.82    -4.95      5.498 / 3.645 / 0.000
+              +16     -3.55    -0.19    -1.46    -4.09    -6.52      9.249 / 6.132 / 0.000
+              +18     -4.44    -1.08    -2.37    -5.59    -8.26      14.364 / 9.508 / 0.000
+              +20     -5.64    -2.28    -3.57    -7.27   -10.10      20.400 / 13.478 / 0.000
+
+== 3. Frequency response (dB re 1 kHz). Small signal = tape level −20 dB; 'hot' = +10 dB tape level
+  15 ips  (1 kHz absolute gain: -0.00 / -0.00 / -0.01 / -0.35 dB)
+     Hz     drv0.0  drv0.4  drv1.0  hot+10
+       20    -4.97   -4.97   -5.01   -6.58
+       32    -0.94   -0.94   -0.96   -1.75
+       40    +0.55   +0.55   +0.54   +0.02
+       50    +1.22   +1.22   +1.21   +0.88
+       63    +0.88   +0.88   +0.87   +0.67
+      100    -0.25   -0.25   -0.25   -0.32
+      200    -0.05   -0.05   -0.05   -0.06
+     1000    +0.00   +0.00   +0.00   +0.00
+     5000    -0.05   -0.05   -0.06   -0.40
+    10000    -0.27   -0.27   -0.31   -1.59
+    16000    -1.02   -1.03   -1.12   -3.74
+    18000    -1.46   -1.47   -1.58   -4.62
+    20000    -2.02   -2.02   -2.17   -5.58
+  30 ips  (1 kHz absolute gain: -0.01 / -0.01 / -0.01 / -0.25 dB)
+     Hz     drv0.0  drv0.4  drv1.0  hot+10
+       20    -9.94   -9.94   -9.94   -9.93
+       32    -4.11   -4.11   -4.11   -4.10
+       40    -2.13   -2.13   -2.13   -2.12
+       50    -0.87   -0.87   -0.87   -0.87
+       63    +0.09   +0.09   +0.09   +0.10
+      100    +1.23   +1.23   +1.23   +1.24
+      200    -0.36   -0.36   -0.36   -0.35
+     1000    +0.00   +0.00   +0.00   +0.00
+     5000    -0.01   -0.01   -0.02   -0.20
+    10000    -0.11   -0.11   -0.12   -0.88
+    16000    -0.45   -0.45   -0.48   -2.25
+    18000    -0.66   -0.66   -0.69   -2.81
+    20000    -0.93   -0.93   -0.98   -3.43
+
+== 4. Wow & flutter: 3150 Hz tone, 30 s, instantaneous frequency by quadrature demodulation
+  15 ips: unweighted rms 0.0103 % peak 0.0323 %;  weighted (≈IEC 386) rms 0.0081 % peak 0.0256 %;  L/R time weave rms 1.00 µs
+          strongest components: 4.82 Hz (0.0084 %), 3.17 Hz (0.0053 %), 0.73 Hz (0.0041 %), 0.55 Hz (0.0036 %), 0.31 Hz (0.0029 %), 0.18 Hz (0.0021 %)
+  30 ips: unweighted rms 0.0089 % peak 0.0337 %;  weighted (≈IEC 386) rms 0.0063 % peak 0.0205 %;  L/R time weave rms 0.50 µs
+          strongest components: 9.70 Hz (0.0093 %), 6.41 Hz (0.0059 %), 1.53 Hz (0.0030 %), 0.55 Hz (0.0026 %), 0.85 Hz (0.0018 %), 0.73 Hz (0.0017 %)
+
+== 5. Noise (silence in, TAPE ON). dB re reference-level sine rms; dBFS at DRIVE 0.4
+  15 ips: A-weighted -59.1 dB re ref (-85.1 dBFS);  unweighted 20 Hz–20 kHz -56.3 dB re ref (-82.3 dBFS);  L/R correlation 0.002
+          third-octave bands (dB re ref): 20 Hz -274, 50 Hz -95, 101 Hz -92, 202 Hz -88, 403 Hz -84, 806 Hz -81, 1613 Hz -78, 3225 Hz -73, 6451 Hz -68, 12902 Hz -64
+  30 ips: A-weighted -62.1 dB re ref (-88.1 dBFS);  unweighted 20 Hz–20 kHz -58.7 dB re ref (-84.7 dBFS);  L/R correlation -0.000
+          third-octave bands (dB re ref): 20 Hz -274, 50 Hz -96, 101 Hz -91, 202 Hz -90, 403 Hz -86, 806 Hz -83, 1613 Hz -80, 3225 Hz -77, 6451 Hz -72, 12902 Hz -66
+  15 ips hiss at DRIVE 0.0: -69.9 dBFS rms (unweighted)
+  15 ips hiss at DRIVE 0.4: -81.9 dBFS rms (unweighted)
+  15 ips hiss at DRIVE 1.0: -97.9 dBFS rms (unweighted)
+
+== 6. DC, silence, bypass
+  DC 0.2 in → mean output over the last second 0.00e+00 (tape cannot record DC)
+  silence in, noise off → peak 0.00e+00
+  TAPE OFF → output identical to input: true
+
+== 7. Aliasing: largest non-harmonic component below 20 kHz (dB re fundamental)
+  15 ips:  5100 Hz at +10 dB tape level, DRIVE 0.4 (input -13.0 dBFS peak): -98.4 dB at 5150 Hz
+  15 ips: 10300 Hz at  +6 dB tape level, DRIVE 0.4 (input -17.0 dBFS peak): -106.4 dB at 10248 Hz
+  15 ips: 10300 Hz at +25 dB tape level, DRIVE 0.9 (input -24.3 dBFS peak): -93.0 dB at 3697 Hz
+  15 ips: 13100 Hz at +24 dB tape level, DRIVE 1.0 (input -31.0 dBFS peak): -88.7 dB at 4500 Hz
+  30 ips:  5100 Hz at +10 dB tape level, DRIVE 0.4 (input -13.0 dBFS peak): -98.4 dB at 5150 Hz
+  30 ips: 10300 Hz at  +6 dB tape level, DRIVE 0.4 (input -17.0 dBFS peak): -106.4 dB at 10248 Hz
+  30 ips: 10300 Hz at +25 dB tape level, DRIVE 0.9 (input -24.3 dBFS peak): -101.9 dB at 3697 Hz
+  30 ips: 13100 Hz at +24 dB tape level, DRIVE 1.0 (input -31.0 dBFS peak): -98.3 dB at 4500 Hz
+
+== 8. Extreme input stability
+  15 ips: all finite yes, peak 999479.188, recovered level -0.75 dB re input
+  30 ips: all finite yes, peak 999479.188, recovered level -0.65 dB re input
+
+== 9. Switching (click check): 110 Hz + 2 kHz, max |Δy| inside the transitions vs steady state
+  tape on max step 0.0090  (steady-state max 0.0090, ratio 1.00)
+  15→30 ips max step 0.0091  (steady-state max 0.0090, ratio 1.02)
+  30→15 ips max step 0.0092  (steady-state max 0.0090, ratio 1.03)
+  tape off max step 0.0089  (steady-state max 0.0090, ratio 1.00)
+
+== 10. Latency: impulse peak arrives 0 samples late (0.00 ms)

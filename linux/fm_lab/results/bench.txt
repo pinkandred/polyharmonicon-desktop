@@ -1,0 +1,22 @@
+CPU (model 0) — M2DXVoiceBank.renderTrack, 256-frame blocks at 48 kHz (budget 5.333 ms), one core; held voices
+  sine (ORGAN, no mod)  1 voices: avg    50.2 µs/block ( 0.9 % of budget), worst 0.063 ms,   196 ns per voice-sample
+  sine (ORGAN, no mod)  8 voices: avg   170.7 µs/block ( 3.2 % of budget), worst 0.175 ms,    83 ns per voice-sample
+  sine (ORGAN, no mod) 16 voices: avg   312.7 µs/block ( 5.9 % of budget), worst 0.460 ms,    76 ns per voice-sample
+  EP (PAIRS)  1 voices: avg    52.2 µs/block ( 1.0 % of budget), worst 0.078 ms,   204 ns per voice-sample
+  EP (PAIRS)  8 voices: avg   178.2 µs/block ( 3.3 % of budget), worst 0.272 ms,    87 ns per voice-sample
+  EP (PAIRS) 16 voices: avg   321.4 µs/block ( 6.0 % of budget), worst 0.427 ms,    78 ns per voice-sample
+  CHAIN + feedback, matrix, filter, haunt, growl  1 voices: avg    71.0 µs/block ( 1.3 % of budget), worst 0.082 ms,   277 ns per voice-sample
+  CHAIN + feedback, matrix, filter, haunt, growl  8 voices: avg   315.3 µs/block ( 5.9 % of budget), worst 0.423 ms,   154 ns per voice-sample
+  CHAIN + feedback, matrix, filter, haunt, growl 16 voices: avg   598.1 µs/block (11.2 % of budget), worst 0.897 ms,   146 ns per voice-sample
+  heavy, 16 voices re-triggered every 0.2 s (steal storm): avg 602.7 µs/block, worst 1.006 ms
+CPU (model 1) — M2DXVoiceBank.renderTrack, 256-frame blocks at 48 kHz (budget 5.333 ms), one core; held voices
+  sine (ORGAN, no mod)  1 voices: avg     7.7 µs/block ( 0.1 % of budget), worst 0.010 ms,    30 ns per voice-sample
+  sine (ORGAN, no mod)  8 voices: avg    52.5 µs/block ( 1.0 % of budget), worst 0.076 ms,    26 ns per voice-sample
+  sine (ORGAN, no mod) 16 voices: avg   140.2 µs/block ( 2.6 % of budget), worst 0.183 ms,    34 ns per voice-sample
+  EP (PAIRS)  1 voices: avg    10.3 µs/block ( 0.2 % of budget), worst 0.016 ms,    40 ns per voice-sample
+  EP (PAIRS)  8 voices: avg    74.0 µs/block ( 1.4 % of budget), worst 0.078 ms,    36 ns per voice-sample
+  EP (PAIRS) 16 voices: avg   185.3 µs/block ( 3.5 % of budget), worst 0.187 ms,    45 ns per voice-sample
+  CHAIN + feedback, matrix, filter, haunt, growl  1 voices: avg    29.6 µs/block ( 0.6 % of budget), worst 0.032 ms,   116 ns per voice-sample
+  CHAIN + feedback, matrix, filter, haunt, growl  8 voices: avg   359.2 µs/block ( 6.7 % of budget), worst 0.635 ms,   175 ns per voice-sample
+  CHAIN + feedback, matrix, filter, haunt, growl 16 voices: avg   790.5 µs/block (14.8 % of budget), worst 1.145 ms,   193 ns per voice-sample
+  heavy, 16 voices re-triggered every 0.2 s (steal storm): avg 867.7 µs/block, worst 1.037 ms

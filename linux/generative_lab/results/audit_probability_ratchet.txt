@@ -1,0 +1,55 @@
+
+== TRIG (drop chance): fraction of authored hits that play, bass-ostinato, 200 loops ==
+TRIG 10   kept 0.88  (expected 0.90)
+TRIG 30   kept 0.68  (expected 0.70)
+TRIG 50   kept 0.48  (expected 0.50)
+TRIG 100  kept 0.00  (expected 0.00)
+
+== VELOCITY jitter: deviation from the authored velocity (bass-ostinato, authored 0.5…0.9) ==
+VEL 25   mean dev 0.00  sd 0.06  min -0.11  max 0.11  (cap = ±0.11 before clamp to 0.05…1)
+VEL 50   mean dev -0.00  sd 0.13  min -0.22  max 0.20  (cap = ±0.23 before clamp to 0.05…1)
+VEL 100  mean dev -0.04  sd 0.22  min -0.45  max 0.20  (cap = ±0.45 before clamp to 0.05…1)
+
+== OCTAVE dice: share of hits moved ±1 octave, and whether it is symmetric (bass-ostinato authored at octave −1) ==
+OCT 10   moved 0.08  up 0.04 down 0.04
+OCT 30   moved 0.30  up 0.15 down 0.15
+OCT 100  moved 1.00  up 0.53 down 0.47
+
+== NOTE zones (encoder 5): contour and shape against the authored melody, 200 loops ==
+simple-melody      OCTAVE   onKept 1.00 onAdd 0.00 noteKept 0.33 rhythmEd 0.00 dens× 1.00 syncΔ 0.00 contour 0.67 pcΔ 0.00 regΔ -0.24 ivΔ 0.68  triad-degree share 0.71 (authored 0.71)
+simple-melody      ADJACENT onKept 1.00 onAdd 0.00 noteKept 0.14 rhythmEd 0.00 dens× 1.00 syncΔ 0.00 contour 0.66 pcΔ 0.39 regΔ 0.16 ivΔ 0.35  triad-degree share 0.42 (authored 0.71)
+simple-melody      IN-SCALE onKept 1.00 onAdd 0.00 noteKept 0.15 rhythmEd 0.00 dens× 1.00 syncΔ 0.00 contour 0.44 pcΔ 0.48 regΔ 2.04 ivΔ 0.61  triad-degree share 0.51 (authored 0.71)
+simple-melody      WILD     onKept 1.00 onAdd 0.00 noteKept 0.06 rhythmEd 0.00 dens× 1.00 syncΔ 0.00 contour 0.50 pcΔ 0.48 regΔ 2.27 ivΔ 0.84  triad-degree share 0.50 (authored 0.71)
+simple-melody      CHORD    onKept 1.00 onAdd 0.00 noteKept 0.18 rhythmEd 0.00 dens× 1.00 syncΔ 0.00 contour 0.37 pcΔ 0.39 regΔ 1.78 ivΔ 0.78  triad-degree share 1.00 (authored 0.71)
+repeating-motif    OCTAVE   onKept 1.00 onAdd 0.00 noteKept 0.33 rhythmEd 0.00 dens× 1.00 syncΔ 0.00 contour 0.66 pcΔ 0.00 regΔ -0.08 ivΔ 0.67  triad-degree share 0.75 (authored 0.75)
+repeating-motif    ADJACENT onKept 1.00 onAdd 0.00 noteKept 0.12 rhythmEd 0.00 dens× 1.00 syncΔ 0.00 contour 0.81 pcΔ 0.44 regΔ 0.12 ivΔ 0.45  triad-degree share 0.33 (authored 0.75)
+repeating-motif    IN-SCALE onKept 1.00 onAdd 0.00 noteKept 0.12 rhythmEd 0.00 dens× 1.00 syncΔ 0.00 contour 0.45 pcΔ 0.37 regΔ 1.25 ivΔ 0.63  triad-degree share 0.49 (authored 0.75)
+repeating-motif    WILD     onKept 1.00 onAdd 0.00 noteKept 0.06 rhythmEd 0.00 dens× 1.00 syncΔ 0.00 contour 0.49 pcΔ 0.36 regΔ 1.06 ivΔ 0.79  triad-degree share 0.49 (authored 0.75)
+repeating-motif    CHORD    onKept 1.00 onAdd 0.00 noteKept 0.18 rhythmEd 0.00 dens× 1.00 syncΔ 0.00 contour 0.37 pcΔ 0.35 regΔ 1.08 ivΔ 0.67  triad-degree share 1.00 (authored 0.75)
+syncopated-melody  OCTAVE   onKept 1.00 onAdd 0.00 noteKept 0.30 rhythmEd 0.00 dens× 1.00 syncΔ 0.00 contour 0.69 pcΔ 0.00 regΔ -0.11 ivΔ 0.64  triad-degree share 0.67 (authored 0.67)
+syncopated-melody  ADJACENT onKept 1.00 onAdd 0.00 noteKept 0.00 rhythmEd 0.00 dens× 1.00 syncΔ 0.00 contour 0.76 pcΔ 0.68 regΔ 0.01 ivΔ 0.41  triad-degree share 0.17 (authored 0.67)
+syncopated-melody  IN-SCALE onKept 1.00 onAdd 0.00 noteKept 0.12 rhythmEd 0.00 dens× 1.00 syncΔ 0.00 contour 0.44 pcΔ 0.60 regΔ -0.57 ivΔ 0.60  triad-degree share 0.50 (authored 0.67)
+syncopated-melody  WILD     onKept 1.00 onAdd 0.00 noteKept 0.05 rhythmEd 0.00 dens× 1.00 syncΔ 0.00 contour 0.47 pcΔ 0.59 regΔ -0.67 ivΔ 0.82  triad-degree share 0.50 (authored 0.67)
+syncopated-melody  CHORD    onKept 1.00 onAdd 0.00 noteKept 0.16 rhythmEd 0.00 dens× 1.00 syncΔ 0.00 contour 0.39 pcΔ 0.62 regΔ -0.80 ivΔ 0.76  triad-degree share 1.00 (authored 0.67)
+
+== NOTE zone ADJACENT: end-of-range bias. P(note stays put) by authored degree (zone clamps instead of reflecting) ==
+degree 0…7: 0.42 0.00 0.00 0.00 0.00 0.00 0.00 0.51
+
+== RATCHET: one knob sets BOTH the chance to ratchet and the burst size (hat lane, 16th hats, 100 loops) ==
+RATCH 0    P(burst) 0.00  mean hits/step 1.00  histogram 1×:1601 2×:0 3×:0 4×:0
+RATCH 10   P(burst) 0.11  mean hits/step 1.11  histogram 1×:1429 2×:172 3×:0 4×:0
+RATCH 33   P(burst) 0.34  mean hits/step 1.34  histogram 1×:1064 2×:537 3×:0 4×:0
+RATCH 34   P(burst) 0.35  mean hits/step 1.71  histogram 1×:1035 2×:0 3×:566 4×:0
+RATCH 50   P(burst) 0.47  mean hits/step 1.95  histogram 1×:843 2×:0 3×:758 4×:0
+RATCH 67   P(burst) 0.69  mean hits/step 2.37  histogram 1×:501 2×:0 3×:1100 4×:0
+RATCH 68   P(burst) 0.67  mean hits/step 3.00  histogram 1×:535 2×:0 3×:0 4×:1066
+RATCH 100  P(burst) 1.00  mean hits/step 4.00  histogram 1×:0 2×:0 3×:0 4×:1601
+one burst at RATCH 100: positions 0.00 0.25 0.50 0.75  velocities 0.80 0.58 0.41 0.30  (authored 0.80; each sub-hit ×0.72)
+
+== RATCHET × FOLLOW SNAP: a note exactly between two chord tones, ratcheted. Do the sub-hits repeat one pitch? ==
+FOLLOW off: step 0: D3 D3 D3 D3   |   step 4: D3 D3 D3 D3
+FOLLOW SNAP: step 0: C3 E3 C3 E3   |   step 4: C3 E3 C3 E3
+
+== RATCHET × ARP: each ratchet sub-hit is pooled as its own note ==
+ARP UP over a held triad, RATCHET 0: 15 arp hits in one bar, distinct pitches 3
+ARP UP over a held triad, RATCHET 100: 0 arp hits in one bar, distinct pitches 0

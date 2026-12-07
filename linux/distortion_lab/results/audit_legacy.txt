@@ -1,0 +1,136 @@
+AUDIT of the first distortion processors (PHShaper: SOFT CLIP / TAPE SAT / WAVESHAPER / FUZZ; bit crusher: 4 modes) — through the real TrackFXProcessor, MIX 100, TONE 50
+
+1. TRANSFER AND THD vs INPUT LEVEL (1 kHz sine, primary control 50, other controls default, MIX 100)
+   gain = fundamental out re in (dB); THD % (harmonics 2…10); even/odd = (odd energy / even energy) dB; DC = mean output
+   SOFT CLIP
+     in   -50 dBFS: gain   10.4  THD   0.00 %  odd/even   51.1  DC +0.0000  crest   3.0
+     in   -30 dBFS: gain   10.3  THD   0.25 %  odd/even   90.5  DC +0.0000  crest   3.0
+     in   -20 dBFS: gain    9.7  THD   2.35 %  odd/even  110.5  DC +0.0001  crest   2.8
+     in   -12 dBFS: gain    7.3  THD  10.94 %  odd/even  124.2  DC +0.0002  crest   2.1
+     in    -6 dBFS: gain    3.1  THD  23.48 %  odd/even  130.4  DC +0.0003  crest   1.2
+     in     0 dBFS: gain   -2.5  THD  34.51 %  odd/even  134.0  DC +0.0003  crest   0.6
+     in     6 dBFS: gain   -8.4  THD  40.17 %  odd/even  135.9  DC +0.0003  crest   0.4
+   TAPE SAT v1
+     in   -50 dBFS: gain    7.0  THD   0.15 %  odd/even  -45.0  DC +0.0000  crest   3.0
+     in   -30 dBFS: gain    6.9  THD   1.48 %  odd/even  -25.3  DC +0.0000  crest   3.1
+     in   -20 dBFS: gain    6.8  THD   4.55 %  odd/even  -15.1  DC +0.0001  crest   3.3
+     in   -12 dBFS: gain    5.8  THD  10.12 %  odd/even   -5.9  DC +0.0002  crest   3.3
+     in    -6 dBFS: gain    3.2  THD  17.38 %  odd/even    2.0  DC +0.0003  crest   2.5
+     in     0 dBFS: gain   -1.5  THD  28.40 %  odd/even    9.3  DC +0.0003  crest   1.4
+     in     6 dBFS: gain   -7.3  THD  37.20 %  odd/even   14.8  DC +0.0003  crest   0.7
+   WAVESHAPER
+     in   -50 dBFS: gain   10.8  THD  14.76 %  odd/even  -74.9  DC +0.0000  crest   3.9
+     in   -30 dBFS: gain   10.7  THD  14.48 %  odd/even  -34.9  DC +0.0000  crest   3.9
+     in   -20 dBFS: gain   10.1  THD  12.48 %  odd/even  -14.1  DC +0.0001  crest   3.5
+     in   -12 dBFS: gain    7.5  THD  13.62 %  odd/even    6.6  DC +0.0002  crest   2.2
+     in    -6 dBFS: gain    0.8  THD  55.07 %  odd/even    2.9  DC +0.0002  crest   3.5
+     in     0 dBFS: gain   -7.1  THD  79.54 %  odd/even    1.2  DC +0.0002  crest   3.5
+     in     6 dBFS: gain  -13.2  THD  63.31 %  odd/even    1.2  DC +0.0002  crest   3.6
+   FUZZ v1
+     in   -50 dBFS: gain   33.4  THD   1.22 %  odd/even  104.5  DC +0.0001  crest   2.9
+     in   -30 dBFS: gain   23.2  THD  32.60 %  odd/even  134.3  DC +0.0002  crest   0.7
+     in   -20 dBFS: gain   13.3  THD  38.93 %  odd/even  134.5  DC +0.0002  crest   0.5
+     in   -12 dBFS: gain    5.3  THD  40.67 %  odd/even  136.2  DC +0.0002  crest   0.5
+     in    -6 dBFS: gain   -0.7  THD  42.16 %  odd/even  136.7  DC +0.0002  crest   0.5
+     in     0 dBFS: gain   -6.7  THD  42.56 %  odd/even  136.4  DC +0.0002  crest   0.5
+     in     6 dBFS: gain  -12.7  THD  42.56 %  odd/even  136.4  DC +0.0002  crest   0.5
+
+2. HARMONIC SPECTRUM (1 kHz at −12 dBFS, primary control 50): H2…H9 in dB re the fundamental
+   SOFT CLIP       -143.9  -19.3 -156.3  -36.5 -159.2  -53.4 -160.1  -70.4
+   TAPE SAT v1      -20.9  -26.8  -40.6  -53.0  -62.0  -81.2  -84.5 -119.1
+   WAVESHAPER       -45.6  -18.2  -25.9  -37.5  -32.8  -53.1  -38.3  -66.7
+   FUZZ v1         -145.4   -9.7 -151.4  -14.5 -191.5  -18.0 -157.1  -21.0
+
+3. ALIASING (inharmonic energy ≤ 20 kHz re total, dB; −12 dBFS sine, primary control 75): lower is cleaner
+   SOFT CLIP       1000 Hz:   -87.6  3000 Hz:  -164.2  5011 Hz:   -86.3  8009 Hz:   -67.1  12011 Hz:   -41.5
+   TAPE SAT v1     1000 Hz:   -87.6  3000 Hz:  -119.2  5011 Hz:   -86.3  8009 Hz:   -85.5  12011 Hz:   -64.3
+   WAVESHAPER      1000 Hz:   -87.7  3000 Hz:  -139.5  5011 Hz:   -46.3  8009 Hz:   -38.4  12011 Hz:   -35.9
+   FUZZ v1         1000 Hz:   -88.0  3000 Hz:  -161.5  5011 Hz:   -24.8  8009 Hz:   -19.8  12011 Hz:   -15.0
+
+4. INTERMODULATION (primary control 50): SMPTE 60 Hz + 7 kHz (−12 dBFS sum): sidebands %; CCIF 19 + 20 kHz: difference tone @1 kHz / 2f1−f2 @18 kHz, dB
+   SOFT CLIP      SMPTE  34.40 %   CCIF diff  -40.3 dB  3rd  -21.5 dB
+   TAPE SAT v1    SMPTE  24.93 %   CCIF diff  -20.3 dB  3rd  -29.1 dB
+   WAVESHAPER     SMPTE  43.76 %   CCIF diff  -23.3 dB  3rd  -19.1 dB
+   FUZZ v1        SMPTE 134.60 %   CCIF diff  -15.3 dB  3rd  -10.0 dB
+
+5. SMALL-SIGNAL RESPONSE (−40 dBFS, primary 50, TONE 50): dB at 50 Hz / 200 Hz / 1 kHz / 5 kHz / 12 kHz
+   SOFT CLIP        10.11  10.34  10.35  10.35  10.35
+   TAPE SAT v1       6.72   6.94   6.96   6.96   6.96
+   WAVESHAPER       10.52  10.74  10.76  10.76  10.76
+   FUZZ v1          30.96  31.19  31.20  31.20  31.19
+
+6. GAIN STAGING: output level vs the primary control (a chord at −14 dBFS RMS-ish; dB change in K-weighted loudness re the control at 0)
+   SOFT CLIP       0:  +0.0 LU ( -9.5)  25:  +4.4 LU ( -5.1)  50:  +4.9 LU ( -4.6)  75:  +4.8 LU ( -4.6)  100:  +4.6 LU ( -4.8)
+   TAPE SAT v1     0:  +0.0 LU (-10.0)  25:  +3.7 LU ( -6.3)  50:  +4.8 LU ( -5.1)  75:  +5.2 LU ( -4.7)  100:  +5.4 LU ( -4.6)
+   WAVESHAPER      0:  +0.0 LU ( -6.0)  25:  +1.1 LU ( -4.9)  50:  +0.9 LU ( -5.1)  75:  +0.4 LU ( -5.6)  100:  +0.2 LU ( -5.8)
+   FUZZ v1         0:  +0.0 LU ( -3.6)  25:  -1.7 LU ( -5.3)  50:  -2.8 LU ( -6.4)  75:  -3.5 LU ( -7.1)  100:  -4.1 LU ( -7.7)
+
+7. CHORD ROUGHNESS (power off the chord's harmonic series, dB; the input is < −90) and DRUM CREST (dB; input crest in brackets), primary 50 / 90
+   input chord roughness  -47.0   drum crest   17.2
+   SOFT CLIP       [50] rough  -11.5  drum crest    9.9  [90] rough  -10.0  drum crest    9.0
+   TAPE SAT v1     [50] rough  -13.6  drum crest   12.7  [90] rough  -11.3  drum crest   11.2
+   WAVESHAPER      [50] rough   -7.1  drum crest    9.7  [90] rough   -3.5  drum crest    9.9
+   FUZZ v1         [50] rough   -8.2  drum crest    6.7  [90] rough   -7.9  drum crest    6.5
+
+8. STEREO (a stereo chain: mid = a sine at 300 Hz, side = a different sine at 500 Hz; primary 75). Channel independence and image
+   SOFT CLIP          L/R corr -0.001   hard-left: R leak -240.0 dB   antiphase corr -1.000
+   TAPE SAT v1        L/R corr -0.014   hard-left: R leak -240.0 dB   antiphase corr -0.982
+   WAVESHAPER         L/R corr -0.026   hard-left: R leak -240.0 dB   antiphase corr -0.991
+   FUZZ v1            L/R corr -0.032   hard-left: R leak -240.0 dB   antiphase corr -1.000
+   CRUSH SAMPLE-ONLY  L/R corr  0.000   hard-left: R leak -240.0 dB   antiphase corr -1.000
+   CRUSH BIT-ONLY     L/R corr  0.000   hard-left: R leak -240.0 dB   antiphase corr -1.000
+   CRUSH BOTH         L/R corr  0.000   hard-left: R leak -240.0 dB   antiphase corr -1.000
+   CRUSH LOFI+SAT     L/R corr  0.000   hard-left: R leak -240.0 dB   antiphase corr -1.000
+
+9. MIX: output at MIX 0 equals the dry input delayed by the oversampling latency (distortion: 39 samples; bit crusher: none); MIX 100 wet only
+   SOFT CLIP          MIX 0: residual vs dry at lag 39: 0.00e+00
+   TAPE SAT v1        MIX 0: residual vs dry at lag 39: 0.00e+00
+   WAVESHAPER         MIX 0: residual vs dry at lag 39: 0.00e+00
+   FUZZ v1            MIX 0: residual vs dry at lag 39: 0.00e+00
+   CRUSH SAMPLE-ONLY  MIX 0: residual vs dry at lag 0: 0.00e+00
+   CRUSH BIT-ONLY     MIX 0: residual vs dry at lag 0: 0.00e+00
+   CRUSH BOTH         MIX 0: residual vs dry at lag 0: 0.00e+00
+   CRUSH LOFI+SAT     MIX 0: residual vs dry at lag 0: 0.00e+00
+
+10. SAMPLE-RATE DEPENDENCE (primary 75, 1 kHz −12 dBFS): THD % and TONE-30 response at 44.1 / 48 / 96 kHz
+   SOFT CLIP       44100: THD 16.84 / 8k@TONE30    9.6 dB  48000: THD 16.84 / 8k@TONE30    9.6 dB  96000: THD 16.84 / 8k@TONE30    9.3 dB
+   TAPE SAT v1     44100: THD 12.83 / 8k@TONE30    6.0 dB  48000: THD 12.83 / 8k@TONE30    5.9 dB  96000: THD 12.83 / 8k@TONE30    5.7 dB
+   WAVESHAPER      44100: THD 25.32 / 8k@TONE30   12.4 dB  48000: THD 25.32 / 8k@TONE30   12.4 dB  96000: THD 25.32 / 8k@TONE30   12.4 dB
+   FUZZ v1         44100: THD 41.75 / 8k@TONE30   28.8 dB  48000: THD 41.74 / 8k@TONE30   28.7 dB  96000: THD 41.74 / 8k@TONE30   28.4 dB
+
+11. EXTREME INPUT (±100, ±1e6, NaN, Inf, denormal-level): output finite? peak?
+   SOFT CLIP          non-finite 5900 of 6000   peak     0.53   denormals out for denormal in: 5981
+   TAPE SAT v1        non-finite 5900 of 6000   peak     0.46   denormals out for denormal in: 0
+   WAVESHAPER         non-finite 5900 of 6000   peak     0.23   denormals out for denormal in: 5981
+   FUZZ v1            non-finite 2 of 6000   peak     0.40   denormals out for denormal in: 19
+   CRUSH SAMPLE-ONLY  non-finite 2 of 6000   peak     0.71   denormals out for denormal in: 6000
+   CRUSH BIT-ONLY     non-finite 2 of 6000   peak     0.71   denormals out for denormal in: 0
+   CRUSH BOTH         non-finite 2 of 6000   peak     0.71   denormals out for denormal in: 0
+   CRUSH LOFI+SAT     non-finite 2 of 6000   peak     1.00   denormals out for denormal in: 0
+
+12. BIT CRUSHER MECHANISM (what the first one actually does)
+   BIT-ONLY:
+     knob    0: distinct output levels 3   bits knob 0 → 1.0 bits   output peak  0.500 (input 0.400)
+     knob   25: distinct output levels 21   bits knob 25 → 4.8 bits   output peak  0.372 (input 0.400)
+     knob   50: distinct output levels 263   bits knob 50 → 8.5 bits   output peak  0.362 (input 0.400)
+     knob   75: distinct output levels 575   bits knob 75 → 12.2 bits   output peak  0.363 (input 0.400)
+     knob  100: distinct output levels 599   bits knob 100 → 16.0 bits   output peak  0.363 (input 0.400)
+   SAMPLE-ONLY:
+     knob    0: distinct output levels 159   hold min/max run 51/61 samples   output peak  0.363 (input 0.400)
+     knob   25: distinct output levels 237   hold min/max run 3/92 samples   output peak  0.363 (input 0.400)
+     knob   50: distinct output levels 314   hold min/max run 28/31 samples   output peak  0.363 (input 0.400)
+     knob   75: distinct output levels 75   hold min/max run 15/16 samples   output peak  0.363 (input 0.400)
+     knob  100: distinct output levels 601   hold min/max run 1/1 samples   output peak  0.363 (input 0.400)
+   at BITS 100 (16 bit) a 0.01 sine comes out at  0.999 × its input level; (soft-saturation 1.4 before the quantiser)
+   BITS 0 (2 bits: 4 levels): DC input 0.1 → 0.0 (a mid-tread rounding quantiser: DC and low levels collapse to the nearest level, no dither)
+   stereo: left and right hold on the same samples 100.0 % of the time (shared hold counter → a coherent, mono-ish hold clock)
+
+13. CPU (256-frame block, stereo chain, mean / p99 µs)
+   SOFT CLIP          mean  108.6 µs  p99  110.6 µs   (2.04 % of 5.33 ms)
+   TAPE SAT v1        mean  105.4 µs  p99  107.6 µs   (1.98 % of 5.33 ms)
+   WAVESHAPER         mean  112.8 µs  p99  114.7 µs   (2.12 % of 5.33 ms)
+   FUZZ v1            mean  107.9 µs  p99  109.7 µs   (2.02 % of 5.33 ms)
+   CRUSH SAMPLE-ONLY  mean    1.8 µs  p99    1.8 µs   (0.03 % of 5.33 ms)
+   CRUSH BIT-ONLY     mean    2.5 µs  p99    2.5 µs   (0.05 % of 5.33 ms)
+   CRUSH BOTH         mean    2.2 µs  p99    2.2 µs   (0.04 % of 5.33 ms)
+   CRUSH LOFI+SAT     mean    5.0 µs  p99    5.1 µs   (0.09 % of 5.33 ms)

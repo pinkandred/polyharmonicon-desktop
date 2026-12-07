@@ -1,0 +1,10 @@
+== Modulation side effects: 1 kHz sine, 25 s, wet only; analysis of seconds 8–25 ==
+level fluct = std (dB) of the 50 ms rms; line width = −6 dB width (Hz) of the 1 kHz line; sidebands = strongest component within 0.05–20 Hz of the line, dB below it.
+HALL v1    level fluct 3.84 dB  line width 0.37 Hz  sidebands -13.2 dB below the line
+PLATE v1   level fluct 6.58 dB  line width 0.37 Hz  sidebands -0.6 dB below the line
+SPRING v1  level fluct 3.08 dB  line width 0.37 Hz  sidebands -1.7 dB below the line
+SHIMMER v1 level fluct 1.79 dB  line width 0.37 Hz  sidebands -16.0 dB below the line
+HALL       level fluct 4.98 dB  line width 0.37 Hz  sidebands -12.1 dB below the line
+PLATE      level fluct 0.65 dB  line width 0.27 Hz  sidebands -23.3 dB below the line
+SPRING     level fluct 0.06 dB  line width 0.37 Hz  sidebands -42.7 dB below the line
+SHIMMER    level fluct 3.52 dB  line width 0.46 Hz  sidebands -5.4 dB below the line

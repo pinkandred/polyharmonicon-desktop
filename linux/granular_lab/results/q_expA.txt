@@ -1,0 +1,61 @@
+
+== A1. locked-clock pitch accuracy (cents; periodicity = autocorrelation peak at the key's period) ==
+   sine   TIME 0 : worst |error| over MIDI 28…96 = 0.03 cents, lowest periodicity 1.00
+   sine   TIME 1 : worst |error| over MIDI 28…96 = 0.03 cents, lowest periodicity 1.00
+   pad    TIME 0 : worst |error| over MIDI 28…96 = 0.13 cents, lowest periodicity 1.00
+   pad    TIME 1 : worst |error| over MIDI 28…96 = 0.71 cents, lowest periodicity 0.90
+   vowel  TIME 0 : worst |error| over MIDI 28…96 = 1.41 cents, lowest periodicity 1.00
+   vowel  TIME 1 : worst |error| over MIDI 28…96 = 9.74 cents, lowest periodicity 0.66
+   bass   TIME 0 : worst |error| over MIDI 28…96 = 0.03 cents, lowest periodicity 1.00
+   bass   TIME 1 : worst |error| over MIDI 28…96 = 16.58 cents, lowest periodicity 0.89
+   sample-rate behaviour (engine rate vs material rate 48 kHz; pitch error in cents at MIDI 36/60/84):
+   engine  44100 Hz:  +0.01  -0.02  +0.07
+   engine  48000 Hz:  -0.00  +0.01  -0.05
+   engine  96000 Hz:  -0.00  -0.00  -0.01
+
+== A2. DENS travel at a held A3 (pad, GRAIN 0.30, TIME 1): grain rate, overlap, pitch-lock ==
+   DENS   grain Hz   overlap   periodicity@A3   rms
+   0.00       0.4      0.01            0.00  0.000
+   0.05       0.6      0.01            0.62  0.037
+   0.10       0.8      0.01            0.62  0.048
+   0.15       1.1      0.02            0.62  0.053
+   0.20       1.6      0.03            0.60  0.055
+   0.25       2.3      0.04            0.62  0.066
+   0.30       3.2      0.05            0.63  0.081
+   0.35       4.6      0.08            0.62  0.100
+   0.40       6.5      0.11            0.62  0.121
+   0.45       9.1      0.16            0.62  0.143
+   0.50      12.9      0.22            0.62  0.169
+   0.55      18.3      0.31            0.62  0.202
+   0.60      25.9      0.44            0.62  0.240
+   0.65      36.7      0.63            0.62  0.255
+   0.70      52.0      0.89            0.62  0.255
+   0.75      73.6      1.25            0.61  0.255
+   0.80     104.2      1.77            0.63  0.256
+   0.85     171.4      2.35            0.43  0.250
+   0.90     219.2      2.19            0.92  0.303
+   0.95     220.0      2.11            1.00  0.304
+   1.00     220.0      2.11            1.00  0.304
+
+== A3. pitch strength (periodicity) vs CHAOS, SPRAY and GRAIN length, locked, A3 on the vowel / pad ==
+   material vowel:
+     CHAOS 0 .25 .5 .75 1   :   0.79  0.55  0.03 -0.01 -0.01
+     SPRAY 0 .25 .5 .75 1   :   0.79  0.66  0.50  0.35  0.29
+     GRAIN periods 1 1.5 2.4 4 7 12 :   0.85  0.82  0.74  0.78  0.80  0.87
+   material pad:
+     CHAOS 0 .25 .5 .75 1   :   1.00  0.82  0.34  0.13  0.15
+     SPRAY 0 .25 .5 .75 1   :   1.00  0.95  0.61  0.31  0.35
+     GRAIN periods 1 1.5 2.4 4 7 12 :   1.00  1.00  1.00  1.00  1.00  1.00
+
+== A4. vowel spectral centroid (Hz) across the keyboard: QUANTA locked vs a plain varispeed read (the old engine) ==
+   MIDI   QUANTA locked   QUANTA free(keys transpose)   old engine (rate 1, density 200)
+     40            833                          449                        495
+     52            716                          901                        761
+     64            777                         1676                       1626
+     76            800                         2989                       3052
+
+== A5. level (dB) over DENS x GRAIN x CHAOS, A3 note, RMS of the output re RMS of the normalised source ==
+   pad    level range -18.5 … 5.8 dB (mean -3.7, spread 24.3 dB)
+   vowel  level range -12.1 … 8.0 dB (mean 2.2, spread 20.0 dB)
+   drums  level range -26.2 … -2.5 dB (mean -8.4, spread 23.7 dB)
+   noisy  level range -10.9 … 5.2 dB (mean 2.0, spread 16.1 dB)

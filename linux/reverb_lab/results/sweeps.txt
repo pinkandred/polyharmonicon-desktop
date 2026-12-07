@@ -1,0 +1,65 @@
+== Control sweeps (measured on the IR, MIX 100) ==
+-- HALL DECAY: target T60 (s, mid band) vs measured late T20-based decay at 500 Hz / 2 kHz / 4 kHz --
+   DECAY   0  target  0.30   500 Hz  0.33   2 kHz  0.27   4 kHz  0.20
+   DECAY  20  target  0.69   500 Hz  0.69   2 kHz  0.62   4 kHz  0.48
+   DECAY  40  target  1.61   500 Hz  1.80   2 kHz  1.46   4 kHz  1.11
+   DECAY  60  target  3.73   500 Hz  3.97   2 kHz  3.39   4 kHz  2.59
+   DECAY  80  target  8.63   500 Hz  8.87   2 kHz  7.78   4 kHz  5.95
+   DECAY 100  target 20.00   500 Hz 20.55   2 kHz 17.88   4 kHz 13.73
+-- PLATE DECAY: target T60 (s, mid band) vs measured late T20-based decay at 500 Hz / 2 kHz / 4 kHz --
+   DECAY   0  target  0.25   500 Hz  0.25   2 kHz  0.20   4 kHz  0.21
+   DECAY  20  target  0.50   500 Hz  0.50   2 kHz  0.50   4 kHz  0.42
+   DECAY  40  target  1.00   500 Hz  1.04   2 kHz  0.92   4 kHz  0.82
+   DECAY  60  target  2.00   500 Hz  2.02   2 kHz  1.83   4 kHz  1.66
+   DECAY  80  target  4.00   500 Hz  3.92   2 kHz  3.62   4 kHz  3.23
+   DECAY 100  target  8.00   500 Hz  8.12   2 kHz  7.23   4 kHz  6.37
+-- SHIMMER DECAY: target T60 (s, mid band) vs measured late T20-based decay at 500 Hz / 2 kHz / 4 kHz --
+   DECAY   0  target  1.20   500 Hz  1.52   2 kHz  1.42   4 kHz  1.16
+   DECAY  20  target  2.20   500 Hz  2.52   2 kHz  2.35   4 kHz  1.84
+   DECAY  40  target  4.04   500 Hz  4.72   2 kHz  3.93   4 kHz  3.16
+   DECAY  60  target  7.42   500 Hz  8.19   2 kHz  7.21   4 kHz  5.58
+   DECAY  80  target 13.62   500 Hz 14.92   2 kHz 13.26   4 kHz 10.06
+   DECAY 100  target 25.00   500 Hz 28.89   2 kHz 24.43   4 kHz 18.45
+-- HALL SIZE: first reflection, echo density, clarity, decay held --
+   SIZE   0  geometry ×0.40  first   9.0 ms  NED90    53 ms  C80   0.9 dB  T20(500) 2.56 s  level -11.3 dB
+   SIZE  25  geometry ×0.60  first  13.5 ms  NED90   103 ms  C80   0.1 dB  T20(500) 2.50 s  level -11.4 dB
+   SIZE  50  geometry ×0.89  first  20.2 ms  NED90   120 ms  C80  -0.7 dB  T20(500) 2.52 s  level -11.2 dB
+   SIZE  75  geometry ×1.34  first  30.2 ms  NED90   176 ms  C80  -0.1 dB  T20(500) 2.73 s  level -11.4 dB
+   SIZE 100  geometry ×2.00  first  45.1 ms  NED90   152 ms  C80  -0.2 dB  T20(500) 2.55 s  level -11.5 dB
+-- HALL DAMP: T20 at 4 kHz relative to 500 Hz (1 = no extra high-frequency loss) --
+   DAMP   0  500 Hz 2.47 s  4 kHz 2.29 s  ratio 0.92   8 kHz 1.86 s
+   DAMP  25  500 Hz 2.47 s  4 kHz 1.70 s  ratio 0.69   8 kHz 1.00 s
+   DAMP  50  500 Hz 2.47 s  4 kHz 1.18 s  ratio 0.48   8 kHz 0.60 s
+   DAMP  75  500 Hz 2.47 s  4 kHz 0.76 s  ratio 0.31   8 kHz 0.38 s
+   DAMP 100  500 Hz 2.54 s  4 kHz 0.41 s  ratio 0.16   8 kHz 0.25 s
+-- PLATE DAMP: T20 at 4 kHz relative to 500 Hz (1 = no extra high-frequency loss) --
+   DAMP   0  500 Hz 1.25 s  4 kHz 1.17 s  ratio 0.94   8 kHz 1.08 s
+   DAMP  25  500 Hz 1.25 s  4 kHz 0.94 s  ratio 0.75   8 kHz 0.62 s
+   DAMP  50  500 Hz 1.25 s  4 kHz 0.73 s  ratio 0.58   8 kHz 0.41 s
+   DAMP  75  500 Hz 1.24 s  4 kHz 0.55 s  ratio 0.44   8 kHz 0.30 s
+   DAMP 100  500 Hz 1.25 s  4 kHz 0.39 s  ratio 0.31   8 kHz 0.22 s
+-- SHIMMER DAMP: T20 at 4 kHz relative to 500 Hz (1 = no extra high-frequency loss) --
+   DAMP   0  500 Hz 8.32 s  4 kHz 7.74 s  ratio 0.93   8 kHz 6.45 s
+   DAMP  25  500 Hz 8.14 s  4 kHz 6.32 s  ratio 0.78   8 kHz 4.26 s
+   DAMP  50  500 Hz 8.39 s  4 kHz 5.10 s  ratio 0.61   8 kHz 2.69 s
+   DAMP  75  500 Hz 8.36 s  4 kHz 3.78 s  ratio 0.45   8 kHz 1.57 s
+   DAMP 100  500 Hz 8.26 s  4 kHz 2.44 s  ratio 0.30   8 kHz 0.86 s
+-- PREDLY: first arrival shifts by the pre-delay (HALL / PLATE) --
+   HALL: PREDLY 0 → 21.9 ms (map 0.0) | PREDLY 25 → 34.3 ms (map 12.5) | PREDLY 50 → 71.8 ms (map 50.0) | PREDLY 75 → 134.3 ms (map 112.5) | PREDLY 100 → 221.8 ms (map 200.0) | 
+   PLATE: PREDLY 0 → 20.5 ms (map 0.0) | PREDLY 25 → 33.0 ms (map 12.5) | PREDLY 50 → 70.5 ms (map 50.0) | PREDLY 75 → 133.0 ms (map 112.5) | PREDLY 100 → 220.5 ms (map 200.0) | 
+-- PLATE WIDTH: late interchannel correlation (0 = identical channels, 100 = independent pickups) --
+   WIDTH   0  IACC late 1.00
+   WIDTH  30  IACC late 0.71
+   WIDTH  60  IACC late 0.43
+   WIDTH 100  IACC late 0.05
+-- SPRING LENGTH / DECAY --
+   LENGTH   0 → Td 28.0 ms
+   LENGTH  25 → Td 46.0 ms
+   LENGTH  50 → Td 64.0 ms
+   LENGTH  75 → Td 82.0 ms
+   LENGTH 100 → Td 100.0 ms
+   DECAY   0 → loop gain 0.45, T20 0.47 s
+   DECAY  25 → loop gain 0.59, T20 0.69 s
+   DECAY  50 → loop gain 0.71, T20 1.00 s
+   DECAY  75 → loop gain 0.82, T20 1.68 s
+   DECAY 100 → loop gain 0.93, T20 4.39 s

@@ -1,0 +1,32 @@
+EXPERIMENT 3 — DISTORTION mechanisms (all 4× oversampled; same input material)
+  chord = Cmaj7 (130.8 / 164.8 / 196 / 246.9 Hz, sawtooth-rich); power chord = E2 + B2 (82.4 / 123.5 Hz); bass = a sawtooth E1 (41.2 Hz)
+  'rough' = power off the notes' harmonic series, dB (lower = cleaner chord: intermodulation 'sludge' shows as a high number). 'low' = energy < 200 Hz out/in, dB.
+  every row is LEVEL-MATCHED to the input by its own RMS gain before 'rough' is read, so loudness does not decide the ranking
+  input roughness: chord  -47.0, power  -47.2
+
+  DRIVE 12 dB into the clipper
+   D1 tanh (the old SOFT CLIP)                    THD    6.7%  odd/even    121  alias@5k  -86.3  SMPTE   19.9%  chord rough  -15.1  power rough  -13.9  bass low    0.3
+   D2 TS-like: hp'd clip path + dry, tone LP      THD    7.9%  odd/even    131  alias@5k  -86.3  SMPTE    0.0%  chord rough  -18.2  power rough  -27.7  bass low   -1.6
+   D3 op-amp hard clip (symmetric), hp 150        THD    0.0%  odd/even     32  alias@5k  -86.3  SMPTE    0.0%  chord rough  -13.5  power rough  -20.3  bass low   -2.4
+   D3b op-amp hard clip, asym +0.5                THD   16.3%  odd/even      6  alias@5k  -15.9  SMPTE   13.1%  chord rough  -11.0  power rough  -17.9  bass low   -2.5
+   D3c op-amp hard clip, tight (hp 400)           THD    0.0%  odd/even      3  alias@5k  -86.3  SMPTE    0.0%  chord rough  -16.9  power rough  -25.8  bass low  -10.1
+   D4 two cascaded soft stages + interstage hp    THD    9.1%  odd/even    135  alias@5k  -86.3  SMPTE    2.8%  chord rough  -13.7  power rough  -17.5  bass low   -2.9
+   D5 split-band: low band 0.35× drive            THD    6.5%  odd/even    125  alias@5k  -86.3  SMPTE   12.4%  chord rough  -11.9  power rough  -13.1  bass low   -0.3
+
+  DRIVE 24 dB into the clipper
+   D1 tanh (the old SOFT CLIP)                    THD   30.0%  odd/even    132  alias@5k  -86.4  SMPTE  109.4%  chord rough   -9.4  power rough   -7.3  bass low    0.4
+   D2 TS-like: hp'd clip path + dry, tone LP      THD   25.8%  odd/even    138  alias@5k  -86.3  SMPTE    0.1%  chord rough   -9.9  power rough  -19.8  bass low   -2.3
+   D3 op-amp hard clip (symmetric), hp 150        THD   32.4%  odd/even    176  alias@5k  -50.2  SMPTE    1.8%  chord rough   -8.2  power rough  -11.2  bass low   -1.2
+   D3b op-amp hard clip, asym +0.5                THD   35.1%  odd/even     23  alias@5k  -14.9  SMPTE   18.0%  chord rough   -7.7  power rough  -11.4  bass low   -1.6
+   D3c op-amp hard clip, tight (hp 400)           THD   32.3%  odd/even    140  alias@5k  -50.2  SMPTE    0.0%  chord rough   -9.4  power rough  -17.0  bass low   -6.6
+   D4 two cascaded soft stages + interstage hp    THD   29.5%  odd/even    139  alias@5k  -86.2  SMPTE    8.7%  chord rough   -8.2  power rough  -11.3  bass low   -1.4
+   D5 split-band: low band 0.35× drive            THD   28.0%  odd/even    135  alias@5k  -86.3  SMPTE   89.3%  chord rough   -7.0  power rough  -12.0  bass low   -1.1
+
+  DRIVE 36 dB into the clipper
+   D1 tanh (the old SOFT CLIP)                    THD   41.5%  odd/even    133  alias@5k  -40.7  SMPTE  135.5%  chord rough   -8.1  power rough   -6.7  bass low    0.3
+   D2 TS-like: hp'd clip path + dry, tone LP      THD   30.5%  odd/even    138  alias@5k  -51.1  SMPTE    0.2%  chord rough   -7.5  power rough  -16.7  bass low   -2.4
+   D3 op-amp hard clip (symmetric), hp 150        THD   37.0%  odd/even    176  alias@5k  -41.9  SMPTE   23.2%  chord rough   -7.1  power rough   -9.1  bass low   -0.8
+   D3b op-amp hard clip, asym +0.5                THD   37.2%  odd/even     34  alias@5k  -14.5  SMPTE   21.1%  chord rough   -7.0  power rough   -8.7  bass low   -0.9
+   D3c op-amp hard clip, tight (hp 400)           THD   37.0%  odd/even    141  alias@5k  -41.9  SMPTE    0.3%  chord rough   -7.4  power rough  -14.8  bass low   -7.3
+   D4 two cascaded soft stages + interstage hp    THD   36.6%  odd/even    139  alias@5k  -40.1  SMPTE   16.2%  chord rough   -5.8  power rough  -10.2  bass low   -1.0
+   D5 split-band: low band 0.35× drive            THD   36.5%  odd/even    137  alias@5k  -43.9  SMPTE  131.4%  chord rough   -6.2  power rough  -12.0  bass low   -1.2

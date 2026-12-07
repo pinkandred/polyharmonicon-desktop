@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="440" font-family="sans-serif" font-size="12">
+<rect width="760" height="440" fill="#fcfbf7"/>
+<text x="70" y="24" font-size="15" font-weight="bold">One ANALOG VCO held 28 s: pitch of 0.5 s windows</text>
+<line x1="70.0" y1="40" x2="70.0" y2="385" stroke="#ddd"/><text x="70.0" y="401" text-anchor="middle">0</text>
+<line x1="133.8" y1="40" x2="133.8" y2="385" stroke="#ddd"/><text x="133.8" y="401" text-anchor="middle">3.5</text>
+<line x1="197.5" y1="40" x2="197.5" y2="385" stroke="#ddd"/><text x="197.5" y="401" text-anchor="middle">7</text>
+<line x1="261.2" y1="40" x2="261.2" y2="385" stroke="#ddd"/><text x="261.2" y="401" text-anchor="middle">10.5</text>
+<line x1="325.0" y1="40" x2="325.0" y2="385" stroke="#ddd"/><text x="325.0" y="401" text-anchor="middle">14</text>
+<line x1="388.8" y1="40" x2="388.8" y2="385" stroke="#ddd"/><text x="388.8" y="401" text-anchor="middle">17.5</text>
+<line x1="452.5" y1="40" x2="452.5" y2="385" stroke="#ddd"/><text x="452.5" y="401" text-anchor="middle">21</text>
+<line x1="516.2" y1="40" x2="516.2" y2="385" stroke="#ddd"/><text x="516.2" y="401" text-anchor="middle">24.5</text>
+<line x1="580.0" y1="40" x2="580.0" y2="385" stroke="#ddd"/><text x="580.0" y="401" text-anchor="middle">28</text>
+<line x1="70" y1="385.0" x2="580" y2="385.0" stroke="#ddd"/><text x="64" y="389.0" text-anchor="end">-3</text>
+<line x1="70" y1="341.9" x2="580" y2="341.9" stroke="#ddd"/><text x="64" y="345.9" text-anchor="end">-2.25</text>
+<line x1="70" y1="298.8" x2="580" y2="298.8" stroke="#ddd"/><text x="64" y="302.8" text-anchor="end">-1.5</text>
+<line x1="70" y1="255.6" x2="580" y2="255.6" stroke="#ddd"/><text x="64" y="259.6" text-anchor="end">-0.75</text>
+<line x1="70" y1="212.5" x2="580" y2="212.5" stroke="#ddd"/><text x="64" y="216.5" text-anchor="end">0</text>
+<line x1="70" y1="169.4" x2="580" y2="169.4" stroke="#ddd"/><text x="64" y="173.4" text-anchor="end">0.75</text>
+<line x1="70" y1="126.2" x2="580" y2="126.2" stroke="#ddd"/><text x="64" y="130.2" text-anchor="end">1.5</text>
+<line x1="70" y1="83.1" x2="580" y2="83.1" stroke="#ddd"/><text x="64" y="87.1" text-anchor="end">2.25</text>
+<line x1="70" y1="40.0" x2="580" y2="40.0" stroke="#ddd"/><text x="64" y="44.0" text-anchor="end">3</text>
+<text x="325.0" y="428" text-anchor="middle">seconds</text>
+<text x="16" y="212.5" transform="rotate(-90 16 212.5)" text-anchor="middle">cents re nominal</text>
+<path d="M70.0,142.0 L79.1,144.4 L88.2,143.4 L97.3,144.2 L106.4,146.4 L115.5,155.7 L124.6,171.3 L133.8,170.6 L142.9,183.6 L152.0,169.6 L161.1,171.2 L170.2,169.2 L179.3,184.0 L188.4,173.7 L197.5,169.7 L206.6,185.7 L215.7,183.4 L224.8,183.7 L233.9,176.3 L243.0,162.4 L252.1,171.1 L261.2,172.2 L270.4,185.3 L279.5,192.1 L288.6,191.6 L297.7,182.2 L306.8,185.2 L315.9,183.3 L325.0,175.8 L334.1,160.3 L343.2,162.0 L352.3,152.2 L361.4,148.5 L370.5,150.0 L379.6,135.5 L388.8,121.1 L397.9,132.4 L407.0,133.9 L416.1,110.8 L425.2,118.5 L434.3,120.1 L443.4,130.8 L452.5,126.4 L461.6,132.9 L470.7,121.8 L479.8,133.4 L488.9,128.4 L498.0,130.5 L507.1,131.9 L516.2,126.7 L525.4,131.3 L534.5,121.2 L543.6,113.1 L552.7,115.4 L561.8,112.2" fill="none" stroke="#2a78c2" stroke-width="2"/>
+<line x1="594" y1="54" x2="614" y2="54" stroke="#2a78c2" stroke-width="3"/><text x="620" y="58">voice slot 0</text>
+<path d="M70.0,295.1 L79.1,283.0 L88.2,289.5 L97.3,287.3 L106.4,291.0 L115.5,292.9 L124.6,302.7 L133.8,299.0 L142.9,312.9 L152.0,311.6 L161.1,299.4 L170.2,282.9 L179.3,274.2 L188.4,284.5 L197.5,285.8 L206.6,292.6 L215.7,286.8 L224.8,302.7 L233.9,307.9 L243.0,298.2 L252.1,304.7 L261.2,300.8 L270.4,289.1 L279.5,287.8 L288.6,292.2 L297.7,301.7 L306.8,322.4 L315.9,319.3 L325.0,311.3 L334.1,312.8 L343.2,314.0 L352.3,305.6 L361.4,293.7 L370.5,289.9 L379.6,290.4 L388.8,279.0 L397.9,284.1 L407.0,273.2 L416.1,278.5 L425.2,259.7 L434.3,269.2 L443.4,281.5 L452.5,284.6 L461.6,280.0 L470.7,291.9 L479.8,288.6 L488.9,297.6 L498.0,296.0 L507.1,278.4 L516.2,287.0 L525.4,282.6 L534.5,297.4 L543.6,299.5 L552.7,301.8 L561.8,310.5" fill="none" stroke="#d9822b" stroke-width="2"/>
+<line x1="594" y1="74" x2="614" y2="74" stroke="#d9822b" stroke-width="3"/><text x="620" y="78">voice slot 1</text>
+</svg>

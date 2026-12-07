@@ -1,0 +1,14 @@
+== CPU: one delay instance, 256-frame blocks at 48 kHz (budget 5333 µs/block). avg / p99 / worst µs and % of budget ==
+(single thread, this machine; the real-instrument workloads are in tests/delay_bench.c)
+TAPE ECHO      default: avg   26.4  p99   31.7  worst   47.5 µs  (0.49% / 0.59% / 0.89%)   worst settings: avg   28.4  p99   32.2  worst   39.1 µs  (0.53% / 0.60% / 0.73%)
+MULTI-TAP      default: avg    3.5  p99    3.6  worst    6.0 µs  (0.07% / 0.07% / 0.11%)   worst settings: avg    5.4  p99    5.9  worst   21.1 µs  (0.10% / 0.11% / 0.40%)
+SLAPBACK       default: avg    9.4  p99    9.9  worst   10.7 µs  (0.18% / 0.19% / 0.20%)   worst settings: avg    9.5  p99    9.9  worst   47.4 µs  (0.18% / 0.19% / 0.89%)
+REVERSE        default: avg    9.1  p99   10.2  worst   29.1 µs  (0.17% / 0.19% / 0.55%)   worst settings: avg    9.9  p99   10.7  worst   17.3 µs  (0.19% / 0.20% / 0.32%)
+PITCH SHIFT    default: avg   39.4  p99  147.1  worst  212.9 µs  (0.74% / 2.76% / 3.99%)   worst settings: avg   41.7  p99  156.2  worst  226.8 µs  (0.78% / 2.93% / 4.25%)
+GRANULAR       default: avg   11.7  p99   13.2  worst   26.1 µs  (0.22% / 0.25% / 0.49%)   worst settings: avg   36.0  p99   47.5  worst   66.0 µs  (0.68% / 0.89% / 1.24%)
+PING-PONG      default: avg   10.9  p99   11.8  worst   16.2 µs  (0.20% / 0.22% / 0.30%)   worst settings: avg   10.9  p99   11.7  worst   24.7 µs  (0.20% / 0.22% / 0.46%)
+SLAPBACK v1    default: avg   10.9  p99   11.8  worst   12.6 µs  (0.20% / 0.22% / 0.24%)   worst settings: avg   10.9  p99   11.8  worst   34.1 µs  (0.20% / 0.22% / 0.64%)
+MULTI-TAP v1   default: avg   10.7  p99   11.7  worst   21.1 µs  (0.20% / 0.22% / 0.40%)   worst settings: avg   10.7  p99   11.6  worst   14.3 µs  (0.20% / 0.22% / 0.27%)
+MULTI-TAP      worst settings, SYNCED: avg    5.3  p99    5.8  worst    8.2 µs
+REVERSE        worst settings, SYNCED: avg   10.0  p99   10.8  worst   18.7 µs
+GRANULAR       worst settings, SYNCED: avg   13.1  p99   14.6  worst   19.1 µs

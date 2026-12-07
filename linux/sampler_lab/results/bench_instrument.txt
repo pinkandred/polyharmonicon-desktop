@@ -1,0 +1,11 @@
+idle SMPL track, no notes                                                            mean  0.10  p99  0.13  worst  0.17 ms  ( 1.9 % /  2.4 % /  3.3 % of 5.33)  peak 0.00
+1 voice, root, stereo, looped                                                        mean  0.11  p99  0.13  worst  0.17 ms  ( 2.1 % /  2.5 % /  3.3 % of 5.33)  peak 0.05
+8 voices, mixed pitches within an octave                                             mean  0.14  p99  0.18  worst  0.23 ms  ( 2.6 % /  3.3 % /  4.3 % of 5.33)  peak 0.34
+32 voices (pool full + stealing), mixed pitches over 3+ octaves                      mean  0.30  p99  0.36  worst  0.40 ms  ( 5.6 % /  6.7 % /  7.4 % of 5.33)  peak 0.73
+32 voices, heavy upward transposition (+24…+38 st: wide kernel, looped)            mean  0.27  p99  0.32  worst  0.33 ms  ( 5.0 % /  6.1 % /  6.2 % of 5.33)  peak 0.92
+32 voices over a 7-zone multisample with velocity cross-fade                         mean  0.21  p99  0.27  worst  0.29 ms  ( 3.9 % /  5.0 % /  5.4 % of 5.33)  peak 0.81
+32 voices + TAPE ECHO + HALL                                                         mean  0.31  p99  0.40  worst  0.42 ms  ( 5.8 % /  7.6 % /  7.8 % of 5.33)  peak 0.51
+32 voices + TAPE ECHO + HALL + SR-1                                                  mean  0.39  p99  0.50  worst  0.52 ms  ( 7.4 % /  9.3 % /  9.7 % of 5.33)  peak 0.41
+4 sampler tracks (44 held voices), delay + reverb on each, SR-1                      mean  0.87  p99  1.04  worst  1.18 ms  (16.3 % / 19.5 % / 22.2 % of 5.33)  peak 0.50
+AUTO SAMPLE session recording (tap + state machine) over the busy instrument         mean  0.87  p99  1.09  worst  1.91 ms  (16.4 % / 20.4 % / 35.8 % of 5.33)  peak 0.51
+SAMPLER BENCH: ALL OK

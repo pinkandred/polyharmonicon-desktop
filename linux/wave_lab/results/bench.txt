@@ -1,0 +1,22 @@
+CPU — VoicePool.render, 256-frame blocks at 48 kHz (budget 5.333 ms), this machine, one core, all 16 voices held, both chains
+  empty pool: 80.0 µs/block
+  CLASSIC static table, no unison avg   540.0 µs/block (10.1 %)  worst 0.763 ms (14.3 %)
+  CLASSIC static table, UNISON 25 % avg   725.2 µs/block (13.6 %)  worst 1.119 ms (21.0 %)
+  CLASSIC static table, UNISON 100 % avg   720.5 µs/block (13.5 %)  worst 1.202 ms (22.5 %)
+  CLASSIC Sync table, slow scan (MOTION 80 % @0.5 Hz), UNISON 25 % avg   765.3 µs/block (14.3 %)  worst 1.222 ms (22.9 %)
+  CLASSIC Sync table, fast scan (6 Hz), UNISON 25 % avg   746.7 µs/block (14.0 %)  worst 1.456 ms (27.3 %)
+  CLASSIC Sync table, fast scan, UNISON 100 % (heaviest) avg   742.8 µs/block (13.9 %)  worst 1.064 ms (19.9 %)
+  CLASSIC high notes (MIDI 96…126), brightest table avg   772.5 µs/block (14.5 %)  worst 1.161 ms (21.8 %)
+  NEW     static table, no unison avg   550.3 µs/block (10.3 %)  worst 0.812 ms (15.2 %)
+  NEW     static table, UNISON 25 % avg   731.2 µs/block (13.7 %)  worst 0.777 ms (14.6 %)
+  NEW     static table, UNISON 100 % avg   732.0 µs/block (13.7 %)  worst 1.198 ms (22.5 %)
+  NEW     Sync table, slow scan (MOTION 80 % @0.5 Hz), UNISON 25 % avg   791.7 µs/block (14.8 %)  worst 1.601 ms (30.0 %)
+  NEW     Sync table, fast scan (6 Hz), UNISON 25 % avg   792.9 µs/block (14.9 %)  worst 1.008 ms (18.9 %)
+  NEW     Sync table, fast scan, UNISON 100 % (heaviest) avg   792.0 µs/block (14.8 %)  worst 0.848 ms (15.9 %)
+  NEW     high notes (MIDI 96…126), brightest table avg   721.1 µs/block (13.5 %)  worst 0.829 ms (15.5 %)
+  NEW     audio-rate MOTION ×3 + UNISON 100 % avg   795.1 µs/block (14.9 %)  worst 0.836 ms (15.7 %)
+  NEW     STEPPED + contour + velocity + UNISON 50 % avg   793.7 µs/block (14.9 %)  worst 0.995 ms (18.7 %)
+  NEW     live scan pushes at 60 Hz (LFO on SCAN) avg   795.5 µs/block (14.9 %)  worst 0.848 ms (15.9 %)
+  WaveBank build, all 16 factory tables: 63 ms total (3.9 ms each), 5.4 MB resident
+  WaveBank build, the 12 new tables: 72 ms total, 8.0 MB resident
+  (power-morph dense variant of one 4-frame table: 58 ms, 4.1 MB)

@@ -1,0 +1,13 @@
+##### SMOOTH vs explicit variations (real voiceChordRefPlayback) #####
+  IV variation none : authored voicing F3 A3 C4   with SMOOTH after I (C3 E3 G3) -> C3 F3 A3
+  IV variation Inv1 : authored voicing A3 C4 F4   with SMOOTH after I (C3 E3 G3) -> C3 F3 A3
+  IV variation Inv2 : authored voicing C4 F4 A4   with SMOOTH after I (C3 E3 G3) -> C3 F3 A3
+  IV variation Bass : authored voicing F2 F3 A3 C4   with SMOOTH after I (C3 E3 G3) -> F2 C3 F3 A3
+  IV variation 7th  : authored voicing F3 A3 C4 E4   with SMOOTH after I (C3 E3 G3) -> C3 E3 F3 A3
+  IV variation sus4 : authored voicing F3 B3 C4   with SMOOTH after I (C3 E3 G3) -> B2 C3 F3
+  IV variation add9 : authored voicing F3 A3 C4 G4   with SMOOTH after I (C3 E3 G3) -> C3 F3 G3 A3
+  IV variation Ext  : authored voicing F3 A3 C4 E4 G4   with SMOOTH after I (C3 E3 G3) -> C3 E3 F3 G3 A3
+
+  Same, but the IV chord is the FIRST chord (no history): SMOOTH leaves the authored voicing as written
+    Inv1: A3 C4 F4
+    Bass: F2 F3 A3 C4

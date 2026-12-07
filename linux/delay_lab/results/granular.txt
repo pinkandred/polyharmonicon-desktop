@@ -1,0 +1,35 @@
+== GRANULAR: scheduling and density (noise in, 10 s): grains started per second vs overlap/length request
+  O   0.5  L    80 ms: started    62 in 10 s (6.3/s) expected 6.2/s (grain-density error +0.2 %)  refused 0  stopped-at-head 3
+  O   1.0  L    80 ms: started   124 in 10 s (12.5/s) expected 12.5/s (grain-density error +0.2 %)  refused 0  stopped-at-head 6
+  O   2.0  L    80 ms: started   248 in 10 s (25.1/s) expected 25.0/s (grain-density error +0.2 %)  refused 0  stopped-at-head 11
+  O   4.0  L    80 ms: started   497 in 10 s (50.2/s) expected 50.0/s (grain-density error +0.4 %)  refused 0  stopped-at-head 22
+  O   8.0  L    40 ms: started  1991 in 10 s (201.1/s) expected 200.0/s (grain-density error +0.6 %)  refused 0  stopped-at-head 91
+  O  16.0  L    20 ms: started  7965 in 10 s (804.5/s) expected 800.0/s (grain-density error +0.6 %)  refused 0  stopped-at-head 365
+  O  16.0  L     5 ms: started  7965 in 10 s (804.5/s) expected 800.0/s (grain-density error +0.6 %)  refused 0  stopped-at-head 365
+  O   2.0  L   400 ms: started    49 in 10 s (4.9/s) expected 5.0/s (grain-density error -1.0 %)  refused 0  stopped-at-head 2
+
+== GRANULAR: grid lock (synced, 120 bpm, GRAIN 1/8 = 250 ms, DENS → period 1/8, SHAPE 0 = Hann): a 1 kHz sine in; the wet envelope has a null at every grain boundary — where are they?
+  nulls (ms): 260.8 750.0 1000.0 1250.0 1500.0 1750.0 2000.0 2250.0   max distance from the 250 ms grid 11.13 ms over 31 nulls
+  grains started 39, refused 0, stopped at head 1
+
+== GRANULAR: reconstruction. DC-like test: a 440 Hz sine, unison / forward / SCATTER 0, grains of 80 ms; wet amplitude (rms) re input and 10-ms ripple vs overlap
+  SHAPE   0:  O 1: -5.8 dB, min/max -17.4/5.4 dB  O 2: -0.0 dB, min/max -0.1/0.1 dB  O 3: -0.0 dB, min/max -0.2/0.2 dB  O 4: -0.0 dB, min/max -0.1/0.1 dB  O 8: -0.0 dB, min/max -0.1/0.1 dB
+  SHAPE  40:  O 1: -5.8 dB, min/max -24.3/5.6 dB  O 2: +0.0 dB, min/max -1.9/1.8 dB  O 3: +0.0 dB, min/max -0.9/0.8 dB  O 4: -0.0 dB, min/max -0.4/0.4 dB  O 8: -0.0 dB, min/max -0.1/0.1 dB
+  SHAPE 100:  O 1: -5.9 dB, min/max -28.2/5.4 dB  O 2: +0.1 dB, min/max -4.1/2.5 dB  O 3: +0.1 dB, min/max -2.0/1.4 dB  O 4: +0.0 dB, min/max -1.0/0.9 dB  O 8: +0.0 dB, min/max -0.1/0.1 dB
+
+== GRANULAR: grain-pitch accuracy. 440 Hz sine; isolated 400 ms grains (O 0.3, SHAPE 0, SCATTER 0); frequency measured inside the grain (zero-crossing, central 150 ms), forward and reversed
+  OCT-:  fwd: 220.000 Hz (+0.00¢)  rev: 220.000 Hz (+0.00¢)
+  5TH-:  fwd: 293.665 Hz (+0.00¢)  rev: 293.665 Hz (+0.00¢)
+  4TH-:  fwd: 329.628 Hz (+0.00¢)  rev: 329.627 Hz (-0.00¢)
+  4TH+:  fwd: 587.329 Hz (-0.00¢)  rev: 587.329 Hz (-0.00¢)
+  5TH+:  fwd: 659.255 Hz (+0.00¢)  rev: 659.255 Hz (+0.00¢)
+  OCT+:  fwd: 880.000 Hz (+0.00¢)  rev: 880.000 Hz (+0.00¢)
+
+== GRANULAR: reverse-grain correctness and the window-order experiment
+   input: plucked 330 Hz note (2 ms attack, 120 ms decay) every 1.0 s; one 200 ms grain per second, reversed (DIR 100), unison, positioned so the grain covers the pluck
+  order A window-in-source-time (shipping) SHAPE   0: reversed climax peak 0.392 (-2.1 dB re the pluck's 0.5)
+  order A window-in-source-time (shipping) SHAPE  60: reversed climax peak 0.413 (-1.7 dB re the pluck's 0.5)
+  order A window-in-source-time (shipping) SHAPE 100: reversed climax peak 0.360 (-2.9 dB re the pluck's 0.5)
+  order B window-in-output-time         SHAPE   0: reversed climax peak 0.392 (-2.1 dB re the pluck's 0.5)
+  order B window-in-output-time         SHAPE  60: reversed climax peak 0.240 (-6.4 dB re the pluck's 0.5)
+  order B window-in-output-time         SHAPE 100: reversed climax peak 0.209 (-7.6 dB re the pluck's 0.5)

@@ -1,0 +1,18 @@
+
+== EXACT PITCHES (accidental) × NOTE ZONE: a re-rolled note loses its accidental ==
+8 notes each authored +1 semitone (out of key), IN-SCALE zone: 70 of 801 fires keep the out-of-key pitch (authored: 100%)
+
+== FOLLOW SNAP overrides the note zone: zones IN-SCALE / WILD under FOLLOW (C major chord) land on chord tones only ==
+zone 0 with FOLLOW SNAP: pitch classes heard ["C", "E", "G"] — 7 authored notes
+zone 3 with FOLLOW SNAP: pitch classes heard ["C", "E", "G"] — 7 authored notes
+zone 4 with FOLLOW SNAP: pitch classes heard ["C", "E", "G"] — 7 authored notes
+
+== TIMING STACK: swing 50 · nudge 30% · HUMAN 50 · RATCHET 100 on one note — where do the sub-hits land (in steps)? ==
+loop 0: 1.65 1.90 2.15 2.40
+loop 1: 1.56 1.81 2.06 2.31
+
+== DRUM NOTE / OCTAVE dice are inert (no lanes to re-pitch) — the lane still spends the roll ==
+hat lane NOTE=CHORD, OCT=100: identical to baseline = true
+
+== DRUM MUTATION reaches lanes the pattern never used (track-level MUT 20, 64 loops, 8 trials) ==
+distinct lanes with a hit: authored 4 (kick snare hat open-hat; fixture uses 4 of 16)  after 64 loops mean 16.00 of 16

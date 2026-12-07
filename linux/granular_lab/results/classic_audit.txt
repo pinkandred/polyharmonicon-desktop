@@ -1,0 +1,63 @@
+== CLASSIC GRAN audit (Grainer.renderTrack, synthMode, 48 kHz) ==
+
+-- 1. spawn-clock accuracy (jitter 0): requested vs measured grains per second --
+   density  interval(smp)  measured(smp)  rate error  cents
+     20.00       2400.00        2400.00      0.000%    +0.0
+     47.00       1021.28        1022.00     -0.071%    -1.2
+    100.00        480.00         480.00      0.000%    +0.0
+    163.50        293.58         294.00     -0.144%    -2.5
+    261.63        183.47         184.00     -0.291%    -5.0
+    440.00        109.09         110.00     -0.826%   -14.4
+    523.25         91.73          92.00     -0.289%    -5.0
+    659.26         72.81          73.00     -0.262%    -4.5
+    800.00         60.00          60.00      0.000%    +0.0
+    987.77         48.59          49.00     -0.828%   -14.4
+
+-- 2. note-on to first sound (ms): spawn clock free-runs, not reset by the note --
+   density   mean    max   (24 trials, DC source, 10 ms grains)
+       10    40.6    78.7
+       30     8.8    22.7
+      100     0.1     1.0
+      300     0.0     0.0
+     1000     0.0     0.0
+
+-- 3. level of a held 440 Hz note vs grain density (sine source, playhead frozen, 50 ms grains, jitter 0) --
+   440 Hz amplitude over density 150…260 Hz: min -209.3 dB, max -4.8 dB  -> swing 204.5 dB with no knob that is 'loudness'
+
+-- 4. chord thinning: level of the root note alone vs inside a 3-note chord (sine source) --
+   root alone -18.7 dB, root in chord -22.1 dB  (delta -3.4 dB), whole-signal RMS alone -13.0 dB, chord -13.5 dB
+
+-- 5. aliasing under transposition (sine source, ratio r; image = 48000 - f*r) --
+   source Hz  ratio  true Hz    alias Hz   alias level (dB re source level)
+      12000   2.20     26400      21600      0.4
+      16000   1.60     25600      22400     -0.6
+      18000   1.50     27000      21000     -1.3
+       9000   3.00     27000      21000      1.0
+       6000   5.00     30000      18000      1.0
+
+-- 6. grains reading past the end of the sample (DC 0.5, 1 s, playhead at 97 %) --
+   largest sample-to-sample step 1.47 x signal RMS (a smooth window gives < 0.05); discontinuities counted: 55
+   pad material, playhead 95 %: discontinuities 0, max step 0.74 x RMS
+
+-- 7. note stealing (6 voices, 8 notes 100 ms apart, DC source) --
+   max step at the two steals 0.1613 vs typical max step 0.0000 (ratio 676683.8x)
+
+-- 8. output level (dB re source RMS) vs density and grain size: noise source, jitter 1 | sine source, jitter 0 --
+   density \ grain ms:     5      20      80     300
+      10 Hz noise   -17.2  -12.5   -6.5   -5.5
+      10 Hz sine    -17.4  -11.4   -5.1   -1.2
+      30 Hz noise   -13.1   -7.4   -5.0   -5.0
+      30 Hz sine    -12.4   -6.5   -5.8 -150.7
+     100 Hz noise    -8.4   -5.4   -5.1   -5.5
+     100 Hz sine     -7.3   -5.6  -40.6 -149.6
+     300 Hz noise    -5.3   -4.9   -5.1   -5.3
+     300 Hz sine     -4.5  -36.9  -64.0 -149.0
+    1000 Hz noise    -5.2   -5.3   -5.2   -5.5
+    1000 Hz sine    -32.5  -63.3  -60.4  -58.2
+
+-- 9. render cost, Grainer alone, 256-frame blocks at 48 kHz (budget 5333 us) --
+   1 note, 200 Hz x 120 ms            mean    106 us  p99    195 us  max    726 us  (3.6 % of budget at p99)
+   6 notes, 200 Hz x 120 ms           mean    105 us  p99    119 us  max    191 us  (2.2 % of budget at p99)
+   1 note, 1000 Hz x 500 ms (pool full) mean    919 us  p99   1054 us  max   1440 us  (19.8 % of budget at p99)
+   1 note, 1000 Hz x 5 ms             mean     32 us  p99     40 us  max     49 us  (0.7 % of budget at p99)
+   6 notes + width/filter/pitch       mean    103 us  p99    111 us  max    117 us  (2.1 % of budget at p99)

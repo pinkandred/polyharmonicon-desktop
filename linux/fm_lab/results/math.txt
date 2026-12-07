@@ -1,0 +1,44 @@
+PURE OPERATOR (model 0): carrier only (ORGAN algo, C on X tap), 3 s
+    32.7 Hz: tuning +0.0000 ¢, amplitude 0.5400, THD+N  -140.2 dB, inharmonic   -94.3 dB, DC -8.53e-07
+    65.4 Hz: tuning -0.0000 ¢, amplitude 0.5400, THD+N  -140.2 dB, inharmonic   -87.7 dB, DC 1.01e-06
+   130.8 Hz: tuning -0.0000 ¢, amplitude 0.5400, THD+N  -140.2 dB, inharmonic   -87.3 dB, DC -4.27e-07
+   261.6 Hz: tuning +0.0000 ¢, amplitude 0.5400, THD+N  -140.2 dB, inharmonic   -88.2 dB, DC 2.76e-06
+   523.3 Hz: tuning +0.0000 ¢, amplitude 0.5400, THD+N  -140.2 dB, inharmonic   -86.5 dB, DC 1.15e-06
+  1046.5 Hz: tuning +0.0000 ¢, amplitude 0.5400, THD+N  -140.2 dB, inharmonic   -91.1 dB, DC -1.08e-06
+  2093.0 Hz: tuning +0.0000 ¢, amplitude 0.5400, THD+N  -140.2 dB, inharmonic   -86.4 dB, DC -1.12e-07
+  4186.0 Hz: tuning -0.0000 ¢, amplitude 0.5400, THD+N  -140.2 dB, inharmonic   -92.2 dB, DC 2.24e-07
+BASIC FM vs BESSEL (model 0): C = 440 Hz carrier, A modulator, PAIRS algo, constant envelopes
+  ratio 1.000 lev 0.10: predicted β 0.817 rad, fitted β 0.816 rad (-0.10 %), carrier scale 0.5399, worst sideband error 0.02 dB
+  ratio 1.000 lev 0.25: predicted β 2.042 rad, fitted β 2.042 rad (-0.00 %), carrier scale 0.5400, worst sideband error 0.00 dB
+  ratio 1.000 lev 0.50: predicted β 4.084 rad, fitted β 4.084 rad (-0.00 %), carrier scale 0.5400, worst sideband error 0.00 dB
+  ratio 1.000 lev 0.75: predicted β 6.126 rad, fitted β 6.126 rad (-0.00 %), carrier scale 0.5400, worst sideband error 0.00 dB
+  ratio 2.000 lev 0.30: predicted β 2.450 rad, fitted β 2.450 rad (-0.02 %), carrier scale 0.5400, worst sideband error 0.02 dB
+  ratio 3.000 lev 0.40: predicted β 3.267 rad, fitted β 3.268 rad (+0.02 %), carrier scale 0.5400, worst sideband error 0.01 dB
+  ratio 0.500 lev 0.35: predicted β 2.859 rad, fitted β 2.858 rad (-0.03 %), carrier scale 0.5401, worst sideband error 0.04 dB
+  ratio 1.500 lev 0.30: predicted β 2.450 rad, fitted β 2.450 rad (-0.02 %), carrier scale 0.5400, worst sideband error 0.08 dB
+  ratio 2.500 lev 0.40: predicted β 3.267 rad, fitted β 3.268 rad (+0.02 %), carrier scale 0.5400, worst sideband error 0.01 dB
+  ratio 3.500 lev 0.30: predicted β 2.450 rad, fitted β 2.450 rad (-0.02 %), carrier scale 0.5400, worst sideband error 0.08 dB
+  ratio 1.414 lev 0.30: predicted β 2.450 rad, fitted β 2.450 rad (-0.02 %), carrier scale 0.5400, worst sideband error 0.08 dB
+  worst sideband error over all cases: 0.08 dB
+PURE OPERATOR (model 1): carrier only (ORGAN algo, C on X tap), 3 s
+    32.7 Hz: tuning +0.0000 ¢, amplitude 0.4300, THD+N  -140.3 dB, inharmonic   -94.3 dB, DC -6.79e-07
+    65.4 Hz: tuning -0.0000 ¢, amplitude 0.4300, THD+N  -140.3 dB, inharmonic   -87.7 dB, DC 8.06e-07
+   130.8 Hz: tuning -0.0000 ¢, amplitude 0.4300, THD+N  -140.3 dB, inharmonic   -87.3 dB, DC -3.40e-07
+   261.6 Hz: tuning +0.0000 ¢, amplitude 0.4300, THD+N  -140.3 dB, inharmonic   -88.2 dB, DC 2.20e-06
+   523.3 Hz: tuning +0.0000 ¢, amplitude 0.4300, THD+N  -140.3 dB, inharmonic   -86.5 dB, DC 9.19e-07
+  1046.5 Hz: tuning +0.0000 ¢, amplitude 0.4300, THD+N  -140.3 dB, inharmonic   -91.1 dB, DC -8.60e-07
+  2093.0 Hz: tuning +0.0000 ¢, amplitude 0.4300, THD+N  -140.3 dB, inharmonic   -86.4 dB, DC -8.91e-08
+  4186.0 Hz: tuning +0.0000 ¢, amplitude 0.4300, THD+N  -146.6 dB, inharmonic   -92.2 dB, DC 5.25e-07
+BASIC FM vs BESSEL (model 1): C = 440 Hz carrier, A modulator, PAIRS algo, constant envelopes
+  ratio 1.000 lev 0.10: predicted β 0.817 rad, fitted β 0.816 rad (-0.10 %), carrier scale 0.4299, worst sideband error 0.02 dB
+  ratio 1.000 lev 0.25: predicted β 2.042 rad, fitted β 2.042 rad (-0.00 %), carrier scale 0.4300, worst sideband error 0.00 dB
+  ratio 1.000 lev 0.50: predicted β 4.084 rad, fitted β 4.084 rad (-0.00 %), carrier scale 0.4300, worst sideband error 0.00 dB
+  ratio 1.000 lev 0.75: predicted β 6.126 rad, fitted β 6.126 rad (-0.00 %), carrier scale 0.4300, worst sideband error 0.00 dB
+  ratio 2.000 lev 0.30: predicted β 2.450 rad, fitted β 2.450 rad (-0.02 %), carrier scale 0.4300, worst sideband error 0.02 dB
+  ratio 3.000 lev 0.40: predicted β 3.267 rad, fitted β 3.268 rad (+0.02 %), carrier scale 0.4300, worst sideband error 0.01 dB
+  ratio 0.500 lev 0.35: predicted β 2.859 rad, fitted β 2.858 rad (-0.03 %), carrier scale 0.4300, worst sideband error 0.04 dB
+  ratio 1.500 lev 0.30: predicted β 2.450 rad, fitted β 2.450 rad (-0.02 %), carrier scale 0.4300, worst sideband error 0.08 dB
+  ratio 2.500 lev 0.40: predicted β 3.267 rad, fitted β 3.268 rad (+0.02 %), carrier scale 0.4300, worst sideband error 0.01 dB
+  ratio 3.500 lev 0.30: predicted β 2.450 rad, fitted β 2.450 rad (-0.02 %), carrier scale 0.4300, worst sideband error 0.08 dB
+  ratio 1.414 lev 0.30: predicted β 2.450 rad, fitted β 2.450 rad (-0.02 %), carrier scale 0.4300, worst sideband error 0.08 dB
+  worst sideband error over all cases: 0.08 dB

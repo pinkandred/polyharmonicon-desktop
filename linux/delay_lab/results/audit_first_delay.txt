@@ -1,0 +1,24 @@
+== AUDIT of the first delay engine (PHDelay), measured through the shipping class, 256-frame blocks
+
+-- delay accuracy and sync (impulse; MIX 100 → wet only). TIME knob → seconds map: PING-PONG 50 ms + k·350 ms, SLAPBACK v1 40 + k·80 ms, MULTI-TAP v1 20 + k·680 ms
+  PING-PONG    TIME 50: expected 225.0 ms, first peak 225.00 ms (error +0.00 samples)
+  SLAPBACK v1  TIME 50: expected 80.0 ms, first peak 80.00 ms (error +0.00 samples)
+  MULTI-TAP v1 TIME 50: expected 360.0 ms, first peak 360.00 ms (error -0.00 samples)
+  synced 1/4 @ 120 bpm: expected 500.0 ms, measured 500.00 ms
+
+-- repeat level and brightness per generation (PING-PONG, WIDTH 0, 1 kHz + 6 kHz burst, TIME 200 ms)
+  FBACK 50: generation rms dB re 0.2: -5.7 -13.2 -20.4 -27.6 -34.6 -41.6 -48.7 -55.7 -62.7 -69.7   (centroid g1 2000 Hz, g5 1075 Hz; level at 7–8 s -240.0 dB)
+  FBACK 100: generation rms dB re 0.2: -5.7 -7.8 -9.5 -11.2 -12.7 -14.2 -15.7 -17.1 -18.5 -20.0   (centroid g1 2000 Hz, g5 1071 Hz; level at 7–8 s -77.2 dB)
+
+-- wet/dry law: MIX 50 on a 1 kHz sine, dry-only level and wet-only level re input (linear crossfade: both −6 dB)
+  SLAPBACK v1 MIX 50 % on a steady tone: output rms -0.00 dB re input (a coherent sum of dry×0.5 and a delayed copy×0.5 depends on the delay; the law itself is dry·(1−m) + wet·m)
+
+-- TIME change: glide (90 ms time constant): pitch of a delayed 1 kHz tone after TIME 30 → 60 at 1 s
+  pitch (cents) every 50 ms from 1.0 s: -2927 -1278 -625 -331 -183 -102 -58 -33 -19 -11 -6 -4
+
+-- linear interpolation: HF loss at a fractional delay (TIME glides continuously: the read position is almost never an integer). Wet level of a 10 kHz tone at integer vs half-sample delay
+  fractional part 0.00: wet level 0.00 dB (relative to the integer-delay case +0.00 dB; includes the loop's own 5.5 kHz lowpass for feedback only, not for the first echo)
+  fractional part 0.25: wet level -1.41 dB (relative to the integer-delay case -1.41 dB; includes the loop's own 5.5 kHz lowpass for feedback only, not for the first echo)
+  fractional part 0.50: wet level -2.01 dB (relative to the integer-delay case -2.01 dB; includes the loop's own 5.5 kHz lowpass for feedback only, not for the first echo)
+
+-- feedback ceiling: PING-PONG FBACK 100 → loop gain = min(0.95,1)·0.92 = 0.874 per pass: the old delay can never self-oscillate or sustain; 1 kHz level per pass −1.2 dB before the loop filters

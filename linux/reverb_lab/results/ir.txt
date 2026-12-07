@@ -1,0 +1,29 @@
+== Impulse-response measurements at default settings (MIX 100, 48 kHz, stereo impulse in) ==
+RT: T20-based decay time per octave band (s). EDT, C80 (dB), first arrival (ms), NED90 = ms until normalised echo density ≥ 0.9,
+ringStd = std of late-spectrum dB around its smooth (ideal diffuse = 5.6), peaks = narrow spectral peaks > 12 dB, loop = max late autocorr (lag ms),
+IACC early (0–80 ms) / late (80 ms+), decay resid = rms dB deviation of the EDC from a straight line (smoothness), level = wet rms re input (pink noise).
+
+HALL v1     RT[125…8k]: 4.25 4.08 4.02 3.70 2.86 1.68 0.77  | EDT 2.62 T20 3.45 T30 3.56 curv 1.03 resid 0.19 dB
+            late RT[125…8k] (EDC from 150 ms): 4.21 4.08 3.99 3.67 2.91 1.72 0.80
+            C80 -3.0 dB  first 27.1 ms  NED90 163.0 ms  ringStd 6.9 peaks 54  loop 0.21 @80.3 ms  IACC 0.12/0.04  level -10.6 dB
+PLATE v1    RT[125…8k]: 2.17 2.30 2.17 2.08 1.69 1.07 0.49  | EDT 1.49 T20 1.90 T30 1.98 curv 1.04 resid 0.16 dB
+            late RT[125…8k] (EDC from 150 ms): 2.04 2.19 2.21 2.08 1.73 1.10 0.57
+            C80 -0.6 dB  first 14.5 ms  NED90 75.0 ms  ringStd 8.1 peaks 147  loop 0.22 @133.1 ms  IACC 0.04/0.04  level -10.2 dB
+SPRING v1   RT[125…8k]: 1.42 1.35 1.34 1.15 0.77 0.40 0.25  | EDT 1.00 T20 1.22 T30 1.23 curv 1.01 resid 0.14 dB
+            late RT[125…8k] (EDC from 150 ms): 1.45 1.27 1.31 1.18 0.75 0.42 0.23
+            C80 2.5 dB  first 8.0 ms  NED90 41.0 ms  ringStd 7.6 peaks 49  loop 0.29 @12.7 ms  IACC 0.07/0.06  level -10.1 dB
+SHIMMER v1  RT[125…8k]: 6.50 8.08 6.83 7.60 6.28 5.45 2.22  | EDT 5.46 T20 6.91 T30 7.15 curv 1.03 resid 0.16 dB
+            late RT[125…8k] (EDC from 150 ms): 6.43 8.11 6.87 7.66 6.29 5.75 3.29
+            C80 -5.8 dB  first 30.4 ms  NED90 139.0 ms  ringStd 7.3 peaks 147  loop 0.21 @68.5 ms  IACC 0.06/0.03  level -7.7 dB
+HALL        RT[125…8k]: 2.92 2.81 2.51 2.37 2.23 1.68 0.98  | EDT 1.88 T20 2.22 T30 2.32 curv 1.04 resid 0.13 dB
+            late RT[125…8k] (EDC from 150 ms): 3.00 2.79 2.46 2.37 2.21 1.71 1.01
+            C80 -0.8 dB  first 29.8 ms  NED90 150.0 ms  ringStd 6.0 peaks 5  loop 0.09 @26.5 ms  IACC 0.07/0.04  level -11.4 dB
+PLATE       RT[125…8k]: 1.33 1.21 1.20 1.17 1.10 0.97 0.67  | EDT 0.95 T20 1.04 T30 1.07 curv 1.03 resid 0.09 dB
+            late RT[125…8k] (EDC from 150 ms): 1.33 1.22 1.25 1.14 1.11 0.98 0.70
+            C80 4.0 dB  first 23.3 ms  NED90 29.0 ms  ringStd 6.7 peaks 34  loop 0.11 @277.8 ms  IACC 0.24/0.32  level -10.7 dB
+SPRING      RT[125…8k]: 1.15 1.35 1.31 1.32 1.11 0.98 0.51  | EDT 0.90 T20 1.11 T30 1.17 curv 1.05 resid 0.27 dB
+            late RT[125…8k] (EDC from 150 ms): 1.13 1.37 1.34 1.33 1.13 0.99 0.52
+            C80 4.3 dB  first 16.0 ms  NED90 80.0 ms  ringStd 11.0 peaks 410  loop 0.33 @73.3 ms  IACC 0.01/0.01  level -10.2 dB
+SHIMMER     RT[125…8k]: 8.80 8.17 8.18 8.24 7.18 5.52 2.98  | EDT 5.82 T20 7.28 T30 7.57 curv 1.04 resid 0.13 dB
+            late RT[125…8k] (EDC from 150 ms): 8.81 8.19 8.19 8.23 7.21 5.62 3.37
+            C80 -4.8 dB  first 35.1 ms  NED90 198.0 ms  ringStd 5.8 peaks 5  loop 0.12 @43.3 ms  IACC 0.14/0.02  level -10.9 dB

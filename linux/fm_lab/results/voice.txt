@@ -1,0 +1,14 @@
+FULL VOICE (model 0)
+  silence with no notes: max |x| = 0.0
+  after release (2.5 s on): max |x| = 0, DC of last 0.5 s = 0
+  240 random patches (160 extreme: all knobs, matrix, growl, filter res, haunt), 6 notes C1–C8: non-finite samples = 0, max peak 1.44, max |DC| 0.1427
+  parameter slam (all knobs re-randomised every 5.3 ms, 8 held notes, 3.2 s): non-finite 0, largest sample-to-sample step 0.733
+  voice stealing (40 held notes in 1 s into 16 voices): peak 1.24, largest sample step 0.152, non-finite 0
+  sample rates: 44100 Hz: +0.0000 ¢, peak 0.540; 48000 Hz: +0.0000 ¢, peak 0.540; 88200 Hz: +0.0000 ¢, peak 0.540; 96000 Hz: +0.0000 ¢, peak 0.540; 192000 Hz: +0.0000 ¢, peak 0.540;
+FULL VOICE (model 1)
+  silence with no notes: max |x| = 0.0
+  after release (2.5 s on): max |x| = 0, DC of last 0.5 s = 0
+  240 random patches (160 extreme: all knobs, matrix, growl, filter res, haunt), 6 notes C1–C8: non-finite samples = 0, max peak 2.29, max |DC| 0.2185
+  parameter slam (all knobs re-randomised every 5.3 ms, 8 held notes, 3.2 s): non-finite 0, largest sample-to-sample step 0.804
+  voice stealing (40 held notes in 1 s into 16 voices): peak 1.62, largest sample step 0.212, non-finite 0
+  sample rates: 44100 Hz: +0.0000 ¢, peak 0.430; 48000 Hz: +0.0000 ¢, peak 0.430; 88200 Hz: +0.0000 ¢, peak 0.430; 96000 Hz: +0.0000 ¢, peak 0.430; 192000 Hz: +0.0000 ¢, peak 0.430;

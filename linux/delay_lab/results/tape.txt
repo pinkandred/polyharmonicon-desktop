@@ -1,0 +1,49 @@
+== TAPE ECHO: head timing (impulse, WOW 0, DRIVE 0, AGE 0, MIX 100)
+TIME  30 → T1 102.5 ms; peaks (ms): 102.52(-12.9dB) 205.04(-13.1dB) 307.54(-14.2dB)
+   head 1: 102.521 ms  expected 102.513 ms  error +0.38 samples
+   head 2: 205.042 ms  expected 205.026 ms  error +0.77 samples
+   head 3: 307.542 ms  expected 307.538 ms  error +0.15 samples
+TIME  65 → T1 267.9 ms; peaks (ms): 267.90(-14.9dB) 535.77(-15.2dB) 803.65(-15.7dB)
+   head 1: 267.896 ms  expected 267.879 ms  error +0.82 samples
+   head 2: 535.771 ms  expected 535.757 ms  error +0.65 samples
+   head 3: 803.646 ms  expected 803.636 ms  error +0.47 samples
+TIME  90 → T1 532.0 ms; peaks (ms): 532.02(-17.5dB) 1064.02(-17.2dB) 1596.02(-17.0dB)
+   head 1: 532.021 ms  expected 531.997 ms  error +1.13 samples
+   head 2: 1064.021 ms  expected 1063.995 ms  error +1.25 samples
+   head 3: 1596.021 ms  expected 1595.992 ms  error +1.38 samples
+
+== TAPE ECHO: steady-state level (1 kHz, 0.2 amp), heads → wet level re input, FBACK 0
+  DRIVE   0 HEADS 1    : wet 1.1949 (1.5 dB re input)  THD-ish: h3 -57.7 dB
+  DRIVE   0 HEADS 1+2+3: wet 0.9008 (-0.9 dB re input)  THD-ish: h3 -58.3 dB
+  DRIVE  35 HEADS 1    : wet 1.3946 (2.9 dB re input)  THD-ish: h3 -46.1 dB
+  DRIVE  35 HEADS 1+2+3: wet 1.0513 (0.4 dB re input)  THD-ish: h3 -46.7 dB
+  DRIVE  70 HEADS 1    : wet 1.5625 (3.9 dB re input)  THD-ish: h3 -35.0 dB
+  DRIVE  70 HEADS 1+2+3: wet 1.1780 (1.4 dB re input)  THD-ish: h3 -35.6 dB
+  DRIVE 100 HEADS 1    : wet 1.5799 (4.0 dB re input)  THD-ish: h3 -26.7 dB
+  DRIVE 100 HEADS 1+2+3: wet 1.1911 (1.5 dB re input)  THD-ish: h3 -27.3 dB
+
+== TAPE ECHO: repeat evolution (1 kHz + 6 kHz burst 30 ms, HEADS 1, T1 = 200 ms): generation peak level and centroid
+  FBACK  30: -4.1  -15.7  -26.4  -37.0  -47.6  -58.0  -66.9  -71.1  -71.6  -71.8  -71.7  -71.6  dB (rms re 0.2)
+      centroid Hz: g1 1834 g2 1664 g4 2652 g8 11224
+      level at 7–8 s: -85.6 dB, peak 0.000
+  FBACK  60: -4.1  -8.9  -12.9  -16.8  -20.5  -24.2  -27.9  -31.6  -35.2  -38.9  -42.5  -46.1  dB (rms re 0.2)
+      centroid Hz: g1 1834 g2 1654 g4 1445 g8 1595
+      level at 7–8 s: -84.6 dB, peak 0.000
+  FBACK  85: -4.1  -5.6  -6.6  -7.4  -8.1  -8.7  -9.2  -9.6  -10.1  -10.4  -10.8  -11.2  dB (rms re 0.2)
+      centroid Hz: g1 1834 g2 1651 g4 1413 g8 1178
+      level at 7–8 s: -34.9 dB, peak 0.087
+  FBACK  95: -4.1  -4.6  -4.7  -4.8  -4.7  -4.6  -4.4  -4.2  -4.1  -3.9  -3.7  -3.5  dB (rms re 0.2)
+      centroid Hz: g1 1834 g2 1649 g4 1403 g8 1172
+      level at 7–8 s: -11.3 dB, peak 0.679
+  FBACK 100: -4.1  -4.1  -3.9  -3.6  -3.2  -2.9  -2.5  -2.2  -1.9  -1.6  -1.3  -1.1  dB (rms re 0.2)
+      centroid Hz: g1 1834 g2 1649 g4 1399 g8 1173
+      level at 7–8 s: -8.0 dB, peak 0.815
+
+== TAPE ECHO: wow/flutter (1 kHz, HEADS 1, FBACK 0): rms / peak pitch deviation of the repeat
+  WOW   0: rms 0.03 cents, peak 0.09 cents
+  WOW  25: rms 2.14 cents, peak 6.89 cents
+  WOW  50: rms 4.27 cents, peak 13.76 cents
+  WOW 100: rms 8.54 cents, peak 27.42 cents
+
+== TAPE ECHO: ballistics — TIME knob 30 → 90 at t = 2 s (echo of a 1 kHz tone, WOW 0): instantaneous pitch of the repeat
+  pitch (cents) every 0.5 s from 2 s: -287 -509 -318 -195 -118 -71 -42 -25 -15 -9 -5 -3 -2 -1

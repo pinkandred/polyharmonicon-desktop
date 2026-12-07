@@ -1,0 +1,39 @@
+== REVERSE: grid alignment (synced W = 1/4 = 500 ms @ 120 bpm, anchor on a 16th, BLEND 40, FBACK 0, MIX 100)
+   clicks on the 16th grid; each lands (reversed) at 2E − 1 − s. error = distance of the landing from the 16th grid (samples)
+   16th  0 at 1000.0 ms → heard at 1999.9 ms (latency  999.9 ms), off-grid 3 samples
+   16th  1 at 1125.0 ms → heard at 1874.9 ms (latency  749.9 ms), off-grid 3 samples
+   16th  2 at 1250.0 ms → heard at 1749.9 ms (latency  499.9 ms), off-grid 3 samples
+   16th  3 at 1375.0 ms → heard at 1624.9 ms (latency  249.9 ms), off-grid 3 samples
+   16th  4 at 1500.0 ms → heard at 2499.9 ms (latency  999.9 ms), off-grid 3 samples
+   16th  5 at 1625.0 ms → heard at 2374.9 ms (latency  749.9 ms), off-grid 3 samples
+   16th  6 at 1750.0 ms → heard at 2249.9 ms (latency  499.9 ms), off-grid 3 samples
+   16th  7 at 1875.0 ms → heard at 2124.9 ms (latency  249.9 ms), off-grid 3 samples
+   16th  8 at 2000.0 ms → heard at 2999.9 ms (latency  999.9 ms), off-grid 3 samples
+   16th  9 at 2125.0 ms → heard at 2874.9 ms (latency  749.9 ms), off-grid 3 samples
+   16th 10 at 2250.0 ms → heard at 2749.9 ms (latency  499.9 ms), off-grid 3 samples
+   16th 11 at 2375.0 ms → heard at 2624.9 ms (latency  249.9 ms), off-grid 3 samples
+   16th 12 at 2500.0 ms → heard at 3499.9 ms (latency  999.9 ms), off-grid 3 samples
+   16th 13 at 2625.0 ms → heard at 3374.9 ms (latency  749.9 ms), off-grid 3 samples
+   16th 14 at 2750.0 ms → heard at 3249.9 ms (latency  499.9 ms), off-grid 3 samples
+   16th 15 at 2875.0 ms → heard at 3124.9 ms (latency  249.9 ms), off-grid 3 samples
+   max off-grid 3 samples (the click is placed 2 samples after the grid line on purpose, so a perfect landing reads 2·(−1)+… = ±4)
+   latency of a reversed image: min 249.9 ms, max 999.9 ms (window W = 500 ms; theory: 0 < latency ≤ 2W = 1000 ms)
+
+== REVERSE: seams. 440 Hz sine, W 400 ms free-running: largest sample step and RMS ripple (10 ms windows) of the wet signal
+  BLEND   0: max sample step 0.024 (a 0.3-amp 440 Hz sine steps 0.017), rms 10 ms: mean 0.214, min 0.210 (-0.2 dB below mean), ripple 5.2%
+  BLEND  25: max sample step 0.024 (a 0.3-amp 440 Hz sine steps 0.017), rms 10 ms: mean 0.216, min 0.210 (-0.2 dB below mean), ripple 7.0%
+  BLEND  40: max sample step 0.024 (a 0.3-amp 440 Hz sine steps 0.017), rms 10 ms: mean 0.218, min 0.210 (-0.3 dB below mean), ripple 8.8%
+  BLEND  70: max sample step 0.024 (a 0.3-amp 440 Hz sine steps 0.017), rms 10 ms: mean 0.227, min 0.210 (-0.7 dB below mean), ripple 12.4%
+  BLEND 100: max sample step 0.024 (a 0.3-amp 440 Hz sine steps 0.017), rms 10 ms: mean 0.239, min 0.210 (-1.1 dB below mean), ripple 14.2%
+
+== REVERSE: level — pink-ish noise 0.1 rms through, MIX 100: wet rms re input
+  BLEND   0: 0.01 dB
+  BLEND  40: 0.00 dB
+  BLEND 100: 0.00 dB
+
+== REVERSE: feedback — click at 0 (W 500 ms synced, FBACK 60): arrivals; comb (shipping) vs re-capture (alternating)
+  comb (ship): 1001ms/-37.2dB 2001ms/-1.9dB 2501ms/-11.4dB 3001ms/-20.8dB 3501ms/-29.2dB 4001ms/-36.1dB
+  re-capture : 1001ms/-37.2dB 2001ms/-1.9dB 2999ms/-7.3dB 4001ms/-12.6dB 4999ms/-18.0dB 6001ms/-23.3dB 6999ms/-28.7dB
+
+== REVERSE: a W change takes effect at the next window (never cuts the capturing one): W 1/4 → 1/8 at t = 0.9 s; window ends (first arrival of each click) 
+  arrivals (ms): 998 1498 1998 2498 2998 3498 3998

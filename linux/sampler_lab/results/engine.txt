@@ -1,0 +1,113 @@
+SAMPLER ENGINE MEASUREMENTS  (SamplerEngine from PolyharmoniconCore; legacy = the first sampler's linear read)
+
+A. ALIASING ON UPWARD TRANSPOSITION
+   A sine of f_src is played `up` semitones; its true result is f_src · 2^(up/12). If that is above 24 kHz it must vanish; if it is below, it must arrive at 0 dB.
+   Numbers: level of the output relative to the source, dB (0 = unchanged). `fold` = the true result is beyond Nyquist (anything left is alias).
+   f_src  up  true f  legacy  new
+       1000     +7       1498      -0.0 dB      -0.0 dB  
+       1000    +12       2000      +0.0 dB      -0.0 dB  
+       1000    +19       2997      -1.3 dB      -1.2 dB  
+       1000    +24       4000      -3.0 dB      -3.0 dB  
+       4000     +7       5993      -0.2 dB      -0.0 dB  
+       4000    +12       8000      +0.0 dB      -0.0 dB  
+       4000    +19      11986      -1.4 dB      -1.2 dB  
+       4000    +24      16000      -3.0 dB      -3.0 dB  
+       8000     +7      11986      -0.8 dB      +0.0 dB  
+       8000    +12      16000      +0.0 dB      -0.0 dB  
+       8000    +19      23973      -2.1 dB     -21.1 dB  (transition band)
+       8000    +24      32000      -3.0 dB     -66.0 dB  fold
+      12000     +7      17980      -1.8 dB      +0.0 dB  
+      12000    +12      24000    -226.3 dB    -150.7 dB  fold
+      12000    +19      35959      -3.0 dB     -57.8 dB  fold
+      12000    +24      48000    -226.9 dB     -68.1 dB  fold
+      15000     +7      22475      -2.7 dB      -5.2 dB  (transition band)
+      15000    +12      30000      +0.0 dB    -101.6 dB  fold
+      15000    +19      44949      -3.9 dB     -70.6 dB  fold
+      15000    +24      60000      -3.0 dB     -79.1 dB  fold
+      18000     +7      26970      -3.7 dB    -101.2 dB  fold
+      18000    +12      36000      +0.0 dB     -92.3 dB  fold
+      18000    +19      53939      -4.9 dB     -78.6 dB  fold
+      18000    +24      72000    -225.4 dB     -86.5 dB  fold
+      20000     +7      29966      -4.2 dB     -96.5 dB  fold
+      20000    +12      40000      +0.0 dB     -99.2 dB  fold
+      20000    +19      59932      -5.4 dB     -83.9 dB  fold
+      20000    +24      80000      -3.0 dB     -91.2 dB  fold
+   WORST fold-back: legacy +0.0 dB, new -57.8 dB
+
+B. PITCH ACCURACY (zero-crossing, a 1 kHz sample with root C4 played on every key it can reach below 20 kHz)
+   notes measured: 99   legacy: max 0.496 ¢ mean 0.027 ¢   new: max 0.496 ¢ mean 0.033 ¢
+
+C. SAMPLE-RATE CONVERSION, FLATNESS (sample played at its root: only the rate differs from the engine's)
+   level of a tone after conversion, dB re 1 kHz; the ideal is 0 everywhere below the new Nyquist
+    44100 →  48000 Hz:   1000: -0.01/-0.00   5000: -0.37/-0.00  10000: -1.46/-0.00  15000: -3.12/-0.00  18000: -4.12/-0.02  20000: -4.59/-1.36   (legacy/new)
+    48000 →  44100 Hz:   1000: -0.01/+0.00   5000: -0.31/+0.00  10000: -1.23/+0.00  15000: -2.69/+0.00  18000: -3.66/+0.00  20000: -4.23/-0.22   (legacy/new)
+    96000 →  48000 Hz:   1000: -0.00/-0.00   5000: -0.00/-0.00  10000: -0.00/-0.00  15000: -0.00/+0.00  18000: -0.00/-0.00  20000: -0.00/-0.11   (legacy/new)
+    48000 →  96000 Hz:   1000: -0.01/-0.00   5000: -0.23/-0.00  10000: -0.89/-0.00  15000: -1.84/+0.00  18000: -2.42/-0.00  20000: -2.73/-0.06   (legacy/new)
+    22050 →  48000 Hz:   1000: -0.06/-0.00   5000: -1.46/-0.00  10000: -4.59/-1.36   15000: —   18000: —   20000: —   (legacy/new)
+
+D. VELOCITY LAYERS: DISCRETE vs CROSS-FADED (two layers, soft below 64 / loud from 64; loudness step between neighbouring velocities)
+   (level here is the layer's own recorded loudness; real instruments have a velocity→level curve on top)
+   fade  0: biggest step across the boundary 9.54 dB per velocity step, anywhere else 0.00 dB
+   fade  4: biggest step across the boundary 3.90 dB per velocity step, anywhere else 0.00 dB
+   fade  8: biggest step across the boundary 2.21 dB per velocity step, anywhere else 0.00 dB
+   fade 16: biggest step across the boundary 1.18 dB per velocity step, anywhere else 0.00 dB
+   (both layers are mono sines of equal pitch; with real timbre differences a cross-fade also blends the two timbres, a discrete switch jumps.)
+
+E. MULTISAMPLE vs ONE SAMPLE PITCHED ACROSS THE KEYBOARD
+   Ground truth: a harmonic instrument with a FIXED resonance at 1.1 kHz, synthesised exactly at every pitch. One recording at C4 is varispeed-pitched (the resonance
+   moves with it); the multisample has a recording every octave / every 6 semitones. Error = RMS difference of the harmonic levels, dB (smaller is closer).
+   note  one sample  multi / 12 st  multi / 6 st
+      36      25.16 dB         0.00 dB         0.00 dB
+      39      22.13 dB         4.33 dB         4.33 dB
+      42      19.27 dB         7.85 dB         0.00 dB
+      45      16.10 dB         3.51 dB         4.07 dB
+      48      13.41 dB         0.00 dB         0.00 dB
+      51       9.72 dB         4.23 dB         4.23 dB
+      54       6.58 dB         7.52 dB         0.00 dB
+      57       3.16 dB         3.16 dB         3.73 dB
+      60       0.00 dB         0.00 dB         0.00 dB
+      63       1.79 dB         1.79 dB         1.79 dB
+      66       7.20 dB         7.20 dB         0.00 dB
+      69       5.59 dB         8.44 dB         3.17 dB
+      72      13.29 dB         0.00 dB         0.00 dB
+      75      12.36 dB         1.83 dB         1.83 dB
+      78      12.19 dB         3.42 dB         0.00 dB
+      81      17.98 dB         8.28 dB         6.25 dB
+      84      25.98 dB         0.00 dB         0.00 dB
+      87      24.83 dB         1.29 dB         1.29 dB
+      90      21.13 dB         5.38 dB         0.00 dB
+      93      19.41 dB         1.22 dB         2.11 dB
+   MEAN       13.86 dB         3.47 dB         1.64 dB
+
+H. LOOP SEAM (a 437 Hz tone whose period does not divide the loop; largest sample-to-sample step over 2 s of sustain, relative to the tone's own largest step)
+   plain loop  worst step 0.617  (21.57 × the tone's own 0.029)
+   cross-fade 25 ms  worst step 0.029  (1.00 × the tone's own 0.029)
+   cross-fade 100 ms  worst step 0.029  (1.00 × the tone's own 0.029)
+   ping-pong  worst step 0.029  (1.00 × the tone's own 0.029)
+
+I. VOICE STEALING (32 voices held, one more arrives and takes the oldest; worst second difference of the summed output around the steal)
+   worst |second difference| 1.92e-04  (the steady tone's own curvature is 1.33e-04; one voice cut dead would add a step of 0.0050, i.e. ~38× more)
+
+F. CPU (SamplerEngine.render, 256-frame blocks, one core, release build; budget per block = 256/rate)
+   mean / p99 / worst per block, µs and % of the block's real-time budget
+   1 voice, root, mono      2.2 /     2.3 /     3.3 µs   (0.0 % / 0.0 % / 0.1 % of 5333 µs)
+   1 voice, root, mono, LEGACY read      0.5 /     0.6 /     1.1 µs   (0.0 % / 0.0 % / 0.0 % of 5333 µs)
+   1 voice, +7 st, mono      3.8 /     4.1 /     5.2 µs   (0.1 % / 0.1 % / 0.1 % of 5333 µs)
+   8 voices, +7 st, stereo     35.1 /    37.4 /    50.0 µs   (0.7 % / 0.7 % / 0.9 % of 5333 µs)
+   32 voices, root, mono     95.4 /    97.1 /   109.0 µs   (1.8 % / 1.8 % / 2.0 % of 5333 µs)
+   32 voices, -12 st, stereo    110.7 /   112.4 /   145.2 µs   (2.1 % / 2.1 % / 2.7 % of 5333 µs)
+   32 voices, +7 st, stereo    140.2 /   145.9 /   155.7 µs   (2.6 % / 2.7 % / 2.9 % of 5333 µs)
+   32 voices, +12 st, stereo (mip level 1)     89.7 /   127.6 /   134.2 µs   (1.7 % / 2.4 % / 2.5 % of 5333 µs)
+   32 voices, +24 st, stereo (mip level 2)     42.7 /   126.8 /   147.2 µs   (0.8 % / 2.4 % / 2.8 % of 5333 µs)
+   32 voices, +7 st, stereo, LOOPED    144.7 /   146.3 /   161.6 µs   (2.7 % / 2.7 % / 3.0 % of 5333 µs)
+   32 voices, +19 st, stereo, LOOPED (wide kernel, no mips)    143.8 /   145.6 /   259.8 µs   (2.7 % / 2.7 % / 4.9 % of 5333 µs)
+   32 voices, +7 st, stereo, 44.1 kHz engine    128.4 /   145.8 /   164.5 µs   (2.2 % / 2.5 % / 2.8 % of 5805 µs)
+   32 voices, +7 st, stereo, 96 kHz engine    144.5 /   146.6 /   158.6 µs   (5.4 % / 5.5 % / 5.9 % of 2667 µs)
+   32 voices, +7 st, stereo, LEGACY read     21.6 /    23.6 /    31.1 µs   (0.4 % / 0.4 % / 0.6 % of 5333 µs)
+
+G. MEMORY (prepared sample data held for playback; the source recording itself is separate)
+   10 s mono, no loop  raw    1.9 MB   prepared    3.6 MB  (×1.88)  mip levels 4
+   10 s stereo, no loop  raw    3.8 MB   prepared    7.2 MB  (×1.88)  mip levels 4
+   10 s stereo, looped (no mips)  raw    3.8 MB   prepared    3.8 MB  (×1.00)  mip levels 1
+   60 s stereo, no loop  raw   23.0 MB   prepared   43.2 MB  (×1.88)  mip levels 4
+

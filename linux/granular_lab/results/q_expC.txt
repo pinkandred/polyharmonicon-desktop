@@ -1,0 +1,82 @@
+
+== C1. free-clock timing: requested vs measured grain interval (QUANTA; the old engine rounded the interval to whole samples) ==
+   engine rate  DENS   req interval  measured    error (samples)   std (samples)
+       44100   0.30      13691.77   13687.89       -3.885         10.93
+       44100   0.45       4825.03    4823.74       -1.292          6.62
+       44100   0.60       1700.36    1699.91       -0.451          3.92
+       44100   0.70        848.34     848.11       -0.226          2.79
+       48000   0.30      14902.61   14898.67       -3.944         11.21
+       48000   0.45       5251.74    5250.44       -1.292          6.77
+       48000   0.60       1850.73    1850.27       -0.459          4.07
+       48000   0.70        923.36     923.13       -0.230          2.87
+       96000   0.30      29805.22   29797.11       -8.111         23.02
+       96000   0.45      10503.47   10500.78       -2.695         13.89
+       96000   0.60       3701.46    3700.51       -0.957          8.33
+       96000   0.70       1846.72    1846.25       -0.473          5.84
+
+== C2. velocity (vowel, locked A3, TIME 1): level, brightness and where the note starts ==
+   VEL   TOUCH 0: rms / centroid     TOUCH 1: rms / centroid     VEL>POS 1: centroid of first 100 ms
+   0.2     0.065 /   886 Hz       0.053 /   775 Hz         821 Hz
+   0.4     0.130 /   886 Hz       0.089 /   937 Hz         830 Hz
+   0.6     0.195 /   886 Hz       0.237 /   834 Hz         901 Hz
+   0.8     0.260 /   886 Hz       0.314 /   770 Hz        1465 Hz
+   1.0     0.325 /   886 Hz       0.281 /   703 Hz        1044 Hz
+   (TOUCH 1: harder = shorter grains + sharper window + brighter filter; VEL>POS 1: harder starts deeper into the material)
+
+== C3. LIVE source (the 6 s ring): locked pitch, frozen vs rolling, finite ==
+   rolling : rms 0.087, pitch error +0.01 cents, periodicity 1.00, finite yes
+   frozen  : rms 0.106, pitch error +0.01 cents, periodicity 1.00, finite yes
+
+== C4. robustness: random + extreme patches (random material, rate, block size, notes, every control) ==
+   1500 patches: non-finite samples 0, denormal samples 0, worst peak 5.69 (limit 6), silent renders 275 (silent source / dead settings)
+   silent renders by material: dc 107, drums 1, noisy 1, silence 125, tiny 41
+
+== C5. determinism ==
+   same patch twice, same block size: bit-identical
+   block 256 vs 64: max difference 0.07019 (peak 2.766); vs 1000: 0.78333  (envelope ramps are per block; grains and clocks are identical)
+
+== C7. what GRAIN length and window skew do to brightness (spectral centroid, Hz), locked A3, TIME 0.5 ==
+   material   periods: 1.0   1.5   2.4   4.0   7.0   12 | window skew  -1   -.5   0(Hann) +.5  +1
+   pad                1048   824   835   829   821   801  |               752   833   835   855   848
+   vowel               716   841   999   920   939   884  |               881   755   999   882   792
+   noisy              3015  2962  3655  4630  4183  4276  |              3122  3230  3655  3753  3389
+   drums              2503  2407  2142  1671  1215   919  |              2585  2283  2142  2107  2185
+   bass                236   149    12    62   311   318  |               256    34    12    64   347
+
+== C9. controls moving every block (256 frames) vs held still: largest sample step and click count (vowel, 2 notes) ==
+   held still max step 2.534  peak 2.77  finite yes
+   every knob re-randomised each block max step 0.793  peak 2.05  finite yes
+
+== C10. pitch-synchronous placement (snap) on/off, locked A3, periodicity at the key ==
+   material   TIME  snap OFF   snap ON
+   pad  0.0     1.00     1.00
+   pad  0.5    -0.52     1.00
+   pad  1.0     1.00     1.00
+   pad  2.0     0.98     0.98
+   vowel  0.0     1.00     1.00
+   vowel  0.5     0.04     0.79
+   vowel  1.0    -0.19     0.68
+   vowel  2.0    -0.08     0.73
+   bass  0.0     1.00     1.00
+   bass  0.5     0.39     0.99
+   bass  1.0    -0.17     0.90
+   bass  2.0    -0.29     0.68
+
+== C11. output peaks at the default patch (locked, GRAIN 0.3, TIME +1x): one note / three-note chord ==
+   pad one note: peak 1.00 rms 0.285   chord: peak 2.12 rms 0.436   crest(one) 10.9 dB
+   vowel one note: peak 1.40 rms 0.215   chord: peak 3.72 rms 0.517   crest(one) 16.3 dB
+   drums one note: peak 1.22 rms 0.087   chord: peak 2.90 rms 0.167   crest(one) 23.0 dB
+   noisy one note: peak 1.39 rms 0.219   chord: peak 2.56 rms 0.426   crest(one) 16.0 dB
+   bass one note: peak 0.97 rms 0.317   chord: peak 2.21 rms 0.723   crest(one) 9.7 dB
+   full one note: peak 1.25 rms 0.277   chord: peak 3.07 rms 0.436   crest(one) 13.1 dB
+
+== C6. QUANTA render cost, Grainer alone, 256 frames @ 48 kHz (budget 5333 us) ==
+   1 voice, locked, default                     mean      3 us  p99      3 us  max      5 us  (0.1 % of budget at p99)  grains 2
+   4-note chord, locked                         mean     10 us  p99     11 us  max     12 us  (0.2 % of budget at p99)  grains 8
+   6 voices, locked, GRAIN long (12 per)        mean     72 us  p99     73 us  max     89 us  (1.4 % of budget at p99)  grains 70
+   6 voices, locked, stereo WIDTH 1             mean     22 us  p99     24 us  max     25 us  (0.4 % of budget at p99)  grains 12
+   6 voices, free, 36 overlap (pool full)       mean    285 us  p99    287 us  max    311 us  (5.4 % of budget at p99)  grains 216
+   6 voices, worst: width+spray+chaos+shift+tone mean    323 us  p99    382 us  max    416 us  (7.2 % of budget at p99)  grains 209
+   6 voices, short grains, high keys            mean      9 us  p99      9 us  max     10 us  (0.2 % of budget at p99)  grains 4
+   1 voice, extreme transposition (+36 st, mip) mean      1 us  p99      2 us  max      3 us  (0.0 % of budget at p99)  grains 0
+   1 voice, sparse (1 Hz)                       mean      1 us  p99      2 us  max      2 us  (0.0 % of budget at p99)  grains 0

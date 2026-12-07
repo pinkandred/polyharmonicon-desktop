@@ -1,0 +1,114 @@
+##### CURRENT vs PROPOSED suggestions #####
+
+=== A. Single-chord situations (key C major) ===
+  I   [history: C]
+     CURRENT:  IV=F  iv=Fm  V=G  vi=Am  bVI=Ab  ii=Dm  bVII=Bb
+     PROPOSED:  SAFE:IV=F  MOVING:V=G  COLOUR:iv=Fm  SURPRISE:bVI=Ab  MOVEMENT:ii=Dm  BORROWED:v=Gm  SIDE-STEP:vi=Am
+  IV   [history: F]
+     CURRENT:  bVII=Bb  I=C  ii=Dm  iv=Fm  vii°=Bdim  bVI=Ab  V=G
+     PROPOSED:  SAFE:I=C  MOVING:ii=Dm  COLOUR:i=Cm  SURPRISE:bVI=Ab  TENSION:V=G  BORROWED:bVII=Bb  SIDE-STEP:vi=Am
+  V   [history: G]
+     CURRENT:  I=C  ii=Dm  iii=Em  bVII=Bb  vi=Am  iv=Fm  bVI=Ab
+     PROPOSED:  SAFE:I=C  MOVING:ii=Dm  COLOUR:i=Cm  SURPRISE:VII=B  SECONDARY:II=D  MOVEMENT:IV=F  DECEPTIVE:vi=Am
+  vi   [history: Am]
+     CURRENT:  ii=Dm  iii=Em  IV=F  iv=Fm  bVI=Ab  vii°=Bdim  bVII=Bb
+     PROPOSED:  SAFE:ii=Dm  MOVING:iii=Em  COLOUR:II=D  SECONDARY:III=E  HOME:I=C  TENSION:V=G  TENSION:vii°=Bdim
+  ii   [history: Dm]
+     CURRENT:  V=G  vi=Am  vii°=Bdim  bVII=Bb  iv=Fm  iii=Em  bVI=Ab
+     PROPOSED:  SAFE:V=G  MOVING:vi=Am  COLOUR:v=Gm  SURPRISE:bVII=Bb  HOME:I=C  SECONDARY:VI=A  SIDE-STEP:iii=Em
+  bVII   [history: Bb]
+     CURRENT:  bIII=Eb  iv=Fm  v=Gm  IV=F  V=G  i=Cm  bVI=Ab
+     PROPOSED:  SAFE:IV=F  MOVING:V=G  COLOUR:bIII=Eb  SURPRISE:#IV=F#  HOME:I=C  BORROWED:iv=Fm  BORROWED:v=Gm
+  iii   [history: Em]
+     CURRENT:  vi=Am  vii°=Bdim  I=C  IV=F  iv=Fm  bVI=Ab  bVII=Bb
+     PROPOSED:  SAFE:vi=Am  MOVING:vii°=Bdim  COLOUR:vii=Bm  SECONDARY:VI=A  HOME:I=C  SECONDARY:VII=B  MOVEMENT:ii=Dm
+
+=== B. History fragments (key C major) — CURRENT cannot see these ===
+  C → F   [history: C → F]
+     CURRENT:  bVII=Bb  I=C  ii=Dm  iv=Fm  vii°=Bdim  bVI=Ab  V=G
+     PROPOSED:  SAFE:I=C  MOVING:ii=Dm  COLOUR:i=Cm  SURPRISE:VI=A  BORROWED:bVII=Bb  TENSION:V=G  SIDE-STEP:vi=Am
+  C → G   [history: C → G]
+     CURRENT:  I=C  ii=Dm  iii=Em  bVII=Bb  vi=Am  iv=Fm  bVI=Ab
+     PROPOSED:  SAFE:I=C  MOVING:ii=Dm  COLOUR:i=Cm  SURPRISE:bVII=Bb  MOVEMENT:IV=F  DECEPTIVE:vi=Am  SECONDARY:II=D
+  C → Am → F   [history: C → Am → F]
+     CURRENT:  bVII=Bb  I=C  ii=Dm  iv=Fm  vii°=Bdim  bVI=Ab  V=G
+     PROPOSED:  SAFE:I=C  MOVING:ii=Dm  COLOUR:i=Cm  SURPRISE:bII=Db  BORROWED:bVII=Bb  TENSION:V=G  SIDE-STEP:iii=Em
+  Dm → G   [history: Dm → G]
+     CURRENT:  I=C  ii=Dm  iii=Em  bVII=Bb  vi=Am  iv=Fm  bVI=Ab
+     PROPOSED:  SAFE:I=C  MOVING:iii=Em  COLOUR:i=Cm  SURPRISE:III=E  SECONDARY:II=D  MOVEMENT:IV=F  DECEPTIVE:vi=Am
+  C → E7 (as E)   [history: C → E]
+     CURRENT:  VI=A  vi=Am  VII=B  bii=Dbm  I=C  #iv=F#m  II=D
+     PROPOSED:  SAFE:vi=Am  MOVING:vii°=Bdim  COLOUR:vii=Bm  SURPRISE:bII=Db  SECONDARY:VI=A  SECONDARY:VII=B  MOVEMENT:ii=Dm
+  C → Bb   [history: C → Bb]
+     CURRENT:  bIII=Eb  iv=Fm  v=Gm  IV=F  V=G  i=Cm  bVI=Ab
+     PROPOSED:  SAFE:IV=F  MOVING:V=G  COLOUR:bIII=Eb  SURPRISE:#IV=F#  BORROWED:iv=Fm  BORROWED:v=Gm  HOME:I=C
+  C → Bb → F   [history: C → Bb → F]
+     CURRENT:  bVII=Bb  I=C  ii=Dm  iv=Fm  vii°=Bdim  bVI=Ab  V=G
+     PROPOSED:  SAFE:I=C  MOVING:ii=Dm  COLOUR:i=Cm  SURPRISE:bVI=Ab  TENSION:V=G  BORROWED:v=Gm  BORROWED:bVII=Bb
+  C → F → C (returning)   [history: C → F → C]
+     CURRENT:  IV=F  iv=Fm  V=G  vi=Am  bVI=Ab  ii=Dm  bVII=Bb
+     PROPOSED:  SAFE:V=G  MOVING:vi=Am  COLOUR:iv=Fm  SURPRISE:VI=A  BORROWED:v=Gm  MOVEMENT:ii=Dm  MOVEMENT:IV=F
+  C → Ab → Eb → Bb (player went flat)   [history: C → Ab → Eb → Bb]
+     CURRENT:  bIII=Eb  iv=Fm  v=Gm  IV=F  V=G  i=Cm  bVI=Ab
+     PROPOSED:  SAFE:IV=F  MOVING:V=G  COLOUR:II=D  SURPRISE:bII=Db  BORROWED:iv=Fm  HOME:I=C  BORROWED:i=Cm
+  C → Ab → Eb → Bb → F   [history: C → Ab → Eb → Bb → F]
+     CURRENT:  bVII=Bb  I=C  ii=Dm  iv=Fm  vii°=Bdim  bVI=Ab  V=G
+     PROPOSED:  SAFE:I=C  MOVING:ii=Dm  COLOUR:II=D  SURPRISE:VI=A  BORROWED:i=Cm  TENSION:V=G  BORROWED:v=Gm
+  C → Am → C → Am (looping)   [history: C → Am → C → Am]
+     CURRENT:  ii=Dm  iii=Em  IV=F  iv=Fm  bVI=Ab  vii°=Bdim  bVII=Bb
+     PROPOSED:  SAFE:ii=Dm  MOVING:iii=Em  COLOUR:II=D  SECONDARY:III=E  TENSION:V=G  TENSION:vii°=Bdim  MOVEMENT:IV=F
+
+=== C. Minor key (key Cm) ===
+  i   [history: Cm]
+     CURRENT:  iv=Fm  IV=F  v=Gm  bVI=Ab  V=G  ii°=Ddim
+     PROPOSED:  SAFE:iv=Fm  MOVING:v=Gm  COLOUR:IV=F  SURPRISE:VII=B  BORROWED:V=G  MOVEMENT:ii°=Ddim  SIDE-STEP:bVII=Bb
+  iv   [history: Fm]
+     CURRENT:  bVII=Bb  i=Cm  ii°=Ddim  IV=F  bVI=Ab  v=Gm  V=G
+     PROPOSED:  SAFE:i=Cm  MOVING:bVII=Bb  COLOUR:I=C  SURPRISE:bII=Db  SIDE-STEP:bIII=Eb  TENSION:v=Gm  MOVEMENT:ii°=Ddim
+  bVII   [history: Bb]
+     CURRENT:  bIII=Eb  iv=Fm  v=Gm  IV=F  V=G  i=Cm  bVI=Ab
+     PROPOSED:  SAFE:bIII=Eb  MOVING:iv=Fm  COLOUR:IV=F  SURPRISE:V=G  HOME:i=Cm  SIDE-STEP:bVI=Ab  TENSION:v=Gm
+  bVI → bVII   [history: Ab → Bb]
+     CURRENT:  bIII=Eb  iv=Fm  v=Gm  IV=F  V=G  i=Cm  bVI=Ab
+     PROPOSED:  SAFE:i=Cm  MOVING:bIII=Eb  COLOUR:IV=F  SURPRISE:#IV=F#  MOVEMENT:iv=Fm  TENSION:v=Gm  MOVEMENT:ii°=Ddim
+  i → bVI → bIII → bVII   [history: Cm → Ab → Eb → Bb]
+     CURRENT:  bIII=Eb  iv=Fm  v=Gm  IV=F  V=G  i=Cm  bVI=Ab
+     PROPOSED:  SAFE:iv=Fm  MOVING:v=Gm  COLOUR:IV=F  SURPRISE:II=D  HOME:i=Cm  SIDE-STEP:bIII=Eb  MOVEMENT:ii°=Ddim
+  V (maj) in minor   [history: G]
+     CURRENT:  I=C  ii=Dm  iii=Em  bVII=Bb  vi=Am  iv=Fm  bVI=Ab
+     PROPOSED:  SAFE:i=Cm  MOVING:ii°=Ddim  COLOUR:I=C  SURPRISE:VII=B  SECONDARY:II=D  MOVEMENT:iv=Fm  BORROWED:ii=Dm
+
+=== D. Modes ===
+  Dorian: i   [history: Cm]
+     CURRENT:  IV=F  IV=F  v=Gm  vi°=Adim  V=G  bVI=Ab  ii=Dm
+     PROPOSED:  SAFE:IV=F  MOVING:v=Gm  COLOUR:iv=Fm  SURPRISE:bVI=Ab  BORROWED:ii=Dm  SIDE-STEP:bVII=Bb  BORROWED:V=G
+  Dorian: i → IV   [history: Cm → F]
+     CURRENT:  bVII=Bb  i=Cm  ii=Dm  bVI=Ab  v=Gm  V=G
+     PROPOSED:  SAFE:bVII=Bb  MOVING:i=Cm  COLOUR:I=C  SURPRISE:bVI=Ab  SIDE-STEP:bIII=Eb  TENSION:v=Gm  BORROWED:ii=Dm
+  Mixolydian: I → bVII   [history: C → Bb]
+     CURRENT:  IV=F  v=Gm  iv=Fm  iii°=Edim  I=C  bVI=Ab
+     PROPOSED:  SAFE:IV=F  MOVING:v=Gm  COLOUR:bIII=Eb  SURPRISE:#IV=F#  BORROWED:iv=Fm  HOME:I=C  MOVEMENT:ii=Dm
+  Lydian: I → II   [history: C → D]
+     CURRENT:  V=G  vi=Am  vii=Bm  bVII=Bb  iii=Em  iv=Fm  bVI=Ab
+     PROPOSED:  SAFE:V=G  MOVING:vi=Am  COLOUR:v=Gm  SURPRISE:#IV=F#  SECONDARY:VI=A  SIDE-STEP:iii=Em  CHROMATIC:vii=Bm
+  Phrygian: i → bII   [history: Cm → Db]
+     CURRENT:  bVI=Ab  bvii=Bbm  bVI=Ab  v°=Gdim  IV=F  bIII=Eb  V=G
+     PROPOSED:  SAFE:bVI=Ab  MOVING:bvii=Bbm  COLOUR:bVII=Bb  SURPRISE:VI=A  SIDE-STEP:bIII=Eb  CHROMATIC:#IV=F#  MOVEMENT:iv=Fm
+
+=== E. Coverage vs corpus: how often the real next chord is in the row ===
+ CURRENT:
+  major-tonic songs: top1 27.9%  top3 55.7%  top5 66.0%  top7 80.2%   mean rank when hit 2.92   (anchors not representable: 161 changes)
+     most-frequent real moves the row does NOT offer: V→IV 518, bVII→I 373, vi→I 221, vi→V 170, ii→I 135, IV→vi 96, I→iii 89, I→v 88
+  minor-tonic songs: top1 12.5%  top3 23.7%  top5 37.0%  top7 57.5%   mean rank when hit 4.03   (anchors not representable: 27 changes)
+     most-frequent real moves the row does NOT offer: i→bVII 359, V→i 276, bVI→i 274, i→ii 168, ii→i 150, i→bIII 118, IV→i 81, IV→bIII 75
+ PROPOSED:
+  major-tonic songs: top1 45.8%  top3 55.5%  top4 56.3%  top7 85.0%   mean rank when hit 2.75   (anchors not representable: 161 changes)
+     most-frequent real moves the row does NOT offer: I→bVII 514, vi→IV 347, iii→IV 99, I→iii 89, ii→IV 74, V→bVII 71, IV→iii 64, IV→v 46
+  minor-tonic songs: top1 18.3%  top3 38.2%  top4 39.4%  top7 76.6%   mean rank when hit 3.75   (anchors not representable: 27 changes)
+     most-frequent real moves the row does NOT offer: i→ii 168, i→bIII 118, i→bVI 116, iv→V 104, IV→bVI 69, bVI→V 59, bIII→IV 41, i→bII 32
+
+=== F. Row-shape metrics over all 12 (diatonic anchors of major + minor) × scale (CURRENT vs PROPOSED, top 4 pads) ===
+  CURRENT   distinct-root share 0.89  pop-set share 39%  mean common tones with anchor 1.32  non-diatonic pads 25%  root intervals used 10/11
+            roles in top 4: SIDE-STEP×14 MOVEMENT×13 BORROWED×10 TENSION×8 SECONDARY×4 HOME×4 CADENCE×2 DECEPTIVE×1
+  PROPOSED  distinct-root share 0.71  pop-set share 30%  mean common tones with anchor 1.07  non-diatonic pads 50%  root intervals used 8/11
+            roles in top 4: SECONDARY×14 SIDE-STEP×9 BORROWED×9 MOVEMENT×8 CHROMATIC×5 TENSION×5 CADENCE×3 HOME×3

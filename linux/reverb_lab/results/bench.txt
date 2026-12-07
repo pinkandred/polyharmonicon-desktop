@@ -1,0 +1,10 @@
+== CPU: one reverb instance, 256-frame blocks at 48 kHz (budget 5333 µs/block). avg / p99 / worst µs and % of budget ==
+(single thread, this machine; the real-instrument workloads are in tests/reverb_bench.c)
+HALL v1     default: avg  115.2  p99  132.1  worst  183.4 µs  (2.16% / 2.48% / 3.44%)   worst settings: avg  114.5  p99  123.9  worst  163.8 µs  (2.15% / 2.32% / 3.07%)
+PLATE v1    default: avg  117.0  p99  119.1  worst  163.5 µs  (2.19% / 2.23% / 3.07%)   worst settings: avg  117.5  p99  130.0  worst  183.0 µs  (2.20% / 2.44% / 3.43%)
+SPRING v1   default: avg  115.2  p99  119.4  worst  146.6 µs  (2.16% / 2.24% / 2.75%)   worst settings: avg  114.6  p99  118.0  worst  152.0 µs  (2.15% / 2.21% / 2.85%)
+SHIMMER v1  default: avg  124.4  p99  126.8  worst  430.5 µs  (2.33% / 2.38% / 8.07%)   worst settings: avg  123.8  p99  126.5  worst  150.9 µs  (2.32% / 2.37% / 2.83%)
+HALL        default: avg   65.3  p99   68.0  worst  101.2 µs  (1.22% / 1.27% / 1.90%)   worst settings: avg   65.8  p99   67.7  worst   91.0 µs  (1.23% / 1.27% / 1.71%)
+PLATE       default: avg   62.6  p99   66.1  worst   86.7 µs  (1.17% / 1.24% / 1.63%)   worst settings: avg   61.9  p99   63.5  worst   84.5 µs  (1.16% / 1.19% / 1.58%)
+SPRING      default: avg  114.1  p99  116.6  worst  124.0 µs  (2.14% / 2.19% / 2.33%)   worst settings: avg  114.1  p99  116.1  worst  139.5 µs  (2.14% / 2.18% / 2.62%)
+SHIMMER     default: avg   86.3  p99  121.9  worst  139.6 µs  (1.62% / 2.29% / 2.62%)   worst settings: avg  120.9  p99  190.4  worst  218.3 µs  (2.27% / 3.57% / 4.09%)

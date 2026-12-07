@@ -1,0 +1,40 @@
+== TAPE ECHO: wow/flutter modulation spectrum (1 kHz repeat, WOW 100): sideband levels re the carrier, dB
+  offset from carrier (Hz): level  0.5: 0.0  1.0: 0.0  2.0: 0.0  4.0: -1.3  8.0: -2.1  13.0: -12.6  17.0: -20.8  26.0: -29.0  40.0: -42.3
+
+== TAPE ECHO: aliasing. Pure tone, DRIVE 100, WOW 0: energy that is not at a harmonic of the tone, re the total, and the strongest such component re the fundamental
+   3000 Hz: inharmonic total -79.6 dB, worst component -83.7 dB at 3 Hz (the tape band-limits before and after the nonlinearity; the curve runs 2× oversampled)
+   5000 Hz: inharmonic total -63.2 dB, worst component -69.3 dB at 999 Hz (the tape band-limits before and after the nonlinearity; the curve runs 2× oversampled)
+   8000 Hz: inharmonic total -77.1 dB, worst component -85.0 dB at 3 Hz (the tape band-limits before and after the nonlinearity; the curve runs 2× oversampled)
+  15000 Hz: inharmonic total -18.5 dB, worst component -22.2 dB at 9000 Hz (the tape band-limits before and after the nonlinearity; the curve runs 2× oversampled)
+
+== STEREO CORRELATION (IACC-like, mono noise in): wet L/R correlation — 1 = mono, 0 = decorrelated
+  TAPE HEADS 1+2+3 WIDTH 0     1.000
+  TAPE HEADS 1+2+3 WIDTH 100   0.610
+  MULTI-TAP WIDTH 0            1.000
+  MULTI-TAP WIDTH 100          0.158
+  SLAPBACK WIDTH 0             0.978
+  SLAPBACK WIDTH 100           0.004
+  REVERSE WIDTH 0              1.000
+  REVERSE WIDTH 100            0.007
+  PITCH SHIFT WIDTH 0          1.000
+  PITCH SHIFT WIDTH 100        -0.003
+  GRANULAR WIDTH 0             1.000
+  GRANULAR WIDTH 100           0.720
+
+== PITCH SHIFT: aliasing and pre-echo. +12 st on a 9 kHz sine (partials pushed past Nyquist must be dropped, not folded)
+  shifted 9 kHz → 18 kHz: peak at 18000.0 Hz, rms 0.2121; 12 kHz → 24 kHz (past Nyquist): rms 0.00000 (must be ≈ 0, no fold-back)
+   transient pre-echo of the shifted copy (snare-like burst, +7 st): energy in the 20 ms BEFORE the onset, re the burst energy
+  PV 2048 (43 ms frame): pre-onset energy -15.7 dB re the burst (latency 42.7 ms)
+  PV 4096 (85 ms frame): pre-onset energy -14.6 dB re the burst (latency 85.3 ms)
+
+== MULTI-TAP: whole-pattern feedback (shipping) vs per-tap feedback (rejected), TRESILLO taps at 3, 6, 8 steps, feedback 0.5, first 48 steps
+  whole-pattern (ship): 18 echo positions, 0 where several echoes pile up (loudest 1.00 × a first-pass tap), 2 different inter-onset intervals [2, 3]
+  per-tap feedback    : 20 echo positions, 1 where several echoes pile up (loudest 1.50 × a first-pass tap), 3 different inter-onset intervals [1, 2, 3]
+  → the whole pattern repeating keeps the 3+3+2 figure intact (only the intervals 3 and 2 ever occur); per-tap feedback turns it into three independent pulse trains (3, 6, 8): a new 1-step interval appears, the figure is gone after the first cycle, and echoes pile up (1.5× a first-pass tap).
+
+== SLAPBACK: shaped primary + secondary vs a conventional recirculating delay of the same TIME: echo count above −30 dB and spectral comb depth (MIX 30)
+  SLAPBACK (shaped single repeat + secondary, FBACK 0): 2 discrete arrivals above −30 dB;  conventional recirculating slap (SLAPBACK v1, FBACK 50): 3 arrivals — the conventional one is a delay line with a short time; the new one is one slap with a little room
+
+== GRANULAR: window continuity and reverse-grain continuity (no steps at grain edges)
+  forward   OCT+ grain on a constant input: max sample-to-sample step 0.0007 (amplitude 0.50, grain length 100 ms → a smooth window has slope ≲ 0.0005)
+  reversed  OCT+ grain on a constant input: max sample-to-sample step 0.0007 (amplitude 0.50, grain length 100 ms → a smooth window has slope ≲ 0.0005)

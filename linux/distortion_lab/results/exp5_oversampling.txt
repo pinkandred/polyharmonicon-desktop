@@ -1,0 +1,14 @@
+EXPERIMENT 5 — OVERSAMPLING FACTOR on the shipping engines (alias = inharmonic energy ≤ 20 kHz re total, dB; −12 dBFS sine; control 75)
+  columns: 3 / 5 / 8 / 12 kHz fundamental; CPU = stereo mean µs / 256-frame block at 48 kHz
+   TAPE SAT    1×:   -65.7   -38.9   -20.0   -11.1    CPU   26.1 µs
+   TAPE SAT    2×:   -88.8   -69.3   -44.6   -25.3    CPU   58.2 µs
+   TAPE SAT    4×:   -89.8   -86.1   -70.8   -56.0    CPU  115.4 µs
+   TAPE SAT    8×:   -89.8   -86.3   -89.0   -77.4    CPU  252.3 µs
+   DISTORTION  1×:   -21.6   -16.0   -12.9    -8.4    CPU   12.4 µs
+   DISTORTION  2×:   -46.3   -29.9   -22.4   -16.4    CPU   27.2 µs
+   DISTORTION  4×:   -65.4   -61.3   -39.2   -27.8    CPU   49.2 µs
+   DISTORTION  8×:   -83.6   -78.4   -60.3   -55.9    CPU  104.6 µs
+   FUZZ        1×:   -24.8   -18.8   -15.6   -11.3    CPU   19.4 µs
+   FUZZ        2×:   -42.5   -32.1   -27.4   -28.8    CPU   40.3 µs
+   FUZZ        4×:   -67.3   -52.9   -48.7   -56.1    CPU   76.3 µs
+   FUZZ        8×:   -74.9   -71.0   -69.3   -65.6    CPU  159.3 µs

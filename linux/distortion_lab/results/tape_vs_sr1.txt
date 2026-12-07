@@ -1,0 +1,31 @@
+TAPE SAT vs SR-1 — measured on the shipping code (TAPE SAT through TrackFXProcessor, MIX 100; SR-1 as the master tape, 15 ips)
+SR-1 is a MACHINE (transport wander, hiss, head bump, gap loss, record/replay EQ, speed-dependent compression) fixed on the master; TAPE SAT is the saturation only,
+as a per-track insert with a drive you set and no machine around it. Different jobs, so the numbers should differ in exactly the machine's fingerprints.
+
+1. SILENCE: output rms (dBFS) on 2 s of digital silence — SR-1 has tape hiss, TAPE SAT must be exactly nothing
+   TAPE SAT   -240.0   SR-1    -84.6
+
+2. SMALL-SIGNAL RESPONSE (−45 dBFS), dB re the 1 kHz value: 40 / 60 / 100 / 1k / 8k / 12k / 16k Hz — SR-1 has a head bump and gap loss, TAPE SAT is flat
+   TAPE SAT 50             -0.00  -0.00  -0.00   0.00  -0.00   0.00   0.00
+   SR-1 0.5 (noise off)     0.55   1.00  -0.25   0.00  -0.15  -0.44  -1.03
+
+3. WOW / FLUTTER: sidebands of a 1 kHz sine (dB re carrier, 4–30 Hz away, noise excluded as far as possible)
+   TAPE SAT 75  strongest sideband   -93.1 dB
+   SR-1 0.5     strongest sideband   -43.4 dB
+
+4. THD % and second/third harmonic (dB) of 1 kHz at −12 dBFS and −6 dBFS, per drive step (TAPE SAT DRIVE 25/50/75/100; SR-1 knob 0.2/0.5/0.8/1.0, noise off)
+   −12 dBFS
+     TAPE SAT  THD  0.69 H2 -143.3 H3  -43.2 | THD  4.79 H2 -143.0 H3  -26.4 | THD 17.07 H2 -129.1 H3  -15.5 | THD 29.51 H2 -141.3 H3  -11.4 |
+     SR-1      THD  0.35 H2  -62.2 H3  -49.4 | THD  3.39 H2  -55.7 H3  -29.4 | THD 15.36 H2  -58.1 H3  -16.4 | THD 25.47 H2  -64.0 H3  -12.4 |
+   −6 dBFS
+     TAPE SAT  THD  3.37 H2 -143.1 H3  -29.5 | THD 14.17 H2 -142.2 H3  -17.1 | THD 27.50 H2 -132.2 H3  -11.8 | THD 34.86 H2 -141.1 H3  -10.3 |
+     SR-1      THD  1.74 H2  -57.2 H3  -35.2 | THD 11.48 H2  -56.4 H3  -18.9 | THD 26.52 H2  -64.6 H3  -12.2 | THD 32.45 H2  -67.2 H3  -10.9 |
+
+5. TREBLE COMPRESSION: gain change between −50 and −8 dBFS at 1 kHz and at 10 kHz (dB; negative = compresses) — both tapes squash treble first; SR-1's speed sets how early
+   TAPE SAT 50  1 kHz  -2.78   10 kHz  -6.17
+   TAPE SAT 75  1 kHz  -8.20   10 kHz -12.84
+   SR-1 0.5     1 kHz  -2.26   10 kHz  -6.23
+   SR-1 0.8     1 kHz  -7.93   10 kHz -13.57
+
+6. CONTROLS: TAPE SAT has BIAS (dead-zone ↔ clean), FOCUS (where it compresses first) and KNEE; SR-1 has DRIVE and SPEED only. Per-track insert vs one master machine.
+7. LEVEL BEHAVIOUR on a drum loop (crest dB, input 17.2): TAPE SAT 50  10.1  75   7.4   SR-1 0.5  13.1  0.8  10.8

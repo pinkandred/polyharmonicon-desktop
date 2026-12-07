@@ -1,0 +1,9 @@
+
+== RANDOMIZE TRACK (menu): what survives of the authored track? (200 runs per fixture) ==
+bass-ostinato      authored density 0.44 → 0.49  gate lengths kept on new notes 0.00 (authored all 3) | onKept 0.48 onAdd 0.57 noteKept 0.00 rhythmEd 0.51 dens× 1.11 syncΔ 1.98 contour 0.39 pcΔ 0.57 regΔ 8.98 ivΔ 0.55
+simple-melody      authored density 0.44 → 0.51  gate lengths kept on new notes 0.00 (authored all 3) | onKept 0.51 onAdd 0.57 noteKept 0.06 rhythmEd 0.50 dens× 1.18 syncΔ 3.86 contour 0.45 pcΔ 0.47 regΔ 2.05 ivΔ 0.60
+four-on-the-floor  authored density 0.50 → 0.97  gate lengths kept on new notes 0.00 (authored all 3) | onKept 0.97 onAdd 0.50 noteKept 0.20 rhythmEd 0.50 dens× 1.94 syncΔ 0.40 contour 0.15 pcΔ 0.49 regΔ 9.39 ivΔ 0.77
+repeating-motif    authored density 0.75 → 0.51  gate lengths kept on new notes 0.00 (authored all 3) | onKept 0.50 onAdd 0.25 noteKept 0.06 rhythmEd 0.50 dens× 0.67 syncΔ 3.96 contour 0.40 pcΔ 0.44 regΔ 1.27 ivΔ 0.63
+
+== CAPTURE TRACK LOOP: commits the last played loop; what it does NOT commit (gate, accidental, nudge stay on the old cells) ==
+after CAPTURE with IN-SCALE zone: lit cells with no gate length 4 of 4; OFF cells still carrying a gate length (stale, will re-apply if the cell is lit later) 4

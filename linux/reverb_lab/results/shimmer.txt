@@ -1,0 +1,68 @@
+== SHIMMER A: harmonic accumulation across feedback passes (440 Hz burst 0.25 s, then silence; L channel) ==
+Each row: window of the tail; columns: band power (dB re the fundamental's band in 0.3–0.8 s) at f0·r^k, k = 0…4 (r = the interval ratio).
+-- SHIM v1 (OCT+, AMOUNT 50) --
+   0.3– 0.8 s:     0.0    -8.8   -23.8   -40.2   -67.9 
+   1.0– 2.0 s:    -6.9   -10.5   -20.3   -20.7   -36.1 
+   2.0– 4.0 s:   -16.3   -19.9   -18.0   -24.1   -44.5 
+   4.0– 7.0 s:   -34.3   -35.4   -33.7   -45.0   -63.0 
+   7.0–11.0 s:   -56.3   -55.2   -55.2   -65.7   -83.1 
+  11.0–16.0 s:   -84.6   -83.1   -87.6   -89.0  -104.9 
+-- SHIM v1 (OCT+, AMOUNT 90) --
+   0.3– 0.8 s:     0.0    -3.7   -13.6   -25.1   -48.4 
+   1.0– 2.0 s:    -6.9    -5.4   -10.3    -5.7   -16.0 
+   2.0– 4.0 s:   -16.3   -14.8    -7.9    -8.9   -24.3 
+   4.0– 7.0 s:   -34.3   -30.3   -23.5   -29.6   -42.5 
+   7.0–11.0 s:   -56.3   -50.1   -45.0   -50.4   -62.7 
+  11.0–16.0 s:   -84.6   -78.0   -77.4   -73.6   -84.5 
+-- SHIMMER (OCT+, AMOUNT 50) --
+   0.3– 0.8 s:     0.0   -11.8   -28.6   -41.5   -71.6 
+   1.0– 2.0 s:   -10.9   -11.2   -19.3   -31.2   -48.7 
+   2.0– 4.0 s:   -17.2   -19.1   -22.3   -30.9   -44.4 
+   4.0– 7.0 s:   -39.6   -38.7   -38.6   -44.5   -57.7 
+   7.0–11.0 s:   -63.7   -60.7   -61.3   -65.7   -78.8 
+  11.0–16.0 s:   -97.0   -89.5   -89.7   -95.0  -107.3 
+-- SHIMMER (OCT+, AMOUNT 90) --
+   0.3– 0.8 s:     0.0    -6.6   -18.4   -26.3   -53.7 
+   1.0– 2.0 s:   -10.9    -6.4    -7.5   -16.7   -28.6 
+   2.0– 4.0 s:   -17.1   -13.7   -14.0   -14.0   -24.2 
+   4.0– 7.0 s:   -39.6   -33.1   -28.0   -29.4   -36.7 
+   7.0–11.0 s:   -63.7   -55.0   -49.8   -49.7   -56.8 
+  11.0–16.0 s:   -96.9   -84.6   -78.4   -76.7   -84.6 
+-- SHIMMER (5TH+, AMOUNT 70) --
+   0.3– 0.8 s:     0.0    -8.2   -20.8   -39.6   -54.2 
+   1.0– 2.0 s:   -11.0   -11.4    -8.4   -13.9   -25.5 
+   2.0– 4.0 s:   -17.2   -15.1   -15.7   -17.1   -21.3 
+   4.0– 7.0 s:   -39.5   -34.3   -30.2   -29.0   -29.3 
+   7.0–11.0 s:   -63.6   -55.9   -51.2   -49.2   -49.3 
+  11.0–16.0 s:   -96.2   -88.2   -78.3   -76.1   -75.9 
+-- SHIMMER (OCT-, AMOUNT 70) --
+   0.3– 0.8 s:     0.0    -4.1   -28.6      —        —   
+   1.0– 2.0 s:   -10.9    -7.4   -19.0      —        —   
+   2.0– 4.0 s:   -17.1   -20.7   -25.0      —        —   
+   4.0– 7.0 s:   -39.6   -33.4   -41.7      —        —   
+   7.0–11.0 s:   -63.7   -58.7   -58.4      —        —   
+  11.0–16.0 s:   -96.8   -80.0   -87.0      —        —   
+
+== SHIMMER B: interval accuracy and peak width on a steady 440 Hz sine (8 s in, analysis of seconds 4–8) ==
+A shifter that is exact by construction should put its product at 440·ratio^k; width is the −6 dB width of the line (Hz) — it grows if the loop smears the pitch.
+  SHIM v1 (OCT+, AMOUNT 50)     k=1 +13.2 ¢ w  1.5 Hz -44.3 dB | k=2 +20.1 ¢ w  1.5 Hz -52.0 dB | k=3 +24.0 ¢ w  1.8 Hz -56.0 dB |
+  SHIM v1 (OCT+, AMOUNT 90)     k=1 +13.2 ¢ w  1.5 Hz -39.2 dB | k=2 +20.1 ¢ w  1.5 Hz -41.8 dB | k=3 +24.0 ¢ w  1.8 Hz -40.7 dB |
+  SHIMMER (OCT+, AMOUNT 50)     k=1  +3.7 ¢ w  2.2 Hz -37.2 dB | k=2  +4.2 ¢ w  2.2 Hz -45.7 dB | k=3  +1.4 ¢ w  1.8 Hz -57.2 dB |
+  SHIMMER (OCT+, AMOUNT 90)     k=1  +3.7 ¢ w  2.2 Hz -32.3 dB | k=2  +4.3 ¢ w  2.2 Hz -35.4 dB | k=3  +1.8 ¢ w  1.5 Hz -43.1 dB |
+  SHIMMER (5TH+, AMOUNT 70)     k=1  +0.8 ¢ w  1.8 Hz -42.5 dB | k=2  +1.5 ¢ w  1.1 Hz -44.6 dB | k=3  +3.4 ¢ w  1.5 Hz -50.0 dB |
+  SHIMMER (OCT-, AMOUNT 70)     k=1  +3.8 ¢ w  2.2 Hz -36.8 dB | k=2  +3.3 ¢ w  1.5 Hz -53.6 dB |
+
+== SHIMMER C: loop stability — AMOUNT 100, DECAY 100, sustained 0.1-rms pink noise for 60 s ==
+  SHIMMER v1: peak 1.53, rms 50–60 s 0.331 (input 0.1), growth: rms 10–20 s 0.341, 20–30 s 0.324, 30–40 s 0.331
+  SHIMMER: peak 0.18, rms 50–60 s 0.034 (input 0.1), growth: rms 10–20 s 0.034, 20–30 s 0.034, 30–40 s 0.035
+== SHIMMER D: the shifters alone, steady 440 Hz sine (seconds 1–3 analysed) ==
+  dual-tap Doppler (SHIM v1 / the first reverb):
+    OCT+ (2.0) expected 880.00 Hz: peak 887.060 Hz  (+13.83 ¢), −6 dB width 2.93 Hz, band power -11.8 dB
+    5TH+ (1.4983) expected 659.26 Hz: peak 662.771 Hz  (+9.21 ¢), −6 dB width 2.93 Hz, band power -11.8 dB
+    OCT- (0.5) expected 220.00 Hz: peak 216.469 Hz  (-28.01 ¢), −6 dB width 2.20 Hz, band power -11.8 dB
+    2OCT+ (4.0) expected 1760.00 Hz: peak 1781.175 Hz  (+20.70 ¢), −6 dB width 2.93 Hz, band power -11.8 dB
+  phase vocoder (SHIMMER):
+    OCT+ (2.0) expected 880.00 Hz: peak 880.000 Hz  (+0.00 ¢), −6 dB width 2.20 Hz, band power -10.6 dB
+    5TH+ (1.4983) expected 659.26 Hz: peak 659.256 Hz  (+0.00 ¢), −6 dB width 2.93 Hz, band power -10.9 dB
+    OCT- (0.5) expected 220.00 Hz: peak 220.002 Hz  (+0.02 ¢), −6 dB width 2.93 Hz, band power -11.8 dB
+    2OCT+ (4.0) expected 1760.00 Hz: peak 1760.000 Hz  (-0.00 ¢), −6 dB width 2.93 Hz, band power -10.8 dB

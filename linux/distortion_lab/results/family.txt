@@ -1,0 +1,58 @@
+MEASUREMENTS of the shipping distortion family (real TrackFXProcessor, MIX 100, loudness compensation on)
+
+1. THD % and gain vs INPUT LEVEL (1 kHz sine). Rows: control at default / at 25 / at 75
+   TAPE SAT    default   -50:   0.0% (  1.1)  -30:   0.0% (  1.1)  -20:   0.3% (  1.1)  -12:   2.3% (  0.6)  -6:   8.8% ( -1.2)  0:  19.9% ( -5.0)
+   TAPE SAT    25        -50:   0.0% (  0.5)  -30:   0.0% (  0.5)  -20:   0.1% (  0.4)  -12:   0.7% (  0.3)  -6:   3.4% ( -0.4)  0:  11.4% ( -2.6)
+   TAPE SAT    75        -50:   0.0% (  5.3)  -30:   0.3% (  5.2)  -20:   4.3% (  4.2)  -12:  17.1% (  0.3)  -6:  27.5% ( -4.7)  0:  33.9% (-10.4)
+   DISTORTION  default   -50:   0.0% (  5.6)  -30:   0.1% (  5.6)  -20:   4.3% (  4.8)  -12:  21.5% (  0.1)  -6:  33.2% ( -5.3)  0:  39.5% (-11.2)
+   DISTORTION  25        -50:   0.0% (  2.1)  -30:   0.0% (  2.1)  -20:   0.2% (  2.0)  -12:   3.8% (  1.3)  -6:  15.7% ( -1.6)  0:  29.2% ( -6.6)
+   DISTORTION  75        -50:   0.0% ( 14.7)  -30:   8.8% ( 12.9)  -20:  31.0% (  5.1)  -12:  39.9% ( -2.7)  -6:  42.0% ( -8.7)  0:  42.7% (-14.7)
+   FUZZ        default   -50:   0.1% ( 14.3)  -30:   8.1% ( 12.8)  -20:  27.5% (  7.4)  -12:  39.3% (  0.5)  -6:  40.9% ( -5.2)  0:  41.0% (-11.1)
+   FUZZ        25        -50:   0.0% (  7.2)  -30:   0.6% (  7.1)  -20:   5.0% (  6.3)  -12:  17.6% (  3.6)  -6:  30.0% ( -0.6)  0:  36.3% ( -5.8)
+   FUZZ        75        -50:   0.4% ( 18.5)  -30:  18.0% ( 14.5)  -20:  37.2% (  6.6)  -12:  42.0% ( -1.0)  -6:  41.6% ( -6.9)  0:  41.2% (-12.8)
+
+2. HARMONICS at 220 Hz, −12 dBFS (H2…H9 dB re fundamental), odd/even dB, DC, at default / 75
+   TAPE SAT    default   -139.8  -32.4 -139.4  -66.0 -144.7  -70.7 -155.2  -82.0   odd/even    103  DC -0.00007
+   TAPE SAT    75        -137.4  -15.3 -136.8  -27.7 -141.8  -40.7 -162.0  -58.1   odd/even    118  DC -0.00008
+   DISTORTION  default   -103.7  -13.6 -109.5  -25.2 -119.6  -39.6 -138.6  -58.6   odd/even     89  DC -0.00025
+   DISTORTION  75        -102.2   -9.8 -102.5  -14.7 -103.2  -18.4 -104.0  -21.5   odd/even     88  DC -0.00020
+   FUZZ        default    -11.3  -16.7  -16.3  -45.7  -23.1  -32.7  -32.0  -33.9   odd/even     -7  DC -0.00024
+   FUZZ        75         -12.3  -13.3  -15.0  -26.4  -18.7  -36.4  -23.7  -30.0   odd/even     -3  DC -0.00022
+
+3. ALIASING (inharmonic energy ≤ 20 kHz re total, dB; −12 dBFS; control 75): 1 / 3 / 5 / 8 / 12 kHz
+   TAPE SAT      -96.0   -89.8   -86.1   -70.8   -56.0
+   DISTORTION    -79.9   -83.6   -78.4   -60.3   -55.9
+   FUZZ          -76.2   -74.9   -71.0   -69.3   -65.6
+
+4. INTERMODULATION (control 50 / 75): SMPTE % ; CCIF diff dB
+   TAPE SAT     [50] SMPTE   14.1%  CCIF -104.8  [75] SMPTE   57.2%  CCIF  -95.7
+   DISTORTION   [50] SMPTE   45.7%  CCIF  -96.0  [75] SMPTE  115.0%  CCIF  -73.1
+   FUZZ         [50] SMPTE   26.8%  CCIF  -32.7  [75] SMPTE   55.7%  CCIF  -14.0
+
+5. SMALL-SIGNAL RESPONSE (−40 dBFS; defaults): 50 / 200 / 1k / 5k / 12k Hz, dB
+   TAPE SAT       1.13   1.13   1.13   1.13   1.13
+   DISTORTION    -4.28   5.55   5.62   5.63   5.63
+   FUZZ          -5.16  12.04  14.16  13.03  -5.98
+   BIT CRUSH     -0.91  -0.87  -0.87  -5.59 -16.44
+
+6. CHORD ROUGHNESS (Cmaj7), POWER-CHORD roughness (E2+B2) and DRUM CREST at control 25 / 50 / 75 / 100 (level-matched; input chord −47, power −47, crest 17.2)
+   TAPE SAT     [25]   -28/  -28/  16  [50]   -16/  -15/  14  [75]   -11/   -9/  11  [100]    -9/   -7/   8
+   DISTORTION   [25]   -15/  -15/  14  [50]    -9/  -10/  10  [75]    -7/   -9/   8  [100]    -6/   -8/   6
+   FUZZ         [25]   -15/  -21/  14  [50]   -10/  -16/  11  [75]    -7/  -14/   8  [100]    -7/  -13/   6
+
+7. STEREO (mid 300 Hz, side 500 Hz; control 75): L/R correlation, hard-left leak into R (dB), anti-phase correlation, and mono-compat (L+R energy vs input)
+   TAPE SAT    L/R corr  0.000   hard-left R leak  -240.0 dB   antiphase corr -1.000
+   DISTORTION  L/R corr  0.024   hard-left R leak  -240.0 dB   antiphase corr -1.000
+   FUZZ        L/R corr -0.113   hard-left R leak  -240.0 dB   antiphase corr -0.807
+   BIT CRUSH   L/R corr -0.001   hard-left R leak  -240.0 dB   antiphase corr -1.000
+
+8. STABILITY: ±100, ±1e6, NaN, Inf, denormal input at control 100 → non-finite / peak / denormals out
+   TAPE SAT    non-finite 0  peak    0.22  denormals 0
+   DISTORTION  non-finite 0  peak    1.03  denormals 0
+   FUZZ        non-finite 0  peak    0.21  denormals 0
+   BIT CRUSH   non-finite 0  peak    1.01  denormals 0
+
+9. SAMPLE-RATE DEPENDENCE (control 75, 1 kHz −12 dBFS): THD % and alias dB at 44.1 / 48 / 96 kHz
+   TAPE SAT     44100: THD  12.4 alias  -87.3  48000: THD  12.4 alias  -86.1  96000: THD  13.0 alias  -90.8
+   DISTORTION   44100: THD  32.3 alias  -72.9  48000: THD  32.3 alias  -78.4  96000: THD  39.7 alias  -78.4
+   FUZZ         44100: THD  13.5 alias  -71.8  48000: THD  13.9 alias  -71.0  96000: THD  16.2 alias  -68.5

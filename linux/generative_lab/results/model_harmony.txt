@@ -1,0 +1,9 @@
+
+== HARMONIC CONTEXT: tone classes against a C-major triad frame (share of notes). Chord tone / tension / passing / neighbor / appoggiatura / free ==
+authored simple-melody      chord 0.71  tension 0.00  passing 0.29  neighbor 0.00  appoggiatura 0.00  free 0.00  | strong-beat non-chord tones resolved by step: n/a (of 0)
+authored syncopated-melody  chord 0.67  tension 0.00  passing 0.00  neighbor 0.17  appoggiatura 0.00  free 0.17  | strong-beat non-chord tones resolved by step: n/a (of 0)
+authored repeating-motif    chord 0.75  tension 0.00  passing 0.00  neighbor 0.00  appoggiatura 0.00  free 0.25  | strong-beat non-chord tones resolved by step: n/a (of 0)
+today ZONE WILD (re-rolled each pass)   chord 0.49  tension 0.04  passing 0.01  neighbor 0.01  appoggiatura 0.02  free 0.42  | strong-beat non-chord tones resolved by step: 0.18 (of 628)
+today ZONE CHORD                        chord 1.00  tension 0.00  passing 0.00  neighbor 0.00  appoggiatura 0.00  free 0.00  | strong-beat non-chord tones resolved by step: n/a (of 0)
+proposed MUTATE-P at 0.5 (rhythm locked) chord 0.61  tension 0.05  passing 0.04  neighbor 0.01  appoggiatura 0.00  free 0.28  | strong-beat non-chord tones resolved by step: 0.23 (of 69)
+proposed generator (complexity 0.5)      chord 0.53  tension 0.07  passing 0.06  neighbor 0.04  appoggiatura 0.01  free 0.30  | strong-beat non-chord tones resolved by step: 0.34 (of 35)

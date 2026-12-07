@@ -1,0 +1,105 @@
+FACTORY TABLES (classic library, 16 tables)
+frame = peak-normalised single cycle, 2048 samples. rms/peak in linear, crest in dB, top = highest harmonic > -80 dB re strongest
+id name fr | frame peak rms crest dc top cent(h) seam
+1   Classic Sine  2 | f0      1.000   0.707    3.0 -2.1e-08     1    1.00   0.0031
+1   Classic Sine  2 | f1      1.000   0.818    1.7 -3.0e-08     5    1.08   0.0064
+      -> frame RMS spread within table: 1.3 dB
+2   Bright Saw  3 | f0      1.000   0.494    6.1  1.6e-09    64    2.91   0.1072
+2   Bright Saw  3 | f1      1.000   0.652    3.7 -7.1e-08    64    1.65   0.0338
+2   Bright Saw  3 | f2      1.000   0.503    6.0 -5.9e-09    20    2.25   0.0345
+      -> frame RMS spread within table: 2.4 dB
+3   Hollow Square  3 | f0      1.000   0.845    1.5  2.0e-08    63    2.21   0.1058
+3   Hollow Square  3 | f1      1.000   0.613    4.2 -1.6e-08    63    2.53   0.1046
+3   Hollow Square  3 | f2      1.000   0.430    7.3 -8.2e-09    63    4.32   0.1059
+      -> frame RMS spread within table: 5.9 dB
+4   Vocal  3 | f0      1.000   0.332    9.6  5.9e-10    12    3.89   0.0182
+4   Vocal  3 | f1      1.000   0.276   11.2  1.9e-09    17    6.62   0.0279
+4   Vocal  3 | f2      1.000   0.236   12.5  9.2e-10    23   10.45   0.0405
+      -> frame RMS spread within table: 3.0 dB
+5   Pluck  3 | f0      1.000   0.495    6.1 -6.8e-09    48    2.75   0.0808
+5   Pluck  3 | f1      1.000   0.524    5.6 -3.9e-09     6    1.61   0.0101
+5   Pluck  3 | f2      1.000   0.675    3.4  3.3e-08     3    1.07   0.0049
+      -> frame RMS spread within table: 2.7 dB
+6   Pad  3 | f0      1.000   0.541    5.3  2.7e-08     5    1.56   0.0097
+6   Pad  3 | f1      1.000   0.669    3.5  2.0e-08     7    1.92   0.0144
+6   Pad  3 | f2      1.000   0.473    6.5 -3.8e-09     7    1.94   0.0124
+      -> frame RMS spread within table: 3.0 dB
+7   Buzzy  2 | f0      1.000   0.152   16.3  8.9e-10    40   20.50   0.0856
+7   Buzzy  2 | f1      1.000   0.145   16.8  3.9e-10    48   23.98   0.1029
+      -> frame RMS spread within table: 0.5 dB
+8   Wavy  2 | f0      1.000   0.501    6.0 -5.5e-10     7    2.70   0.0153
+8   Wavy  2 | f1      1.000   0.507    5.9 -7.8e-09     8    2.86   0.0177
+      -> frame RMS spread within table: 0.1 dB
+9   PWM  4 | f0      1.000   0.845    1.5 -2.7e-08    63    2.21   0.1058
+9   PWM  4 | f1      1.000   0.613    4.2  1.4e-08    64    2.54   0.1061
+9   PWM  4 | f2      1.000   0.474    6.5  3.0e-08    64    3.75   0.1075
+9   PWM  4 | f3      1.000   0.312   10.1 -1.1e-08    64    7.00   0.1090
+      -> frame RMS spread within table: 8.7 dB
+10  Organ  3 | f0      1.000   0.485    6.3 -3.4e-08     8    2.39   0.0147
+10  Organ  3 | f1      1.000   0.511    5.8 -1.5e-08     8    2.57   0.0148
+10  Organ  3 | f2      1.000   0.685    3.3 -4.7e-10     6    1.47   0.0099
+      -> frame RMS spread within table: 3.0 dB
+11  Glass  3 | f0      1.000   0.383    8.3 -1.0e-08    13    3.04   0.0156
+11  Glass  3 | f1      1.000   0.474    6.5  1.3e-09    12    2.68   0.0165
+11  Glass  3 | f2      1.000   0.620    4.1  8.4e-09     7    1.39   0.0091
+      -> frame RMS spread within table: 4.2 dB
+12  Growl  4 | f0      1.000   0.511    5.8  8.1e-09    48    1.81   0.0252
+12  Growl  4 | f1      1.000   0.340    9.4  5.6e-09    48    4.21   0.0311
+12  Growl  4 | f2      1.000   0.288   10.8 -5.2e-09    48    7.62   0.0426
+12  Growl  4 | f3      1.000   0.280   11.0 -2.9e-09    48   10.81   0.0570
+      -> frame RMS spread within table: 5.2 dB
+13  Sync  4 | f0      1.000   0.511    5.8  1.3e-09    64    1.74   0.0216
+13  Sync  4 | f1      1.000   0.349    9.1  2.5e-09    64    5.68   0.0349
+13  Sync  4 | f2      1.000   0.309   10.2 -8.1e-10    64   10.94   0.0526
+13  Sync  4 | f3      1.000   0.279   11.1  1.2e-09    64   17.45   0.0736
+      -> frame RMS spread within table: 5.2 dB
+14  Warm Sub  2 | f0      1.000   0.682    3.3 -2.0e-08     4    1.09   0.0057
+14  Warm Sub  2 | f1      1.000   0.709    3.0  1.9e-08     3    1.02   0.0041
+      -> frame RMS spread within table: 0.3 dB
+15  Metal  2 | f0      1.000   0.343    9.3  3.5e-09    17    4.79   0.0205
+15  Metal  2 | f1      1.000   0.394    8.1 -1.6e-08    16    4.20   0.0191
+      -> frame RMS spread within table: 1.2 dB
+16  Air  3 | f0      1.000   0.371    8.6  2.9e-10    35    4.49   0.0544
+16  Air  3 | f1      1.000   0.399    8.0  2.1e-08    25    3.78   0.0392
+16  Air  3 | f2      1.000   0.391    8.1  6.9e-09    16    3.02   0.0225
+      -> frame RMS spread within table: 0.6 dB
+mean frame RMS over library: 0.482 (peak-normalised; sine 0.707, saw 0.577)
+
+LOUDNESS ACROSS A TABLE (K-weighted, dB re frame 0, steady tone at 110 / 440 / 1760 Hz), classic peak-normalised frames
+1   Classic Sine     110: +0.0  +1.3     440: +0.0  +1.3    1760: +0.0  +1.3
+2   Bright Saw     110: +0.0  +2.1  +0.0     440: +0.0  +2.0  +0.1    1760: +0.0  +2.5  +0.2
+3   Hollow Square     110: +0.0  -2.6  -5.2     440: +0.0  -2.7  -4.8    1760: +0.0  -2.6  -5.3
+4   Vocal     110: +0.0  -1.1  -1.6     440: +0.0  -0.5  -1.3    1760: +0.0  -1.9  -4.6
+5   Pluck     110: +0.0  +0.2  +2.2     440: +0.0  +0.0  +1.8    1760: +0.0  +0.7  +2.4
+6   Pad     110: +0.0  +1.9  -1.0     440: +0.0  +2.2  -0.9    1760: +0.0  +1.8  -0.9
+7   Buzzy     110: +0.0  -0.3     440: +0.0  -0.7    1760: +0.0  -0.7
+8   Wavy     110: +0.0  +0.1     440: +0.0  +0.1    1760: +0.0  +0.1
+9   PWM     110: +0.0  -2.6  -4.5  -7.6     440: +0.0  -2.7  -4.3  -6.6    1760: +0.0  -2.6  -4.5  -8.1
+10  Organ     110: +0.0  +0.5  +2.6     440: +0.0  +0.7  +2.4    1760: +0.0  +0.4  +2.4
+11  Glass     110: +0.0  +1.7  +3.8     440: +0.0  +1.7  +3.0    1760: +0.0  +1.8  +4.0
+12  Growl     110: +0.0  -3.1  -4.0  -3.2     440: +0.0  -1.6  -2.1  -2.4    1760: +0.0  -3.0  -4.5 -10.6
+13  Sync     110: +0.0  -2.7  -2.5  -1.8     440: +0.0  -0.3  -1.1  -2.0    1760: +0.0  -2.7  -8.1 -14.0
+14  Warm Sub     110: +0.0  +0.3     440: +0.0  +0.3    1760: +0.0  +0.2
+15  Metal     110: +0.0  +1.1     440: +0.0  +1.0    1760: +0.0  +1.5
+16  Air     110: +0.0  +0.4  -0.1     440: +0.0  +0.7  +0.6    1760: +0.0  +0.5  +1.2
+worst frame-to-frame loudness spread in any table/pitch: 14.0 dB
+
+BUILD DETERMINISM: tables whose samples differ between two builds: Buzzy
+
+CLASSIC BLEND: RMS along the scan at midpoints of each gap (dB re frame 0 RMS) — the classic engine crossfades linearly
+1   Classic Sine  gap0  +0.6
+2   Bright Saw  gap0  +1.3  gap1  +1.3
+3   Hollow Square  gap0  -1.7  gap1  -4.5
+4   Vocal  gap0  -1.4  gap1  -3.4
+5   Pluck  gap0  +0.1  gap1  +1.4
+6   Pad  gap0  +0.6  gap1  +0.1
+7   Buzzy  gap0  -0.5
+8   Wavy  gap0  -0.3
+9   PWM  gap0  -1.7  gap1  -4.1  gap2  -7.0
+10  Organ  gap0  +0.0  gap1  +1.2
+11  Glass  gap0  +0.1  gap1  +2.5
+12  Growl  gap0  -2.3  gap1  -5.4  gap2  -6.5
+13  Sync  gap0  -3.3  gap1  -6.0  gap2  -7.0
+14  Warm Sub  gap0  +0.1
+15  Metal  gap0  -0.5
+16  Air  gap0  +0.1  gap1  +0.3

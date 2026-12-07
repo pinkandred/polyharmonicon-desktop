@@ -1,0 +1,33 @@
+== PITCH SHIFT: shifter candidates on their own (no delay around them)
+   interval accuracy: pure tones 55 / 110 / 440 / 1760 Hz, a three-note chord (220, 277.18, 329.63 Hz) and a low fifth (82.41 + 123.47 Hz): worst cents error over the interval set
+  PV 2048 (43 ms frame) worst cents: 55 Hz 0.46 | 110 Hz 0.31 | 440 Hz 0.06 | 1760 Hz 0.02 | chord 172.40 | low fifth 414.45
+  PV 1024 (21 ms frame) worst cents: 55 Hz 0.00 | 110 Hz 0.30 | 440 Hz 0.06 | 1760 Hz 0.02 | chord 263.14 | low fifth 627.19
+  Doppler dual-tap 40 ms worst cents: 55 Hz 150.46 | 110 Hz 150.49 | 440 Hz 39.82 | 1760 Hz 9.83 | chord 249.67 | low fifth 415.05
+  Doppler dual-tap 25 ms worst cents: 55 Hz 1048.86 | 110 Hz 417.42 | 440 Hz 146.15 | 1760 Hz 0.02 | chord 217.99 | low fifth 593.57
+  PV 4096 (85 ms frame) worst cents: 55 Hz 0.47 | 110 Hz 0.28 | 440 Hz 0.06 | 1760 Hz 0.02 | chord 0.21 | low fifth 0.49
+
+   latency and onset jitter: 12 snare-like bursts (10 ms noise, exp decay) every 250 ms + 0.37 ms steps; ratio +7 st and −12 st
+  PV 2048 (43 ms frame)  +7 st: onset delay 41.1 ms ± 0.2 ms jitter (reported latency 42.7 ms) | energy 10–90 % spread: in 2.8 ms → out 4.1 ms
+  PV 2048 (43 ms frame) -12 st: onset delay 40.8 ms ± 0.7 ms jitter (reported latency 42.7 ms) | energy 10–90 % spread: in 2.8 ms → out 5.0 ms
+  PV 1024 (21 ms frame)  +7 st: onset delay 20.6 ms ± 0.2 ms jitter (reported latency 21.3 ms) | energy 10–90 % spread: in 2.8 ms → out 3.2 ms
+  PV 1024 (21 ms frame) -12 st: onset delay 20.3 ms ± 0.4 ms jitter (reported latency 21.3 ms) | energy 10–90 % spread: in 2.8 ms → out 3.9 ms
+  Doppler dual-tap 40 ms  +7 st: onset delay 11.6 ms ± 3.6 ms jitter (reported latency 20.0 ms) | energy 10–90 % spread: in 2.8 ms → out 16.9 ms
+  Doppler dual-tap 40 ms -12 st: onset delay 15.6 ms ± 11.1 ms jitter (reported latency 20.0 ms) | energy 10–90 % spread: in 2.8 ms → out 6.1 ms
+  Doppler dual-tap 25 ms  +7 st: onset delay 9.6 ms ± 0.4 ms jitter (reported latency 12.5 ms) | energy 10–90 % spread: in 2.8 ms → out 9.5 ms
+  Doppler dual-tap 25 ms -12 st: onset delay 2.7 ms ± 1.0 ms jitter (reported latency 12.5 ms) | energy 10–90 % spread: in 2.8 ms → out 8.1 ms
+  PV 4096 (85 ms frame)  +7 st: onset delay 83.6 ms ± 0.2 ms jitter (reported latency 85.3 ms) | energy 10–90 % spread: in 2.8 ms → out 4.5 ms
+  PV 4096 (85 ms frame) -12 st: onset delay 83.1 ms ± 0.8 ms jitter (reported latency 85.3 ms) | energy 10–90 % spread: in 2.8 ms → out 5.5 ms
+
+   level: white noise 0.1 rms, +7 st: output rms re input
+  PV 2048 (43 ms frame) -4.03 dB
+  PV 1024 (21 ms frame) -4.02 dB
+  Doppler dual-tap 40 ms -1.74 dB
+  Doppler dual-tap 25 ms -1.75 dB
+  PV 4096 (85 ms frame) -4.00 dB
+
+   CPU: 10 s of stereo audio per shifter (release build), ms per second of audio
+  PV 2048 (43 ms frame) 6.2 ms/s (0.62 % of one core)  [-12.276423]
+  PV 1024 (21 ms frame) 6.0 ms/s (0.60 % of one core)  [-6.321193]
+  Doppler dual-tap 40 ms 1.5 ms/s (0.15 % of one core)  [-112.349167]
+  Doppler dual-tap 25 ms 1.5 ms/s (0.15 % of one core)  [-106.102608]
+  PV 4096 (85 ms frame) 6.3 ms/s (0.63 % of one core)  [-0.009086]

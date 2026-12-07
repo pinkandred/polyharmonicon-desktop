@@ -1,0 +1,93 @@
+== Sources × engines (defaults, MIX 35 unless noted; 48 kHz) ==
+wet = wet-only level re dry (dB); crest = peak/rms of the mixed output minus the dry's (dB; 0 = attacks preserved, negative = smeared);
+tail ring = loop strength of the wet tail 0.3 s after the last note ends; LF = share of wet energy below 160 Hz (dry in brackets); centroid = wet vs dry spectral centroid (Hz).
+-- impulse (dry rms 0.001, crest 55.8 dB, LF share 0.01, centroid 12000 Hz) --
+   HALL v1 wet -11.2 dB  crest  -0.1 dB  tail ring 0.19  LF 0.02  centroid  1146 Hz
+   PLATE v1 wet -10.7 dB  crest  -0.1 dB  tail ring 0.20  LF 0.02  centroid  1319 Hz
+   SPRING v1 wet -11.9 dB  crest  -0.1 dB  tail ring 0.27  LF 0.02  centroid   942 Hz
+   SHIMMER v1 wet  -9.2 dB  crest  -0.1 dB  tail ring 0.20  LF 0.01  centroid  1412 Hz
+   HALL wet -15.7 dB  crest  -0.0 dB  tail ring 0.09  LF 0.03  centroid  1777 Hz
+   PLATE wet -10.6 dB  crest  -0.1 dB  tail ring 0.12  LF 0.01  centroid  2809 Hz
+   SPRING wet -11.1 dB  crest  -0.1 dB  tail ring 0.41  LF 0.01  centroid  2608 Hz
+   SHIMMER wet -14.9 dB  crest  -0.0 dB  tail ring 0.08  LF 0.02  centroid  1783 Hz
+-- percussion (dry rms 0.011, crest 36.9 dB, LF share 0.10, centroid 638 Hz) --
+   HALL v1 wet  -4.0 dB  crest  -0.4 dB  tail ring 0.20  LF 0.04  centroid   599 Hz
+   PLATE v1 wet  -3.7 dB  crest  -0.5 dB  tail ring 0.30  LF 0.05  centroid   619 Hz
+   SPRING v1 wet  -3.4 dB  crest  -0.5 dB  tail ring 0.45  LF 0.05  centroid   566 Hz
+   SHIMMER v1 wet  -1.1 dB  crest  -0.8 dB  tail ring 0.35  LF 0.03  centroid   874 Hz
+   HALL wet  -9.8 dB  crest  -0.1 dB  tail ring 0.17  LF 0.13  centroid   571 Hz
+   PLATE wet  -5.5 dB  crest  -0.3 dB  tail ring 0.22  LF 0.06  centroid   627 Hz
+   SPRING wet  -4.7 dB  crest  -0.4 dB  tail ring 0.64  LF 0.04  centroid   611 Hz
+   SHIMMER wet  -8.5 dB  crest  -0.2 dB  tail ring 0.18  LF 0.07  centroid   662 Hz
+-- snare (dry rms 0.024, crest 30.5 dB, LF share 0.13, centroid 6541 Hz) --
+   HALL v1 wet  -6.9 dB  crest  -0.3 dB  tail ring 0.67  LF 0.17  centroid  1157 Hz
+   PLATE v1 wet  -7.3 dB  crest  -0.2 dB  tail ring 0.49  LF 0.20  centroid  1550 Hz
+   SPRING v1 wet  -7.5 dB  crest  -0.2 dB  tail ring 0.55  LF 0.23  centroid   896 Hz
+   SHIMMER v1 wet  -4.5 dB  crest  -0.5 dB  tail ring 0.37  LF 0.15  centroid  1175 Hz
+   HALL wet -11.0 dB  crest  -0.1 dB  tail ring 0.58  LF 0.20  centroid  1217 Hz
+   PLATE wet  -7.7 dB  crest  -0.2 dB  tail ring 0.44  LF 0.17  centroid  1965 Hz
+   SPRING wet  -7.0 dB  crest  -0.2 dB  tail ring 0.79  LF 0.15  centroid  2228 Hz
+   SHIMMER wet -11.3 dB  crest  -0.1 dB  tail ring 0.52  LF 0.17  centroid  1829 Hz
+-- drums (dry rms 0.057, crest 22.9 dB, LF share 0.86, centroid 1044 Hz) --
+   HALL v1 wet  -7.4 dB  crest  -0.3 dB  tail ring 0.44  LF 0.86  centroid   285 Hz
+   PLATE v1 wet  -7.2 dB  crest  -0.1 dB  tail ring 0.39  LF 0.86  centroid   317 Hz
+   SPRING v1 wet  -5.9 dB  crest  -0.4 dB  tail ring 0.58  LF 0.87  centroid   179 Hz
+   SHIMMER v1 wet  -4.6 dB  crest  -0.2 dB  tail ring 0.42  LF 0.71  centroid   294 Hz
+   HALL wet  -9.7 dB  crest  -0.1 dB  tail ring 0.39  LF 0.90  centroid   216 Hz
+   PLATE wet  -7.4 dB  crest  -0.3 dB  tail ring 0.27  LF 0.86  centroid   358 Hz
+   SPRING wet  -7.7 dB  crest  -0.2 dB  tail ring 0.71  LF 0.83  centroid   494 Hz
+   SHIMMER wet  -8.8 dB  crest  -0.2 dB  tail ring 0.44  LF 0.85  centroid   237 Hz
+-- pluck (dry rms 0.087, crest 18.7 dB, LF share 0.07, centroid 1801 Hz) --
+   HALL v1 wet  -5.0 dB  crest  -0.3 dB  tail ring 0.96  LF 0.00  centroid  1296 Hz
+   PLATE v1 wet  -5.4 dB  crest  -0.5 dB  tail ring 0.96  LF 0.00  centroid  1537 Hz
+   SPRING v1 wet  -5.9 dB  crest  -0.5 dB  tail ring 0.94  LF 0.00  centroid  1169 Hz
+   SHIMMER v1 wet  -3.4 dB  crest  -0.6 dB  tail ring 0.89  LF 0.00  centroid  1715 Hz
+   HALL wet -10.6 dB  crest  -0.1 dB  tail ring 0.98  LF 0.00  centroid  1551 Hz
+   PLATE wet  -7.8 dB  crest  -0.1 dB  tail ring 0.95  LF 0.00  centroid  1896 Hz
+   SPRING wet  -6.1 dB  crest  -0.7 dB  tail ring 0.94  LF 0.00  centroid  1919 Hz
+   SHIMMER wet  -9.9 dB  crest  -0.1 dB  tail ring 0.92  LF 0.00  centroid  1524 Hz
+-- epiano (dry rms 0.116, crest 16.2 dB, LF share 0.24, centroid 239 Hz) --
+   HALL v1 wet  -6.1 dB  crest  -0.3 dB  tail ring 0.90  LF 0.03  centroid   319 Hz
+   PLATE v1 wet  -5.3 dB  crest  -0.3 dB  tail ring 0.94  LF 0.14  centroid   269 Hz
+   SPRING v1 wet  -2.7 dB  crest  -0.5 dB  tail ring 0.79  LF 0.23  centroid   203 Hz
+   SHIMMER v1 wet  -3.7 dB  crest  +0.2 dB  tail ring 0.79  LF 0.13  centroid   390 Hz
+   HALL wet  -8.9 dB  crest  -0.4 dB  tail ring 0.97  LF 0.27  centroid   223 Hz
+   PLATE wet  -5.3 dB  crest  +0.0 dB  tail ring 0.92  LF 0.14  centroid   220 Hz
+   SPRING wet  -7.8 dB  crest  -0.1 dB  tail ring 0.89  LF 0.21  centroid   338 Hz
+   SHIMMER wet  -5.7 dB  crest  +0.3 dB  tail ring 0.72  LF 0.25  centroid   334 Hz
+-- pad (dry rms 0.142, crest 13.9 dB, LF share 0.09, centroid 436 Hz) --
+   HALL v1 wet  -4.1 dB  crest  +0.1 dB  tail ring 0.73  LF 0.00  centroid   443 Hz
+   PLATE v1 wet  -5.3 dB  crest  +0.7 dB  tail ring 0.86  LF 0.05  centroid   542 Hz
+   SPRING v1 wet  -2.8 dB  crest  +1.3 dB  tail ring 0.77  LF 0.16  centroid   436 Hz
+   SHIMMER v1 wet  -2.4 dB  crest  +0.5 dB  tail ring 0.62  LF 0.06  centroid   674 Hz
+   HALL wet -10.0 dB  crest  +0.3 dB  tail ring 0.91  LF 0.08  centroid   450 Hz
+   PLATE wet  -5.5 dB  crest  +0.6 dB  tail ring 0.69  LF 0.09  centroid   414 Hz
+   SPRING wet  -6.6 dB  crest  -0.3 dB  tail ring 0.82  LF 0.06  centroid   478 Hz
+   SHIMMER wet  -7.5 dB  crest  +0.6 dB  tail ring 0.78  LF 0.09  centroid   494 Hz
+-- sparse-notes (dry rms 0.079, crest 18.9 dB, LF share 0.00, centroid 504 Hz) --
+   HALL v1 wet  -2.9 dB  crest  +0.1 dB  tail ring 1.00  LF 0.00  centroid   412 Hz
+   PLATE v1 wet  -5.2 dB  crest  +0.4 dB  tail ring 1.00  LF 0.00  centroid   780 Hz
+   SPRING v1 wet  -3.5 dB  crest  +1.0 dB  tail ring 0.99  LF 0.00  centroid   467 Hz
+   SHIMMER v1 wet  -2.9 dB  crest  -0.2 dB  tail ring 0.96  LF 0.00  centroid   760 Hz
+   HALL wet -11.5 dB  crest  -0.3 dB  tail ring 1.00  LF 0.00  centroid   454 Hz
+   PLATE wet  -6.7 dB  crest  +0.7 dB  tail ring 0.99  LF 0.00  centroid   621 Hz
+   SPRING wet  -4.7 dB  crest  +0.1 dB  tail ring 1.00  LF 0.00  centroid   759 Hz
+   SHIMMER wet  -7.9 dB  crest  +0.0 dB  tail ring 0.98  LF 0.00  centroid   612 Hz
+-- bass (dry rms 0.211, crest 11.6 dB, LF share 0.95, centroid 69 Hz) --
+   HALL v1 wet  -9.3 dB  crest  +0.6 dB  tail ring 0.94  LF 0.87  centroid    84 Hz
+   PLATE v1 wet  -8.9 dB  crest  +0.9 dB  tail ring 0.95  LF 0.87  centroid   100 Hz
+   SPRING v1 wet  -5.0 dB  crest  -0.6 dB  tail ring 0.96  LF 0.87  centroid    78 Hz
+   SHIMMER v1 wet  -8.7 dB  crest  +0.4 dB  tail ring 0.68  LF 0.76  centroid   145 Hz
+   HALL wet  -8.7 dB  crest  +0.9 dB  tail ring 0.98  LF 0.95  centroid    65 Hz
+   PLATE wet  -7.9 dB  crest  +0.2 dB  tail ring 0.98  LF 0.91  centroid    72 Hz
+   SPRING wet  -7.6 dB  crest  -0.8 dB  tail ring 0.95  LF 0.95  centroid    87 Hz
+   SHIMMER wet  -9.8 dB  crest  -0.2 dB  tail ring 0.85  LF 0.92  centroid    88 Hz
+-- vocal (dry rms 0.246, crest 9.1 dB, LF share 0.01, centroid 416 Hz) --
+   HALL v1 wet  -2.1 dB  crest  +1.8 dB  tail ring 1.00  LF 0.00  centroid   410 Hz
+   PLATE v1 wet -11.2 dB  crest  +0.5 dB  tail ring 1.00  LF 0.00  centroid   407 Hz
+   SPRING v1 wet  -7.5 dB  crest  +1.2 dB  tail ring 1.00  LF 0.00  centroid   454 Hz
+   SHIMMER v1 wet  -4.7 dB  crest  +2.5 dB  tail ring 0.94  LF 0.00  centroid   534 Hz
+   HALL wet -13.9 dB  crest  +1.1 dB  tail ring 1.00  LF 0.00  centroid   373 Hz
+   PLATE wet  -7.4 dB  crest  +0.7 dB  tail ring 0.99  LF 0.00  centroid   376 Hz
+   SPRING wet  -6.1 dB  crest  +1.0 dB  tail ring 1.00  LF 0.00  centroid   495 Hz
+   SHIMMER wet -12.1 dB  crest  +0.9 dB  tail ring 0.94  LF 0.00  centroid   485 Hz

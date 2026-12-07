@@ -1,0 +1,7 @@
+##### CPU / COMPLEXITY (microseconds per call, this build) #####
+  CURRENT  computeSuggestions(from:)         35.2 µs
+  PROPOSED suggest (24-chord universe, 4 slots+3 fills) 1783.2 µs
+  PROPOSED voicer pick (triad)               47.0 µs
+  PROPOSED voicer pick (7th chord)           225.3 µs
+  CURRENT  noteFreqFollow SNAP (per note)    0.91 µs
+  Budget: one sequencer tick at 120 bpm, 16ths = 125 000 µs; a chord press happens at human rate.

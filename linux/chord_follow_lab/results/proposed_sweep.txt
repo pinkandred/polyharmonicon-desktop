@@ -1,0 +1,10 @@
+##### PROPOSED sensitivity sweep (corpus coverage of pads 1-3 / 1-7; weights wCommon, wFit) #####
+  wCommon 0.0 wFit 0.0:  major top3 55% top7 84%  minor top3 38% top7 75%
+  wCommon 0.0 wFit 0.4:  major top3 55% top7 85%  minor top3 38% top7 76%
+  wCommon 0.0 wFit 0.8:  major top3 56% top7 85%  minor top3 38% top7 76%
+  wCommon 0.3 wFit 0.0:  major top3 55% top7 80%  minor top3 38% top7 67%
+  wCommon 0.3 wFit 0.4:  major top3 55% top7 80%  minor top3 38% top7 68%
+  wCommon 0.3 wFit 0.8:  major top3 55% top7 81%  minor top3 38% top7 68%
+  wCommon 0.6 wFit 0.0:  major top3 56% top7 72%  minor top3 37% top7 65%
+  wCommon 0.6 wFit 0.4:  major top3 56% top7 79%  minor top3 37% top7 68%
+  wCommon 0.6 wFit 0.8:  major top3 56% top7 80%  minor top3 37% top7 69%

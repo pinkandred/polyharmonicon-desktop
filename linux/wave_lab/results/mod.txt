@@ -1,0 +1,35 @@
+POSITION MODULATION — live scan through WaveVoice.render (probe table: scan read back from the H1 amplitude, 1 ms resolution)
+
+1. SMOOTHING. An LFO on SCAN reaches the voice as a 60 Hz stream of values (AppState pushes it like the filter). scan = 0.5 + 0.4·sin(2π·fm·t).
+   gain = recovered modulation depth re ideal (dB); lag = delay of the recovered modulation (ms); stair = largest 1 ms step of the recovered scan re its
+   own smooth trend (0 = smooth, 1 = a stair of the full 60 Hz step)
+   τ =    0 ms:  fm  0.5:  +0.4 dB 111.8 ms stair 0.70  fm  2.0:  -0.0 dB   6.5 ms stair 0.70  fm  8.0:  -0.4 dB  11.3 ms stair 0.69  fm 20.0:  -1.8 dB  11.2 ms stair 0.59
+   τ =    4 ms:  fm  0.5:  +0.5 dB 114.0 ms stair 0.11  fm  2.0:  -0.1 dB  10.3 ms stair 0.11  fm  8.0:  -0.5 dB  15.2 ms stair 0.11  fm 20.0:  -2.8 dB  14.7 ms stair 0.09
+   τ =    8 ms:  fm  0.5:  +0.5 dB 116.2 ms stair 0.05  fm  2.0:  -0.2 dB  14.3 ms stair 0.05  fm  8.0:  -1.0 dB  18.9 ms stair 0.05  fm 20.0:  -4.8 dB  17.3 ms stair 0.05
+   τ =   12 ms:  fm  0.5:  +0.6 dB 118.4 ms stair 0.03  fm  2.0:  -0.3 dB  18.3 ms stair 0.04  fm  8.0:  -1.6 dB  22.2 ms stair 0.03  fm 20.0:  -6.9 dB  18.9 ms stair 0.03
+   τ =   20 ms:  fm  0.5:  +0.7 dB 122.7 ms stair 0.02  fm  2.0:  -0.5 dB  26.3 ms stair 0.02  fm  8.0:  -3.3 dB  27.1 ms stair 0.02  fm 20.0: -10.4 dB  20.5 ms stair 0.02
+   τ =   40 ms:  fm  0.5:  +0.8 dB 133.0 ms stair 0.01  fm  2.0:  -1.4 dB  45.0 ms stair 0.01  fm  8.0:  -7.2 dB  33.4 ms stair 0.01  fm 20.0: -15.9 dB  22.0 ms stair 0.01
+
+2. STEPPED SCAN (CHARACTER). probe table (sine → third harmonic; both frames are 0 at the start of a cycle), 110 Hz. Largest sample step re the steepest step of either frame alone (1 = no click).
+   CHARACTER   0 %: hard jump 0.1 → 0.9 through the voice: largest step 1.21 (1 = the steepest step of either frame)
+   CHARACTER  30 %: hard jump 0.1 → 0.9 through the voice: largest step 1.30 (1 = the steepest step of either frame)
+   CHARACTER  60 %: hard jump 0.1 → 0.9 through the voice: largest step 1.30 (1 = the steepest step of either frame)
+   CHARACTER 100 %: hard jump 0.1 → 0.9 through the voice: largest step 1.30 (1 = the steepest step of either frame)
+   naive stepped scan (switch mid-cycle, no smoothing): largest step 4.86
+
+3. AUDIO-RATE MOTION. Bright Saw table, note 220 Hz, scan centre 0.5, MOTION depth +50 %: inharmonic energy (alias / non-harmonic products) and brightness
+   no motion:                inharm  -92.8 dB   centroid    433 Hz   peak 0.58
+   free 0.35 Hz inharm  -92.9 dB   centroid    396 Hz   peak 0.58
+   free 8 Hz inharm  -33.3 dB   centroid    393 Hz   peak 0.63
+   free 40 Hz inharm  -30.5 dB   centroid    394 Hz   peak 0.62
+   free 150 Hz inharm  -30.7 dB   centroid    392 Hz   peak 0.63
+   tracked ×0.5 inharm  -30.0 dB   centroid    423 Hz   peak 0.63
+   tracked ×1 inharm  -71.3 dB   centroid    420 Hz   peak 0.58
+   tracked ×1.5 inharm  -30.7 dB   centroid    417 Hz   peak 0.62
+   tracked ×2 inharm  -64.5 dB   centroid    422 Hz   peak 0.58
+   tracked ×3 inharm  -61.8 dB   centroid    419 Hz   peak 0.58
+   tracked ×6 inharm  -58.1 dB   centroid    409 Hz   peak 0.58
+   tracked ×8 inharm  -56.7 dB   centroid    404 Hz   peak 0.58
+   high note, 1760 Hz, tracked ×8 (sidebands reach 14 kHz + the bank's 20 kHz edge):
+   tracked ×8 @1760:         inharm  -88.8 dB   centroid   2918 Hz   peak 0.65
+   free 3000 Hz @1760:       inharm  -35.3 dB   centroid   2860 Hz   peak 0.66

@@ -1,0 +1,10 @@
+TUNING spectral management on 90 random integer-ratio patches (margin, 2× threshold, 2× limit, 1× limit → fold-back, brightness, share at 2×)
+  margin 2.8 os>0.30 lim2x 1.00 lim1x 0.46: fold median -117.9 dB, 90th pct  -31.5 dB, worst  -11.5 dB, >−60 dB: 26/90; brightness median 100 %, 10th pct  46 %, <90 %: 33/90; 2× share 83 %
+  margin 2.8 os>0.15 lim2x 1.00 lim1x 0.46: fold median -124.3 dB, 90th pct  -31.5 dB, worst  -11.5 dB, >−60 dB: 25/90; brightness median 100 %, 10th pct  46 %, <90 %: 33/90; 2× share 94 %
+  margin 3.5 os>0.15 lim2x 1.00 lim1x 0.46: fold median -125.9 dB, 90th pct  -39.4 dB, worst  -17.0 dB, >−60 dB: 24/90; brightness median 100 %, 10th pct  44 %, <90 %: 36/90; 2× share 94 %
+  margin 3.5 os>0.15 lim2x 0.80 lim1x 0.40: fold median -140.7 dB, 90th pct  -51.5 dB, worst  -23.6 dB, >−60 dB: 14/90; brightness median 100 %, 10th pct  35 %, <90 %: 36/90; 2× share 94 %
+  margin 4.5 os>0.15 lim2x 0.80 lim1x 0.40: fold median -141.3 dB, 90th pct  -59.0 dB, worst  -28.4 dB, >−60 dB: 10/90; brightness median 100 %, 10th pct  28 %, <90 %: 37/90; 2× share 94 %
+  margin 4.5 os>0.10 lim2x 0.70 lim1x 0.40: fold median -142.2 dB, 90th pct  -66.0 dB, worst  -33.9 dB, >−60 dB:  7/90; brightness median 100 %, 10th pct  24 %, <90 %: 39/90; 2× share 99 %
+  margin 3.5 os>0.10 lim2x 0.70 lim1x 0.40: fold median -142.2 dB, 90th pct  -59.0 dB, worst  -28.4 dB, >−60 dB: 10/90; brightness median 100 %, 10th pct  24 %, <90 %: 38/90; 2× share 99 %
+  margin 5.5 os>0.10 lim2x 0.70 lim1x 0.35: fold median -141.9 dB, 90th pct  -74.2 dB, worst  -40.3 dB, >−60 dB:  7/90; brightness median  99 %, 10th pct  24 %, <90 %: 41/90; 2× share 99 %
+  margin 2.8 os>0.00 lim2x 1.00 lim1x 0.46: fold median -124.3 dB, 90th pct  -31.5 dB, worst  -11.5 dB, >−60 dB: 25/90; brightness median 100 %, 10th pct  46 %, <90 %: 33/90; 2× share 100 %

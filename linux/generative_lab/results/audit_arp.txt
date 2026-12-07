@@ -1,0 +1,37 @@
+
+== ARP and AUTO gate: does a note with gate 0 (AUTO, the default for pad/drawn notes) sound under ARP? ==
+triad on step 0, ARP UP, gate AUTO(0): 0 arp hits in the bar
+triad on step 0, ARP UP, gate 1: 0 arp hits in the bar
+triad on step 0, ARP UP, gate 2: 1 arp hits in the bar
+triad on step 0, ARP UP, gate 4: 3 arp hits in the bar
+
+== ARP on a CHORD track: arp hits per chord by the chord's hold length (STAB = hold 0 with GATE off, then hold 1, 2, 4, 8) ==
+chord on step 0, hold 0: 0 arp hits in the bar
+chord on step 0, hold 1: 0 arp hits in the bar
+chord on step 0, hold 2: 1 arp hits in the bar
+chord on step 0, hold 4: 3 arp hits in the bar
+chord on step 0, hold 8: 7 arp hits in the bar
+
+== ARP: pitch order per mode over 24 hits (held triad C E G, 2 octaves, gate 16) ==
+UP      C3 E3 G3 C4 E4 G4 C3 E3 G3 C4 E4 G4 C3 E3 G3 C3 E3 G3 C4 E4 G4 C3 E3 G3
+DOWN    G4 E4 C4 G3 E3 C3 G4 E4 C4 G3 E3 C3 G4 E4 C4 G4 E4 C4 G3 E3 C3 G4 E4 C4
+UP-DN   C3 E3 G3 C4 E4 G4 E4 C4 G3 E3 C3 E3 G3 C4 E4 C3 E3 G3 C4 E4 G4 E4 C4 G3
+PLAYED  G3 E3 C3 G4 E4 C4 G3 E3 C3 G4 E4 C4 G3 E3 C3 G3 E3 C3 G4 E4 C4 G3 E3 C3
+PEDAL   C3 E3 C3 G3 C3 C4 C3 E4 C3 G4 C3 E3 C3 G3 C3 C3 E3 C3 G3 C3 C4 C3 E4 C3
+WALK    E3 G3 E3 G3 E3 G3 C4 E4 G4 E4 C4 G3 C4 G3 C4 G3 C4 G3 E3 G3 E3 G3 E3 C3
+CONV    C3 G4 E3 E4 G3 C4 C3 G4 E3 E4 G3 C4 C3 G4 E3 C3 G4 E3 E4 G3 C4 C3 G4 E3
+RND     C3 E4 E3 C4 C4 G3 E3 E4 E4 E3 C4 C3 E3 E3 C4 E3 C3 E3 E3 E3 C4 G4 E4 C3
+
+== ARP repeatability: per-bar pitch sequences over 16 bars, DICE FREE vs 2 vs 1, same seed (distinct bars / first repeat) ==
+RND   DICE FREE distinct bars 16/16  first repeat none
+RND   DICE 1    distinct bars 16/16  first repeat none
+RND   DICE 2    distinct bars 8/16  first repeat bar 1 period 1
+WALK  DICE FREE distinct bars 16/16  first repeat none
+WALK  DICE 1    distinct bars 16/16  first repeat none
+WALK  DICE 2    distinct bars 16/16  first repeat none
+
+== ARP CHANCE / PULSE / SPICE: hit counts per bar (held triad, UP, 1/16) ==
+base                     hits/bar [15, 15, 15, 15, 15, 15, 15, 15]  off-triad pitches 0
+CHANCE 50                hits/bar [5, 7, 8, 7, 9, 8, 8, 7]  off-triad pitches 0
+PULSE 50 (euclid 8/16)   hits/bar [7, 7, 7, 7, 7, 7, 7, 7]  off-triad pitches 0
+SPICE 100                hits/bar [15, 15, 15, 15, 15, 15, 15, 15]  off-triad pitches 31

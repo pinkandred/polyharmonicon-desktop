@@ -1,0 +1,9 @@
+User inspected and approved the native application.
+Software and GPU physical mechanics: PASS.
+Tape/STRUM and responsive desktop checks: PASS.
+Core: 285 tests PASS.
+AppState: 110 tests PASS.
+Smoke, pads, original UI interaction checks and full desktop UI suite: PASS.
+Full check.sh remaining audio stages stopped at user request to wrap up; see full-check.log for completed stages.
+237 protected source/assets files unchanged; TapePanel source outside the deck unchanged.
+Normal native application left open.

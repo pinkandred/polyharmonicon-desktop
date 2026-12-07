@@ -1,0 +1,40 @@
+# Build products (Xcode derived data lives in build/ for this project)
+build/
+
+# macOS noise
+.DS_Store
+
+# Ad-hoc manual backups (superseded by git)
+*.bak-*
+*.broken-*
+
+# Xcode user state
+xcuserdata/
+*.xcuserstate
+
+# SwiftPM
+.build/
+
+linux/build/
+
+# Python caches
+__pycache__/
+*.pyc
+
+# Regenerable reverb-lab renders (~200 MB of WAVs; scripts + plots are kept)
+linux/reverb_lab/results/audio/
+
+# Local visual-validation captures, runtime snapshots and pre-edit backups
+linux/physical-fidelity/*.png
+linux/physical-fidelity/*.json
+linux/physical-fidelity/logs/
+linux/physical-fidelity/sr1-correction/*.png
+!linux/physical-fidelity/sr1-correction/supplied-deck.png
+linux/physical-fidelity/sr1-correction/*.json
+!linux/physical-fidelity/sr1-correction/assets.json
+linux/physical-fidelity/sr1-correction/*.before
+linux/physical-fidelity/sr1-correction/*.log
+linux/physical-fidelity/sr1-correction/protected-pixels.txt
+
+# One-off print-only generative inspection probe (no regression assertions)
+Packages/PolyharmoniconLinux/Tests/PolyharmoniconInstrumentTests/LookTmpTests.swift

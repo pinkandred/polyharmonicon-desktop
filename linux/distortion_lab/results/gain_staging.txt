@@ -1,0 +1,13 @@
+GAIN STAGING of the shipping family (K-weighted loudness change of chord + drums + bass pluck, dB, current compensation tables)
+  columns: primary control 0 / 17 / 33 / 50 / 67 / 83 / 100
+   TAPE SAT      -0.00   0.00  -0.00  -0.00   0.01  -0.00  -0.00
+   DISTORTION     0.16   0.09   0.05   0.03   0.02   0.02   0.01
+   FUZZ           0.02   0.02   0.02   0.01   0.00   0.00   0.00
+  DISTORTION vs CLIP (DRIVE 45): CLIP 0 / 40 / 100 →   0.17  0.16  0.11
+  DISTORTION vs BODY (DRIVE 45): BODY 0 / 30 / 100 →   0.22  0.16  0.15
+  TAPE SAT vs KNEE (DRIVE 70): 0 / 35 / 100 →  -1.06  0.10  0.73
+  FUZZ vs STARVE (GAIN 60): 0 / 25 / 100 →   0.43  0.05 -3.34
+  BIT CRUSH vs BITS (RATE 100, DRIVE 33): 0 / 30 / 47 / 70 / 100 → -32.66 -0.15  0.00  0.00 -0.00
+  BIT CRUSH vs RATE (BITS 100): 0 / 30 / 70 / 100 →  -4.12 -0.32 -0.13 -0.00
+BIT CRUSH DRIVE → K-weighted loudness change (dB) of chord + drums + bass pluck, BITS 60, RATE 100; DRIVE knob 0 / 17 / 33 (0 dB) / 50 / 67 / 83 / 100 = -12 / -6 / 0 / +6 / +12 / +18 / +24 dB
+  loudness change:   -0.00    0.00    0.00    0.00    0.00    0.00   -0.00

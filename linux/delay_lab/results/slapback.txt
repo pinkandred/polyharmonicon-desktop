@@ -1,0 +1,21 @@
+== SLAPBACK: precedence-region behaviour. MIX 30 % (dry + wet, mono sum), FBACK 0, defaults otherwise
+   comb depth = max − min of |H| over 100 Hz … 10 kHz (lower = less coloration); first notch should sit near 1/(2T)
+  T    20 ms: new comb depth 14.1 dB (deepest notch 1225 Hz, 1/(2T) = 25 Hz) | v1 comb depth n/a (v1 floor 40 ms)
+  T    30 ms: new comb depth 11.5 dB (deepest notch 950 Hz, 1/(2T) = 17 Hz) | v1 comb depth n/a (v1 floor 40 ms)
+  T    45 ms: new comb depth 12.2 dB (deepest notch 1275 Hz, 1/(2T) = 11 Hz) | v1 comb depth 8.0 dB
+  T    60 ms: new comb depth 14.2 dB (deepest notch 475 Hz, 1/(2T) = 8 Hz) | v1 comb depth 8.0 dB
+  T   100 ms: new comb depth 14.2 dB (deepest notch 1125 Hz, 1/(2T) = 5 Hz) | v1 comb depth 8.0 dB
+  T   150 ms: new comb depth 14.1 dB (deepest notch 750 Hz, 1/(2T) = 3 Hz) | v1 comb depth 0.0 dB
+
+== SLAPBACK: the impulse response (T = 95 ms, WIDTH 50, MIX 100): arrivals
+  peaks: 95.8 ms (-13.1 dB) L  99.1 ms (-10.6 dB) R  153.2 ms (-30.7 dB) L  157.8 ms (-30.6 dB) R
+  energy in ±4 ms: primary -3.7 dB, secondary (≈ 1.6 T) -20.5 dB → secondary is 16.8 dB below the primary
+  centroid of the repeat 2959 Hz
+
+== SLAPBACK: PUNCH is source-dependent. Wet peak and rms for a snare-like burst vs sustained noise (MIX 100)
+  PUNCH   0: burst wet peak 0.264 (-11.6 dB) | sustained wet rms 0.0341 (-9.4 dB re input)
+  PUNCH  40: burst wet peak 0.422 (-7.5 dB) | sustained wet rms 0.0341 (-9.4 dB re input)
+  PUNCH 100: burst wet peak 0.659 (-3.6 dB) | sustained wet rms 0.0341 (-9.4 dB re input)
+
+== SLAPBACK: REGEN limit (FBACK 100): repeat levels (click, T = 95 ms)
+  96/-11.8dB 99/-8.7dB 101/-46.9dB 153/-29.2dB 158/-29.3dB 192/-21.8dB 198/-20.7dB 252/-36.2dB 287/-28.9dB 297/-28.8dB 349/-42.4dB 351/-42.4dB

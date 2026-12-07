@@ -1,0 +1,5 @@
+== SAMPLE-RATE CONSISTENCY: the same setting at 44.1 / 48 / 96 kHz — arrival time of the first echo (ms) and its level
+  TAPE head 1 (TIME 65): 44100 Hz: 267.91 ms (peak 0.228)   48000 Hz: 267.90 ms (peak 0.219)   96000 Hz: 267.91 ms (peak 0.114)   spread 0.02 ms
+  MULTI-TAP first tap (TIME 75): 44100 Hz: 247.46 ms (peak 0.425)   48000 Hz: 247.46 ms (peak 0.425)   96000 Hz: 247.46 ms (peak 0.425)   spread 0.00 ms
+  SLAPBACK primary (TIME 68): 44100 Hz: 95.76 ms (peak 0.124)   48000 Hz: 95.77 ms (peak 0.110)   96000 Hz: 95.76 ms (peak 0.048)   spread 0.01 ms
+  PITCH SHIFT first echo (TIME 40): 44100 Hz: 251.18 ms (peak 0.400)   48000 Hz: 251.21 ms (peak 0.398)   96000 Hz: 251.21 ms (peak 0.398)   spread 0.03 ms

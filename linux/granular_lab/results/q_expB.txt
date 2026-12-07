@@ -1,0 +1,66 @@
+
+== B1. window functions (locked C4, GRAIN = 2.4 periods): leakage into the harmonics, edge smoothness, kick retention ==
+   tab window            H2     H3     H5   (dB re fundamental, sine 220 Hz content) | steps>8x | kick peak 0-10 ms (re hann)
+     8 Hann (0)           -38.4  -60.1  -84.5 |      0 |   1.00
+     0 skew -1 (swell)     -8.7  -20.7  -40.4 |      0 |   0.01
+     3 -.25               -20.9  -40.7  -61.3 |      0 |   0.44
+    12 +.5                -28.2  -41.0  -56.8 |      0 |   1.15
+    14 +.75               -23.2  -34.7  -48.4 |      0 |   1.39
+    16 +1 (percussive)    -19.2  -29.1  -41.0 |      0 |   1.65
+    17 Gaussian           -41.3  -59.9  -75.1 |      0 |   1.07
+    18 Tukey .5           -32.4  -48.8  -81.5 |      0 |   0.90
+    19 triangle           -27.2  -39.0  -87.4 |      0 |   1.15
+    20 Blackman           -51.3  -70.4  -92.6 |      0 |   1.06
+    21 half-sine          -32.5  -43.5  -57.2 |      0 |   1.05
+
+== B2. read interpolation: error of resampling a sine (dB re the sine), offline kernels ==
+   ratio   linear     hermite4   sinc16(ref)
+   0.500    -40.3     -71.2     -89.3
+   0.707    -44.7     -62.8     -84.7
+   0.900    -44.3     -62.8     -84.7
+   1.260    -44.6     -62.8     -84.7
+   1.500    -40.3     -71.2     -89.3
+   1.900    -44.3     -62.8     -84.7
+
+   aliasing under upward transposition, engine end to end (18 kHz sine, SHIFT +7 st -> 26.97 kHz folds to 21.03 kHz; free clock, band 20-22 kHz vs total):
+   mip  : alias-band energy -0.4 dB re total output; total output rms 0.1247
+   mip  : alias-band energy -0.4 dB re total output; total output rms 0.0000
+   (the OLD engine, ratio 1.498 on the same tone: ~0 dB, see classic_audit.txt section 5)
+
+== B3. stereo (locked A3, pad and vowel): per-channel periodicity, L/R correlation, mono-sum loss ==
+   mode            WIDTH   periodicity L/R    corr L,R   mono vs sum-of-channel-rms (dB)
+   material pad
+   random pan      0.5     0.95 /  0.96     +0.92      -0.2
+   random pan      1.0     0.83 /  0.84     +0.69      -0.7
+   golden pan      0.5     0.94 /  0.94     +0.91      -0.2
+   golden pan      1.0     0.76 /  0.77     +0.68      -0.7
+   offset read     0.5     1.00 /  1.00     +0.38      -1.6
+   offset read     1.0     1.00 /  1.00     -0.06      -3.2
+   AUTO (shipped)  0.0     1.00 /  1.00     +1.00      +0.0
+   AUTO (shipped)  0.5     1.00 /  1.00     +0.38      -1.6
+   AUTO (shipped)  1.0     1.00 /  1.00     -0.06      -3.2
+   material vowel
+   random pan      0.5     0.83 /  0.84     +0.90      -0.2
+   random pan      1.0     0.69 /  0.72     +0.64      -0.9
+   golden pan      0.5     0.82 /  0.81     +0.90      -0.2
+   golden pan      1.0     0.63 /  0.63     +0.63      -0.9
+   offset read     0.5     0.88 /  0.88     +0.01      -3.0
+   offset read     1.0     0.88 /  0.87     -0.20      -3.9
+   AUTO (shipped)  0.0     0.88 /  0.88     +1.00      +0.0
+   AUTO (shipped)  0.5     0.88 /  0.88     +0.01      -3.0
+   AUTO (shipped)  1.0     0.88 /  0.87     -0.20      -3.9
+   free-running clock (DENS 0.6, pad): corr L,R by WIDTH (AUTO): 
+   W0.00: +1.00   W0.25: +0.98   W0.50: +0.90   W0.75: +0.79   W1.00: +0.64   
+
+== B4. onset latency and transient (note-on at a random clock phase = every note-on; QUANTA resets the clock) ==
+   DENS 0 / .2 / .4 / .6 / .8 / 1.0 : time to 10 % of peak (ms), kick source, TIME 0, 24 notes each
+   d0.0: 1.12/1.12   d0.2: 1.12/1.12   d0.4: 1.12/1.12   d0.6: 1.12/1.12   d0.8: 1.25/1.25   d1.0: 0.83/0.83   (mean/max ms)
+   kick attack (peak in first 5 ms, locked A2, TIME 1) with sharpFirst off / on, re source peak after normalisation:
+     sharpFirst  : peak 0-5 ms 0.568, peak 0-40 ms 1.142  (ratio 0.50)
+     sharpFirst  : peak 0-5 ms 1.011, peak 0-40 ms 1.125  (ratio 0.90)
+
+== B5. note stealing / retrigger / release (QUANTA vs the old engine) ==
+   steal step: classic 0.0032 (typical 0.0003)   QUANTA 0.0040 (typical 0.0086)
+   QUANTA 9 notes (6-voice limit): largest sample step in the whole render 0.0101 (settled-signal step 0.0031)
+   QUANTA release 10 ms: detector count 61 vs 61 for the same render with no release (detector floor); step at release 0.0515 vs 0.0619 typical
+   40 notes 15 ms apart: peak 0.51, finite yes, discontinuities 0

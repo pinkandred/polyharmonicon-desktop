@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Polyharmonicon
+Comment=Groovebox: sequencer, FM / wavetable / granular / sampler voices, FX
+Exec=@PREFIX@/bin/polyharmonicon
+Icon=audio-x-generic
+Terminal=false
+Categories=AudioVideo;Audio;Midi;Music;
+StartupWMClass=polyharmonicon

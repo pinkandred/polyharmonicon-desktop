@@ -1,0 +1,28 @@
+== AUDIT of the first sampler (PortableExtras, via the real VoicePool + master bus), 256-frame blocks
+
+-- pitch accuracy: 440 Hz sine sample (root A4 = 69) played at notes 33…105; measured f0 vs expected
+  sample at 44100 Hz: n45 -0.00¢ n57 -0.00¢ n69 +0.00¢ n81 -0.00¢ n93 -0.00¢
+  sample at 48000 Hz: n45 -0.00¢ n57 +0.00¢ n69 +0.00¢ n81 -0.00¢ n93 -0.00¢
+  sample at 96000 Hz: n45 +0.00¢ n57 +0.00¢ n69 +0.00¢ n81 -0.00¢ n93 -0.00¢
+  worst 0.00 cents
+
+-- aliasing under upward transposition: sample = pure tone, played N semitones up; energy NOT at the expected pitch (dB re the expected partial)
+   3000 Hz sample +12 st → 6000 Hz: expected partial 0.339, strongest non-harmonic component -141.0 dB at 5985 Hz (total -134.4 dB)
+   6000 Hz sample +12 st → 12000 Hz: expected partial 0.337, strongest non-harmonic component -200.4 dB at 11985 Hz (total -187.9 dB)
+   9000 Hz sample +12 st → 18000 Hz: expected partial 0.339, strongest non-harmonic component -99.0 dB at 6000 Hz (total -96.0 dB)
+   6000 Hz sample +19 st → 17980 Hz: expected partial 0.314, strongest non-harmonic component -25.7 dB at 17968 Hz (total -17.0 dB)
+   6000 Hz sample +24 st → 24000 Hz (beyond Nyquist: pure alias): expected partial 0.000, strongest non-harmonic component 0.0 dB at 0 Hz (total 0.0 dB)
+  12000 Hz sample +7 st → 17980 Hz: expected partial 0.282, strongest non-harmonic component -22.2 dB at 5938 Hz (total -18.4 dB)
+
+-- interpolation: linear. Passband droop of a 10 kHz tone played at the root with a half-sample fractional step (note −1 cent = continuous fraction), level re a clean copy
+  integer-step playback 0.340, fractional-step playback 0.293 (-1.28 dB): linear interpolation attenuates the top octave by up to −3.9 dB at Nyquist/2 per fractional phase
+
+-- envelope: fixed 1 ms attack / 5 ms release. Note start: 300 Hz sine sample; first-sample jump and 10–90 % rise; note-off: tail length
+  onset at 1.4 ms after the request (block-quantised queue: ≤ 5.3 ms) | largest step in the first 4 ms 0.020 (a 300 Hz 0.7 sine steps ≤ 0.027) | release: silent 1.3 ms after note-off
+
+-- voice stealing: 48 notes within 0.2 s into the 32-voice pool (sustained 200 Hz sample); largest sample step across the whole render and during steals
+  max step 0.121 overall; the stolen voice is cut instantly (no fade): a hard step of up to its own amplitude (0.3)
+
+-- stereo: a stereo sample is summed to mono at import (AppState/SampleLoader average the channels). Loops: none (the voice ends at the buffer's end). Gain: Sample.gain is applied by AppState before the note-on (level = velocity·gain). Velocity: linear amplitude.
+-- level: no normalisation; a full-scale sample at velocity 0.8 renders at 0.8 × the sample's own peak (× the master bus).
+-- real-time safety (code read): `Cmd` array appended under a PHLock (control) and drained with tryTake (render): the array hand-off allocates on the control side only; `SVoice` holds a Swift array: assigning it on the render thread can free the previous voice's last reference there (a possible deallocation on the audio thread after a sample reload).

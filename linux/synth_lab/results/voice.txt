@@ -1,0 +1,44 @@
+FULL VOICE (through VoicePool, pre-insert-FX track bus)
+
+1. Default patch, one gated note (0.8 s, velocity 0.8): level and brightness
+   MIDI 36  classic rms  -15.1 dBFS peak   -6.4  >2k  -25.0 dB >6k  -52.9 dB | analog rms  -16.0 peak   -5.8  >2k  -33.9 dB >6k  -69.5 dB | Δrms  -0.9 dB
+   MIDI 48  classic rms  -15.2 dBFS peak   -6.3  >2k  -22.7 dB >6k  -49.1 dB | analog rms  -15.6 peak   -5.7  >2k  -24.4 dB >6k  -54.3 dB | Δrms  -0.4 dB
+   MIDI 60  classic rms  -15.1 dBFS peak   -6.5  >2k  -19.3 dB >6k  -45.0 dB | analog rms  -15.3 peak   -5.7  >2k  -17.4 dB >6k  -38.2 dB | Δrms  -0.3 dB
+   MIDI 72  classic rms  -15.0 dBFS peak   -5.4  >2k  -15.5 dB >6k  -42.7 dB | analog rms  -16.5 peak   -5.7  >2k   -9.7 dB >6k  -26.1 dB | Δrms  -1.5 dB
+
+2. DRIVE (mixer level into the ladder): 110 Hz sine VCO, filter at 1.2 kHz (no resonance) and at 400 Hz (RESO 55 %)
+   cutoff knob 58 (1114 Hz at C4), RESO 0 %
+     DRIVE   0%:  1 VCO THD   0.07% H3  -63.4 dB rms  -18.9 dBFS  pair(2.2¢) THD   0.04% H3  -67.6 dB rms  -21.1 dBFS
+     DRIVE  25%:  1 VCO THD   0.53% H3  -45.6 dB rms  -10.0 dBFS  pair(2.2¢) THD   0.32% H3  -49.8 dB rms  -12.2 dBFS
+     DRIVE  50%:  1 VCO THD   4.09% H3  -27.8 dB rms   -4.4 dBFS  pair(2.2¢) THD   2.52% H3  -32.0 dB rms   -6.5 dBFS
+     DRIVE  65%:  1 VCO THD  12.83% H3  -18.1 dB rms   -3.3 dBFS  pair(2.2¢) THD   8.42% H3  -21.6 dB rms   -5.1 dBFS
+     DRIVE  80%:  1 VCO THD  24.19% H3  -13.2 dB rms   -2.5 dBFS  pair(2.2¢) THD  20.80% H3  -14.3 dB rms   -3.3 dBFS
+     DRIVE  90%:  1 VCO THD  27.08% H3  -12.4 dB rms   -2.4 dBFS  pair(2.2¢) THD  26.21% H3  -12.7 dB rms   -2.8 dBFS
+     DRIVE 100%:  1 VCO THD  28.03% H3  -12.1 dB rms   -2.5 dBFS  pair(2.2¢) THD  28.14% H3  -12.2 dB rms   -2.6 dBFS
+   cutoff knob 43 (394 Hz at C4), RESO 55 %
+     DRIVE   0%:  1 VCO THD   0.04% H3  -67.4 dB rms  -23.7 dBFS  pair(2.2¢) THD   0.03% H3  -71.7 dB rms  -25.8 dBFS
+     DRIVE  25%:  1 VCO THD   0.33% H3  -49.8 dB rms  -14.8 dBFS  pair(2.2¢) THD   0.20% H3  -53.9 dB rms  -17.0 dBFS
+     DRIVE  50%:  1 VCO THD   2.30% H3  -32.8 dB rms   -8.9 dBFS  pair(2.2¢) THD   1.48% H3  -36.6 dB rms  -11.1 dBFS
+     DRIVE  65%:  1 VCO THD   5.98% H3  -24.5 dB rms   -7.2 dBFS  pair(2.2¢) THD   4.28% H3  -27.4 dB rms   -9.4 dBFS
+     DRIVE  80%:  1 VCO THD  10.94% H3  -19.3 dB rms   -4.2 dBFS  pair(2.2¢) THD   9.01% H3  -21.0 dB rms   -6.2 dBFS
+     DRIVE  90%:  1 VCO THD  15.15% H3  -16.6 dB rms   -1.8 dBFS  pair(2.2¢) THD  12.58% H3  -18.2 dB rms   -3.6 dBFS
+     DRIVE 100%:  1 VCO THD  16.39% H3  -16.0 dB rms   -1.7 dBFS  pair(2.2¢) THD  16.29% H3  -16.1 dB rms   -1.8 dBFS
+
+3. Loudness contours (sine VCO, filter open): ATTACK 20 / DECAY 30 / SUSTAIN 40 / RELEASE 30, gate 0.9 s
+   classic: reaches peak at 102 ms (knob: 105 ms), level at 0.8 s 0.522 (knob 0.40), falls to −60 dB 651 ms after gate off (knob RELEASE 650 ms)
+   analog : reaches peak at 104 ms (knob: 105 ms), level at 0.8 s 0.403 (knob 0.40), falls to −60 dB 584 ms after gate off (knob RELEASE 650 ms)
+   filter contour (ENV −3.3 oct, DECAY 0.5 s): classic travels linearly in octaves and stops at 0.5 s; analog rises over the attack then falls as an RC discharge (fast then slow) — voice_filter_contour.csv
+
+4. Transitions: 24 fast notes (40 ms apart, 30 ms gates) on a 3-voice-deep chord, 16-voice pool (steals)
+   classic: max step 0.426 (peak 3.164), finite: yes
+   analog : max step 0.150 (peak 3.196), finite: yes
+
+5. Extremes (analog): every corner of CUT/RES/DRIVE/DETUNE × MIDI 12…120 × wave, 0.6 s notes
+   192 cases: non-finite 0, worst peak 1.28 (2.2 dBFS), worst DC during the note 0.04070
+   after release: voices active 0, tail peak 0.0e+00 (exact zero expected)
+   NaN injected into a ladder state: block reported reset=yes, next block finite=yes, peak 0.238
+
+6. Movement: one VCO (DETUNE 0) held 28 s — pitch of 0.5 s windows re nominal (cents); two voice slots
+   slot 0: mean +1.05¢ (calibration residue)  σ 0.43¢ over 28 s  mean |Δ| between 0.5 s windows 0.12¢  range 1.41¢
+   slot 1: mean -1.41¢ (calibration residue)  σ 0.22¢ over 28 s  mean |Δ| between 0.5 s windows 0.13¢  range 1.09¢
+   classic voice for comparison: ±2.2¢ random walk re-aimed every 0.4–2 s, re-seeded per note (Voices.swift)

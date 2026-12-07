@@ -1,0 +1,9 @@
+== PITCH SHIFT: spectral purity of a shifted sine (energy within ±6 bins of the expected frequency, n=16384), kind PV4096, various f and intervals
+  -12 st: mean purity 1.0000, worst 1.0000 at f = 1563 Hz
+   -7 st: mean purity 1.0000, worst 1.0000 at f = 1468 Hz
+   -5 st: mean purity 1.0000, worst 1.0000 at f = 1246 Hz
+   -4 st: mean purity 1.0000, worst 1.0000 at f = 1436 Hz
+   +4 st: mean purity 1.0000, worst 1.0000 at f = 1056 Hz
+   +5 st: mean purity 1.0000, worst 1.0000 at f = 1214 Hz
+   +7 st: mean purity 1.0000, worst 1.0000 at f = 676 Hz
+  +12 st: mean purity 1.0000, worst 1.0000 at f = 390 Hz

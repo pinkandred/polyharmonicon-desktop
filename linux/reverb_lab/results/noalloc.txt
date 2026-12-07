@@ -1,0 +1,9 @@
+== Heap allocations inside process() (per-block rate from 200- vs 1000-block runs, parameters changing every block) ==
+HALL v1    2.000 heap allocations per block
+PLATE v1   2.000 heap allocations per block
+SPRING v1  2.000 heap allocations per block
+SHIMMER v1 2.000 heap allocations per block
+HALL       0.000 heap allocations per block
+PLATE      0.000 heap allocations per block
+SPRING     0.000 heap allocations per block
+SHIMMER    0.000 heap allocations per block

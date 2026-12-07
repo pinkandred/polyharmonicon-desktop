@@ -1,0 +1,13 @@
+EXPERIMENT 4 — FUZZ candidates vs the first FUZZ (hard clip + tanh + envelope 'sustain')
+  touch = output level at input −40 / −30 / −20 / −10 dBFS re at −10 (dB; a big spread = the fuzz responds to how hard you play, 0 = a square-wave machine)
+  gate = time for a decaying 220 Hz pluck to fall below −50 dB re its own peak (s) (input 1.9 s); H2 = second harmonic dB re fundamental at −12 dBFS 220 Hz
+   legacy FUZZ v1 (GAIN 50, SUS 50)     touch   -2.1  -0.1  -0.0   gate 1.90 s   H2 -132.1   THD  40.8%   alias@5k  -29.5   chord rough   -8.4   crest  0.9
+   legacy FUZZ v1 (GAIN 50, SUS 0)      touch  -10.7  -2.6  -0.2   gate 1.81 s   H2 -132.1   THD  40.3%   alias@5k  -31.4   chord rough   -8.4   crest  0.9
+   F2 2-stage asym m0.5 bias 0          touch  -14.7  -5.9  -0.8   gate 1.67 s   H2  -17.4   THD  21.0%   alias@5k  -68.7   chord rough   -7.9   crest  2.9
+   F2 m0.25 (harder cutoff)             touch  -12.9  -5.3  -1.1   gate 1.68 s   H2  -12.0   THD  30.0%   alias@5k  -55.8   chord rough   -7.9   crest  3.9
+   F2 m0.5 bias −0.25 (starved bias)    touch  -17.0  -7.9  -1.7   gate 1.59 s   H2  -13.7   THD  26.3%   alias@5k  -68.3   chord rough   -8.3   crest  3.3
+   F2 m0.5 starve 0.8 (supply sag)      touch  -13.1  -5.3  -4.2   gate 1.64 s   H2   -6.6   THD  54.6%   alias@5k  -73.9   chord rough   -8.4   crest  5.5
+   F2 m0.5 bias −0.25 + starve 0.8      touch  -15.3  -8.8  -9.8   gate 1.56 s   H2   -4.1   THD  76.7%   alias@5k  -78.2   chord rough   -7.5   crest  7.0
+   F2 1 stage m0.5                      touch  -10.4  -3.1  -0.3   gate 1.80 s   H2  -26.9   THD  39.8%   alias@5k  -55.2   chord rough   -7.3   crest  2.0
+   F2 drive 18 dB (cleanup region)      touch  -24.2 -14.3  -5.3   gate 1.42 s   H2  -19.3   THD  11.5%   alias@5k  -86.2   chord rough  -12.8   crest  3.5
+   F2 + octave 0.5 (rectified)          touch  -16.9  -7.5  -1.2   gate 1.60 s   H2   -9.6   THD  37.7%   alias@5k  -46.8   chord rough   -7.4   crest  3.8

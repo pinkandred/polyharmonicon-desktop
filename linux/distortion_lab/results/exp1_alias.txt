@@ -1,0 +1,57 @@
+EXPERIMENT 1 — ALIASING STRATEGY (alias = inharmonic energy ≤ 20 kHz re total, dB; 0.5-amplitude sine through the nonlinearity; DRIVE g)
+   strategies: 1× · 2× half-band (79 taps) · 4× (79 + 23 taps) · ADAA1 (first-order antiderivative, no oversampling) · ADAA1 inside 2×
+   (the half-band FIR is linear phase: latency 39 samples at 2×; ADAA1 adds half a sample)
+
+   DRIVE gain 2×:
+     tanh         2011 Hz:  1×   -86.3   2×   -86.3   4×   -86.3   ADAA1   -86.3   ADAA1+2×   -86.3
+     tanh         5011 Hz:  1×   -66.5   2×   -86.3   4×   -86.3   ADAA1   -78.8   ADAA1+2×   -86.3
+     tanh         8009 Hz:  1×   -45.1   2×   -89.3   4×   -89.3   ADAA1   -75.8   ADAA1+2×   -89.3
+     tanh        12011 Hz:  1×   -23.5   2×   -66.5   4×   -89.8   ADAA1   -51.7   ADAA1+2×   -89.3
+     hard clip    2011 Hz:  1×   -86.3   2×   -86.3   4×   -86.3   ADAA1   -86.3   ADAA1+2×   -86.3
+     hard clip    5011 Hz:  1×   -86.3   2×   -86.3   4×   -86.3   ADAA1   -86.3   ADAA1+2×   -86.3
+     hard clip    8009 Hz:  1×   -89.3   2×   -89.3   4×   -89.3   ADAA1   -89.3   ADAA1+2×   -89.3
+     hard clip   12011 Hz:  1×   -89.8   2×   -89.8   4×   -89.8   ADAA1   -89.8   ADAA1+2×   -89.8
+     asym         2011 Hz:  1×   -25.2   2×   -25.2   4×   -25.2   ADAA1   -25.1   ADAA1+2×   -25.2
+     asym         5011 Hz:  1×   -25.0   2×   -25.2   4×   -25.2   ADAA1   -24.5   ADAA1+2×   -25.0
+     asym         8009 Hz:  1×   -24.3   2×   -25.2   4×   -25.2   ADAA1   -23.5   ADAA1+2×   -24.7
+     asym        12011 Hz:  1×   -23.1   2×   -25.2   4×   -25.2   ADAA1   -21.7   ADAA1+2×   -24.2
+     fold         2011 Hz:  1×   -86.3   2×   -86.3   4×   -86.3   ADAA1   -86.3   ADAA1+2×   -86.3
+     fold         5011 Hz:  1×   -86.3   2×   -86.3   4×   -86.3   ADAA1   -86.3   ADAA1+2×   -86.3
+     fold         8009 Hz:  1×   -64.9   2×   -89.3   4×   -89.3   ADAA1   -89.3   ADAA1+2×   -89.3
+     fold        12011 Hz:  1×   -27.0   2×   -89.7   4×   -89.8   ADAA1   -73.1   ADAA1+2×   -89.8
+
+   DRIVE gain 8×:
+     tanh         2011 Hz:  1×   -51.7   2×   -86.5   4×   -86.5   ADAA1   -59.2   ADAA1+2×   -86.5
+     tanh         5011 Hz:  1×   -25.0   2×   -58.3   4×   -86.4   ADAA1   -36.9   ADAA1+2×   -78.2
+     tanh         8009 Hz:  1×   -18.0   2×   -38.2   4×   -77.9   ADAA1   -35.7   ADAA1+2×   -62.0
+     tanh        12011 Hz:  1×   -10.8   2×   -24.9   4×   -51.6   ADAA1   -24.8   ADAA1+2×   -45.1
+     hard clip    2011 Hz:  1×   -33.4   2×   -47.7   4×   -60.8   ADAA1   -43.3   ADAA1+2×   -66.0
+     hard clip    5011 Hz:  1×   -21.1   2×   -34.9   4×   -51.0   ADAA1   -33.0   ADAA1+2×   -55.2
+     hard clip    8009 Hz:  1×   -15.3   2×   -37.5   4×   -48.5   ADAA1   -32.0   ADAA1+2×   -75.9
+     hard clip   12011 Hz:  1×    -9.5   2×   -20.9   4×   -35.4   ADAA1   -22.2   ADAA1+2×   -40.6
+     asym         2011 Hz:  1×   -36.6   2×   -53.1   4×   -60.8   ADAA1   -44.7   ADAA1+2×   -62.2
+     asym         5011 Hz:  1×   -26.5   2×   -38.2   4×   -53.3   ADAA1   -38.0   ADAA1+2×   -54.8
+     asym         8009 Hz:  1×   -18.3   2×   -38.7   4×   -49.9   ADAA1   -36.0   ADAA1+2×   -56.2
+     asym        12011 Hz:  1×   -10.8   2×   -26.8   4×   -40.5   ADAA1   -25.0   ADAA1+2×   -49.9
+     fold         2011 Hz:  1×   -89.4   2×   -89.4   4×   -89.4   ADAA1   -89.4   ADAA1+2×   -89.4
+     fold         5011 Hz:  1×   -29.1   2×   -89.1   4×   -89.1   ADAA1   -41.1   ADAA1+2×   -89.2
+     fold         8009 Hz:  1×    -1.0   2×   -65.1   4×   -84.8   ADAA1   -24.4   ADAA1+2×   -83.8
+     fold        12011 Hz:  1×    -0.1   2×   -13.0   4×   -82.3   ADAA1   -13.5   ADAA1+2×   -35.8
+
+   DRIVE gain 30×:
+     tanh         2011 Hz:  1×   -23.1   2×   -45.1   4×   -84.6   ADAA1   -32.4   ADAA1+2×   -61.4
+     tanh         5011 Hz:  1×   -14.7   2×   -25.5   4×   -42.1   ADAA1   -27.3   ADAA1+2×   -45.2
+     tanh         8009 Hz:  1×   -12.1   2×   -20.3   4×   -32.2   ADAA1   -28.1   ADAA1+2×   -42.3
+     tanh        12011 Hz:  1×    -8.1   2×   -15.3   4×   -24.6   ADAA1   -20.1   ADAA1+2×   -33.8
+     hard clip    2011 Hz:  1×   -20.5   2×   -42.3   4×   -54.8   ADAA1   -30.3   ADAA1+2×   -58.1
+     hard clip    5011 Hz:  1×   -13.8   2×   -22.7   4×   -37.6   ADAA1   -26.6   ADAA1+2×   -42.4
+     hard clip    8009 Hz:  1×   -11.6   2×   -18.9   4×   -28.6   ADAA1   -27.7   ADAA1+2×   -40.9
+     hard clip   12011 Hz:  1×    -7.8   2×   -14.5   4×   -22.5   ADAA1   -19.8   ADAA1+2×   -33.1
+     asym         2011 Hz:  1×   -23.2   2×   -45.0   4×   -57.5   ADAA1   -32.3   ADAA1+2×   -64.1
+     asym         5011 Hz:  1×   -14.7   2×   -25.6   4×   -49.0   ADAA1   -27.2   ADAA1+2×   -45.4
+     asym         8009 Hz:  1×   -12.1   2×   -20.3   4×   -32.7   ADAA1   -28.1   ADAA1+2×   -42.1
+     asym        12011 Hz:  1×    -8.0   2×   -15.2   4×   -24.6   ADAA1   -20.1   ADAA1+2×   -33.7
+     fold         2011 Hz:  1×    -0.8   2×   -21.4   4×   -34.9   ADAA1    -2.9   ADAA1+2×   -37.9
+     fold         5011 Hz:  1×    -0.3   2×    -1.2   4×   -16.9   ADAA1    -3.3   ADAA1+2×   -15.8
+     fold         8009 Hz:  1×    -0.1   2×    -0.1   4×    -8.2   ADAA1    -4.1   ADAA1+2×    -5.8
+     fold        12011 Hz:  1×    -0.1   2×    -0.1   4×    -0.1   ADAA1    -3.6   ADAA1+2×    -5.7

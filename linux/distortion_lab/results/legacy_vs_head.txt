@@ -1,0 +1,5 @@
+softsat  7f51d5a5c0add5db  3 lines  BYTE-IDENTICAL to HEAD
+shaper  b4fdfa1e70124b01  143 lines  BYTE-IDENTICAL to HEAD
+crush  2d2f3557b21f1dbf  57 lines  BYTE-IDENTICAL to HEAD
+FXParam  28 HEAD cases are an unchanged prefix of today's 56  OK
+LEGACY: ALL IDENTICAL

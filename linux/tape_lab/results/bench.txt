@@ -1,0 +1,5 @@
+prepare(): 0.65 ms (control thread)
+15 ips: 60 s of stereo audio in 0.694 s → 86× realtime, 1.16 % of one core, 241.1 ns per stereo frame, worst 256-frame block 95.0 µs (budget 5333 µs)
+prepare(): 0.65 ms (control thread)
+30 ips: 60 s of stereo audio in 0.693 s → 87× realtime, 1.16 % of one core, 240.7 ns per stereo frame, worst 256-frame block 81.8 µs (budget 5333 µs)
+previous SR-1: 0.27 % of one core

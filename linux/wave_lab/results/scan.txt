@@ -1,0 +1,265 @@
+SCAN TRAJECTORY — harmonic content of the cycle at 241 scan positions, summarised at 220 Hz
+lufs PP = K-weighted loudness swing across the whole scan (dB) · kink = sharpest bend of log2 centroid · back = total backward centroid motion (oct)
+flux CV = unevenness of spectral speed (0 = constant-speed morph) · peak = max |x| over the scan
+
+SYNTHETIC TABLES
+table candidate lufsPP kink back fluxCV peak
+sine>saw OLD linear    2.52  0.000  0.000   1.11   1.00
+sine>saw NEW linear (no align, no flat)    2.52  0.000  0.000   1.11   1.00
+sine>saw NEW +align    2.52  0.000  0.000   1.11   1.00
+sine>saw NEW +flat loudness    0.19  0.000  0.000   0.89   0.56
+sine>saw NEW align+flat (chosen)    0.19  0.000  0.000   0.89   0.56
+sine>saw NEW align+flat, sharp .3    0.79  0.023  0.000   2.09   0.59
+sine>saw NEW power-morph (dense 8)    0.19  0.009  0.000   1.83   0.56
+sine>saw log-magnitude morph    0.61  0.000  0.000   0.46   0.64
+sine>square OLD linear    1.94  0.000  0.000   1.40   1.00
+sine>square NEW linear (no align, no flat)    1.94  0.000  0.000   1.40   1.00
+sine>square NEW +align    1.94  0.000  0.000   1.40   1.00
+sine>square NEW +flat loudness    0.13  0.000  0.000   0.93   0.42
+sine>square NEW align+flat (chosen)    0.13  0.000  0.000   0.93   0.42
+sine>square NEW align+flat, sharp .3    0.44  0.021  0.000   2.15   0.44
+sine>square NEW power-morph (dense 8)    0.13  0.006  0.000   1.88   0.42
+sine>square log-magnitude morph    0.40  0.000  0.000   0.46   0.46
+fund>harmonics(4) OLD linear    2.57  0.012  0.000   1.47   1.00
+fund>harmonics(4) NEW linear (no align, no flat)    2.57  0.012  0.000   1.47   1.00
+fund>harmonics(4) NEW +align    2.57  0.012  0.000   1.47   1.00
+fund>harmonics(4) NEW +flat loudness    0.22  0.010  0.000   1.20   0.55
+fund>harmonics(4) NEW align+flat (chosen)    0.22  0.010  0.000   1.20   0.55
+fund>harmonics(4) NEW align+flat, sharp .3    0.59  0.033  0.000   2.52   0.56
+fund>harmonics(4) NEW power-morph (dense 8)    0.22  0.008  0.000   2.24   0.55
+fund>harmonics(4) log-magnitude morph    0.58  0.044  0.000   0.59   0.64
+odd>even OLD linear    5.24  0.000  0.000   1.38   1.00
+odd>even NEW linear (no align, no flat)    5.24  0.000  0.000   1.38   1.00
+odd>even NEW +align    5.24  0.000  0.000   1.38   1.00
+odd>even NEW +flat loudness    0.20  0.000  0.000   0.92   0.60
+odd>even NEW align+flat (chosen)    0.20  0.000  0.000   0.92   0.60
+odd>even NEW align+flat, sharp .3    2.83  0.001  0.000   2.21   0.68
+odd>even NEW power-morph (dense 8)    0.20  0.005  0.000   1.83   0.60
+odd>even log-magnitude morph    1.40  0.001  1.081   0.42   5.06
+harmonic>sparse-high OLD linear    1.93  0.000  0.000   1.43   1.00
+harmonic>sparse-high NEW linear (no align, no flat)    1.93  0.000  0.000   1.43   1.00
+harmonic>sparse-high NEW +align    1.93  0.000  0.000   1.43   1.00
+harmonic>sparse-high NEW +flat loudness    0.13  0.000  0.000   1.15   0.56
+harmonic>sparse-high NEW align+flat (chosen)    0.13  0.000  0.000   1.15   0.56
+harmonic>sparse-high NEW align+flat, sharp .3    1.02  0.019  0.000   2.43   0.61
+harmonic>sparse-high NEW power-morph (dense 8)    0.13  0.002  0.000   2.10   0.60
+harmonic>sparse-high log-magnitude morph    1.48  0.000  0.392   0.38   0.62
+formant-sweep OLD linear    3.67  0.034  0.735   1.32   1.00
+formant-sweep NEW linear (no align, no flat)    3.67  0.034  0.735   1.32   1.00
+formant-sweep NEW +align    3.67  0.034  0.735   1.32   1.00
+formant-sweep NEW +flat loudness    0.73  0.034  0.735   1.04   0.64
+formant-sweep NEW align+flat (chosen)    0.73  0.034  0.735   1.04   0.64
+formant-sweep NEW align+flat, sharp .3    2.31  0.065  0.733   2.29   0.72
+formant-sweep NEW power-morph (dense 8)    0.73  0.019  0.037   1.94   0.70
+formant-sweep log-magnitude morph    2.21  0.197  5.144   0.21   0.81
+phase:time-shift OLD linear    2.76  0.000  0.163   0.44   1.00
+phase:time-shift NEW linear (no align, no flat)    2.76  0.000  0.163   0.44   1.00
+phase:time-shift NEW +align    0.00  0.000  0.000   0.09   1.00
+phase:time-shift NEW +flat loudness    0.01  0.000  0.163   0.62   0.61
+phase:time-shift NEW align+flat (chosen)    0.00  0.000  0.000   3.52   0.55
+phase:time-shift NEW align+flat, sharp .3    0.00  0.000  0.000   4.23   0.55
+phase:time-shift NEW power-morph (dense 8)    0.00  0.000  0.000   3.39   0.55
+phase:time-shift log-magnitude morph    0.00  0.000  0.000   0.27   0.61
+phase:random OLD linear    2.12  0.000  0.284   0.32   1.00
+phase:random NEW linear (no align, no flat)    2.12  0.000  0.284   0.32   1.00
+phase:random NEW +align    1.68  0.000  0.355   0.45   1.00
+phase:random NEW +flat loudness    0.07  0.000  0.284   0.43   0.65
+phase:random NEW align+flat (chosen)    0.08  0.000  0.355   0.52   0.64
+phase:random NEW align+flat, sharp .3    0.84  0.015  0.355   1.53   0.71
+phase:random NEW power-morph (dense 8)    0.00  0.002  0.055   0.57   0.67
+phase:random log-magnitude morph    0.00  0.000  0.000   0.25   0.76
+phase:inverted OLD linear  294.29 35.030 17.515   1.65   1.00
+phase:inverted NEW linear (no align, no flat)  294.29 23.600 11.800   1.65   1.00
+phase:inverted NEW +align    1.38  0.000  0.353   1.53   1.00
+phase:inverted NEW +flat loudness  289.16 27.600 13.800   2.15   0.55
+phase:inverted NEW align+flat (chosen)    0.06  0.000  0.353   1.37   0.55
+phase:inverted NEW align+flat, sharp .3    1.29  0.013  0.353   2.57   0.64
+phase:inverted NEW power-morph (dense 8)    0.00  0.002  0.073   0.57   0.64
+phase:inverted log-magnitude morph    0.00  0.000  0.000   0.23   0.72
+discontinuous OLD linear    0.87  0.001  0.134   0.65   1.00
+discontinuous NEW linear (no align, no flat)    0.87  0.001  0.134   0.65   1.00
+discontinuous NEW +align    0.87  0.001  0.134   0.65   1.00
+discontinuous NEW +flat loudness    0.04  0.001  0.134   0.67   1.07
+discontinuous NEW align+flat (chosen)    0.04  0.001  0.134   0.67   1.07
+discontinuous NEW align+flat, sharp .3    0.51  0.003  0.134   1.77   1.09
+discontinuous NEW power-morph (dense 8)    0.04  0.001  0.129   1.29   1.08
+discontinuous log-magnitude morph    0.38  0.001  0.148   0.06   1.64
+
+FACTORY TABLES
+table candidate lufsPP kink back fluxCV peak
+1 Classic Sine OLD linear    1.28  0.000  0.000   2.01   1.00
+1 Classic Sine NEW linear (no align, no flat)    1.28  0.000  0.000   2.01   1.00
+1 Classic Sine NEW +align    1.28  0.000  0.000   2.01   1.00
+1 Classic Sine NEW +flat loudness    0.02  0.000  0.000   1.40   0.42
+1 Classic Sine NEW align+flat (chosen)    0.02  0.000  0.000   1.40   0.42
+1 Classic Sine NEW align+flat, sharp .3    0.06  0.003  0.000   2.94   0.43
+1 Classic Sine NEW power-morph (dense 8)    0.02  0.001  0.000   2.63   0.42
+1 Classic Sine log-magnitude morph    0.02  0.000  0.000   0.45   0.54
+2 Bright Saw OLD linear    2.03  0.005  0.821   0.70   1.00
+2 Bright Saw NEW linear (no align, no flat)    2.03  0.005  0.821   0.70   1.00
+2 Bright Saw NEW +align    2.03  0.005  0.821   0.70   1.00
+2 Bright Saw NEW +flat loudness    0.07  0.007  0.821   0.68   0.56
+2 Bright Saw NEW align+flat (chosen)    0.07  0.007  0.821   0.68   0.56
+2 Bright Saw NEW align+flat, sharp .3    0.14  0.028  0.821   1.94   0.56
+2 Bright Saw NEW power-morph (dense 8)    0.07  0.009  0.821   1.28   0.56
+2 Bright Saw log-magnitude morph    0.40  0.005  0.842   0.48   0.64
+3 Hollow Square OLD linear    5.32  0.002  0.035   1.10   1.00
+3 Hollow Square NEW linear (no align, no flat)    5.32  0.002  0.035   1.10   1.00
+3 Hollow Square NEW +align    5.32  0.002  0.035   1.10   1.00
+3 Hollow Square NEW +flat loudness    0.22  0.000  0.035   0.80   0.60
+3 Hollow Square NEW align+flat (chosen)    0.22  0.000  0.035   0.80   0.60
+3 Hollow Square NEW align+flat, sharp .3    0.63  0.020  0.035   1.97   0.62
+3 Hollow Square NEW power-morph (dense 8)    0.22  0.004  0.002   1.55   0.60
+3 Hollow Square log-magnitude morph    0.60  0.006  0.138   0.40   0.74
+4 Vocal OLD linear    1.77  0.004  0.000   0.99   1.00
+4 Vocal NEW linear (no align, no flat)    1.77  0.004  0.000   0.99   1.00
+4 Vocal NEW +align    1.77  0.004  0.000   0.99   1.00
+4 Vocal NEW +flat loudness    0.29  0.004  0.000   0.91   0.88
+4 Vocal NEW align+flat (chosen)    0.29  0.004  0.000   0.91   0.88
+4 Vocal NEW align+flat, sharp .3    1.27  0.019  0.000   2.07   0.92
+4 Vocal NEW power-morph (dense 8)    0.24  0.004  0.000   1.70   0.89
+4 Vocal log-magnitude morph    2.24  0.013  0.000   0.21   1.28
+5 Pluck OLD linear    2.31  0.007  1.359   1.30   1.00
+5 Pluck NEW linear (no align, no flat)    2.31  0.007  1.359   1.30   1.00
+5 Pluck NEW +align    2.31  0.007  1.359   1.30   1.00
+5 Pluck NEW +flat loudness    0.19  0.006  1.359   1.05   0.56
+5 Pluck NEW align+flat (chosen)    0.19  0.006  1.359   1.05   0.56
+5 Pluck NEW align+flat, sharp .3    0.43  0.033  1.359   2.34   0.57
+5 Pluck NEW power-morph (dense 8)    0.19  0.008  1.359   2.04   0.56
+5 Pluck log-magnitude morph    0.58  0.018  1.382   0.71   0.64
+6 Pad OLD linear    3.06  0.005  0.066   1.76   1.00
+6 Pad NEW linear (no align, no flat)    3.06  0.005  0.066   1.76   1.00
+6 Pad NEW +align    3.06  0.005  0.066   1.76   1.00
+6 Pad NEW +flat loudness    0.16  0.007  0.066   1.49   0.60
+6 Pad NEW align+flat (chosen)    0.16  0.007  0.066   1.49   0.60
+6 Pad NEW align+flat, sharp .3    0.52  0.016  0.066   2.92   0.63
+6 Pad NEW power-morph (dense 8)    0.16  0.004  0.005   2.55   0.60
+6 Pad log-magnitude morph    0.20  0.020  0.317   0.31   0.67
+7 Buzzy OLD linear    0.53  0.000  0.000   1.02   1.00
+7 Buzzy NEW linear (no align, no flat)    0.53  0.000  0.000   1.02   1.00
+7 Buzzy NEW +align    0.53  0.000  0.000   1.02   1.00
+7 Buzzy NEW +flat loudness    0.04  0.000  0.000   1.18   1.36
+7 Buzzy NEW align+flat (chosen)    0.04  0.000  0.000   1.18   1.36
+7 Buzzy NEW align+flat, sharp .3    0.26  0.006  0.000   2.49   1.39
+7 Buzzy NEW power-morph (dense 8)    0.04  0.001  0.000   2.22   1.36
+7 Buzzy log-magnitude morph    0.17  0.000  0.000   0.66   2.12
+8 Wavy OLD linear    0.57  0.000  0.029   1.63   1.00
+8 Wavy NEW linear (no align, no flat)    0.57  0.000  0.029   1.63   1.00
+8 Wavy NEW +align    0.57  0.000  0.029   1.63   1.00
+8 Wavy NEW +flat loudness    0.02  0.000  0.029   1.27   0.55
+8 Wavy NEW align+flat (chosen)    0.02  0.000  0.029   1.27   0.55
+8 Wavy NEW align+flat, sharp .3    0.40  0.004  0.029   2.54   0.55
+8 Wavy NEW power-morph (dense 8)    0.01  0.001  0.001   2.20   0.59
+8 Wavy log-magnitude morph    0.21  0.000  0.108   0.19   0.69
+9 PWM OLD linear    7.27  0.005  0.035   1.15   1.00
+9 PWM NEW linear (no align, no flat)    7.27  0.005  0.035   1.15   1.00
+9 PWM NEW +align    7.27  0.005  0.035   1.15   1.00
+9 PWM NEW +flat loudness    0.43  0.001  0.035   0.83   0.73
+9 PWM NEW align+flat (chosen)    0.43  0.001  0.035   0.83   0.73
+9 PWM NEW align+flat, sharp .3    0.84  0.037  0.035   1.97   0.76
+9 PWM NEW power-morph (dense 8)    0.43  0.004  0.002   1.54   0.73
+9 PWM log-magnitude morph    1.45  0.011  0.138   0.44   0.97
+10 Organ OLD linear    2.72  0.011  0.809   1.66   1.00
+10 Organ NEW linear (no align, no flat)    2.72  0.011  0.809   1.66   1.00
+10 Organ NEW +align    2.72  0.011  0.809   1.66   1.00
+10 Organ NEW +flat loudness    0.25  0.009  0.809   1.32   0.57
+10 Organ NEW align+flat (chosen)    0.25  0.009  0.809   1.32   0.57
+10 Organ NEW align+flat, sharp .3    0.89  0.026  0.809   2.52   0.58
+10 Organ NEW power-morph (dense 8)    0.25  0.007  0.809   2.22   0.57
+10 Organ log-magnitude morph    0.37  0.018  0.840   0.63   0.64
+11 Glass OLD linear    3.92  0.023  1.521   1.47   1.00
+11 Glass NEW linear (no align, no flat)    3.92  0.023  1.521   1.47   1.00
+11 Glass NEW +align    3.92  0.023  1.521   1.47   1.00
+11 Glass NEW +flat loudness    0.30  0.022  1.521   1.25   0.68
+11 Glass NEW align+flat (chosen)    0.30  0.022  1.521   1.25   0.68
+11 Glass NEW align+flat, sharp .3    1.17  0.042  1.521   2.51   0.77
+11 Glass NEW power-morph (dense 8)    0.28  0.012  1.153   2.10   0.68
+11 Glass log-magnitude morph    0.86  0.117  2.983   0.22   0.81
+12 Growl OLD linear    3.88  0.011  0.009   0.52   1.00
+12 Growl NEW linear (no align, no flat)    3.88  0.011  0.009   0.52   1.00
+12 Growl NEW +align    3.88  0.011  0.009   0.52   1.00
+12 Growl NEW +flat loudness    0.86  0.010  0.009   0.54   0.81
+12 Growl NEW align+flat (chosen)    0.86  0.010  0.009   0.54   0.81
+12 Growl NEW align+flat, sharp .3    2.28  0.039  0.009   1.26   0.86
+12 Growl NEW power-morph (dense 8)    0.86  0.007  0.000   1.00   0.82
+12 Growl log-magnitude morph    3.12  0.019  0.200   0.34   1.09
+13 Sync OLD linear    3.78  0.009  0.010   0.72   1.00
+13 Sync NEW linear (no align, no flat)    3.78  0.009  0.010   0.72   1.00
+13 Sync NEW +align    3.78  0.009  0.010   0.72   1.00
+13 Sync NEW +flat loudness    1.31  0.008  0.010   0.69   0.82
+13 Sync NEW align+flat (chosen)    1.31  0.008  0.010   0.69   0.82
+13 Sync NEW align+flat, sharp .3    3.45  0.030  0.010   1.34   0.89
+13 Sync NEW power-morph (dense 8)    1.31  0.015  0.000   1.41   0.81
+13 Sync log-magnitude morph    3.67  0.019  0.677   0.32   1.15
+14 Warm Sub OLD linear    0.32  0.000  0.108   1.14   1.00
+14 Warm Sub NEW linear (no align, no flat)    0.32  0.000  0.108   1.14   1.00
+14 Warm Sub NEW +align    0.32  0.000  0.108   1.14   1.00
+14 Warm Sub NEW +flat loudness    0.01  0.000  0.108   0.79   0.44
+14 Warm Sub NEW align+flat (chosen)    0.01  0.000  0.108   0.79   0.44
+14 Warm Sub NEW align+flat, sharp .3    0.04  0.002  0.108   2.05   0.44
+14 Warm Sub NEW power-morph (dense 8)    0.01  0.000  0.108   1.66   0.44
+14 Warm Sub log-magnitude morph    0.02  0.000  0.108   0.32   0.47
+15 Metal OLD linear    2.17  0.000  0.557   1.64   1.00
+15 Metal NEW linear (no align, no flat)    2.17  0.000  0.557   1.64   1.00
+15 Metal NEW +align    2.17  0.000  0.557   1.64   1.00
+15 Metal NEW +flat loudness    0.13  0.000  0.557   1.35   0.70
+15 Metal NEW align+flat (chosen)    0.13  0.000  0.557   1.35   0.70
+15 Metal NEW align+flat, sharp .3    1.55  0.017  0.557   2.68   0.83
+15 Metal NEW power-morph (dense 8)    0.01  0.003  0.210   2.31   0.70
+15 Metal log-magnitude morph    1.53  0.001  2.213   0.25   0.89
+16 Air OLD linear    0.98  0.016  0.894   0.92   1.00
+16 Air NEW linear (no align, no flat)    0.98  0.016  0.894   0.92   1.00
+16 Air NEW +align    0.98  0.016  0.894   0.92   1.00
+16 Air NEW +flat loudness    0.29  0.016  0.894   0.80   0.71
+16 Air NEW align+flat (chosen)    0.29  0.016  0.894   0.80   0.71
+16 Air NEW align+flat, sharp .3    0.78  0.033  0.894   1.99   0.75
+16 Air NEW power-morph (dense 8)    0.29  0.007  0.584   1.58   0.72
+16 Air log-magnitude morph    0.67  0.059  1.659   0.20   0.82
+
+MEANS
+set candidate lufsPP kink back fluxCV peak
+SYNTHETIC OLD linear   31.79  3.508  1.883   1.12   1.00
+SYNTHETIC NEW linear (no align, no flat)   31.79  2.365  1.312   1.12   1.00
+SYNTHETIC NEW +align    2.18  0.005  0.158   1.08   1.00
+SYNTHETIC NEW +flat loudness   29.09  2.764  1.512   1.00   0.62
+SYNTHETIC NEW align+flat (chosen)    0.18  0.004  0.158   1.22   0.61
+SYNTHETIC NEW align+flat, sharp .3    1.06  0.019  0.158   2.38   0.66
+SYNTHETIC NEW power-morph (dense 8)    0.16  0.006  0.029   1.76   0.64
+SYNTHETIC log-magnitude morph    0.71  0.024  0.677   0.33   1.20
+FACTORY T OLD linear    2.62  0.006  0.391   1.23   1.00
+FACTORY T NEW linear (no align, no flat)    2.62  0.006  0.391   1.23   1.00
+FACTORY T NEW +align    2.62  0.006  0.391   1.23   1.00
+FACTORY T NEW +flat loudness    0.29  0.006  0.391   1.02   0.69
+FACTORY T NEW align+flat (chosen)    0.29  0.006  0.391   1.02   0.69
+FACTORY T NEW align+flat, sharp .3    0.92  0.022  0.391   2.22   0.72
+FACTORY T NEW power-morph (dense 8)    0.27  0.005  0.316   1.87   0.69
+FACTORY T log-magnitude morph    1.01  0.019  0.725   0.38   0.88
+
+PHASE — identical magnitude spectra, different phase relationship (saw, 20 harmonics). Blend midpoint vs the end frames.
+RMS dip = level of the 50 % blend re frame 0 (dB); peak = max|x| of the 50 % blend (frame peaks are 1.0)
+table candidate RMS dip peak
+phase:time-shift OLD    -2.70    0.761
+phase:time-shift NEW plain    -2.70    0.761
+phase:time-shift NEW +align    -0.00    1.000
+phase:time-shift NEW align+flat (chosen)    +0.00    0.551
+phase:time-shift log-magnitude    -0.00    0.611
+phase:random OLD    -1.84    0.834
+phase:random NEW plain    -1.84    0.834
+phase:random NEW +align    -1.33    0.761
+phase:random NEW align+flat (chosen)    +0.25    0.519
+phase:random log-magnitude    -0.00    0.647
+phase:inverted OLD  -240.00    0.000
+phase:inverted NEW plain  -240.00    0.000
+phase:inverted NEW +align    -1.21    0.522
+phase:inverted NEW align+flat (chosen)    +0.23    0.339
+phase:inverted log-magnitude    -0.00    0.652
+
+LOUDNESS OVER A SCAN vs PITCH — K-weighted swing (max−min over the scan, dB), all 28 factory tables, mean / worst
+candidate 110 Hz mean/worst 440 Hz 1760 Hz
+OLD peak-normalised   3.43 /  7.58   2.99 /  6.63   5.22 / 18.53
+NEW RMS   1.06 /  3.42   1.42 /  3.95   2.19 / 18.06
+NEW K-weighted @220   0.52 /  1.58   0.61 /  1.93   2.99 / 19.48
+NEW K-weighted @330   0.75 /  2.03   0.27 /  0.69   3.03 / 19.18
+NEW K-weighted @440   0.90 /  2.53   0.00 /  0.00   3.03 / 18.94
+NEW K-weighted @880   1.49 /  6.91   0.97 /  4.76   2.60 / 14.50
+NEW K@440 + power morph   0.89 /  2.53   0.00 /  0.00   3.00 / 18.85

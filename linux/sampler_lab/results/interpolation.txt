@@ -1,0 +1,89 @@
+== INTERPOLATION EXPERIMENT: sine source (96 k samples), read at ratio r (source samples per output sample); output 48 kHz
+   in-band: tone whose OUTPUT lands at 0.30 · fs (14.4 kHz; lower when the source Nyquist limits it): level vs ideal and strongest spurious component (dB re the tone)
+   edge:    tone whose OUTPUT lands at 0.45 · fs (21.6 kHz; lower when the source Nyquist limits it): level vs ideal (passband flatness)
+   alias:   tone whose OUTPUT would land at 0.62 · fs (beyond Nyquist): energy that appears anyway (dB re a full-scale tone) — must be ≪ −80 dB
+   ratios 0.5 / 0.75 / 1.0 / 1.2599 (+4 st) / 1.5 / 2 / 3 / 4 — 'fractional' ratios exercise every interpolation phase
+
+  linear (old)
+    r 0.5000: in-band level -5.02 dB, spurious -10.8 dB | edge level -6.78 dB | beyond-Nyquist alias n/a (source tone beyond source Nyquist)
+    r 0.7500: in-band level -4.99 dB, spurious -10.8 dB | edge level -6.73 dB | beyond-Nyquist alias n/a (source tone beyond source Nyquist)
+    r 1.0000: in-band level -4.09 dB, spurious -95.7 dB | edge level -10.44 dB | beyond-Nyquist alias n/a (source tone beyond source Nyquist)
+    r 1.2599: in-band level -1.65 dB, spurious -24.0 dB | edge level -3.81 dB | beyond-Nyquist alias n/a (source tone beyond source Nyquist)
+    r 1.5000: in-band level -1.20 dB, spurious -27.9 dB | edge level -2.75 dB | beyond-Nyquist alias -4.5 dB
+    r 2.0000: in-band level -0.93 dB, spurious -95.7 dB | edge level -2.17 dB | beyond-Nyquist alias -4.4 dB
+    r 3.0000: in-band level -0.40 dB, spurious -95.7 dB | edge level -0.93 dB | beyond-Nyquist alias -1.8 dB
+    r 4.0000: in-band level -0.23 dB, spurious -95.7 dB | edge level -0.51 dB | beyond-Nyquist alias -1.0 dB
+    cost at r 1.00: 2.4 ns/sample (mono; a mip level is built once per sample, not per note)
+    cost at r 1.26: 2.4 ns/sample (mono; a mip level is built once per sample, not per note)
+    cost at r 2.00: 2.4 ns/sample (mono; a mip level is built once per sample, not per note)
+    cost at r 3.00: 2.4 ns/sample (mono; a mip level is built once per sample, not per note)
+
+  Hermite 4-pt
+    r 0.5000: in-band level -2.91 dB, spurious -11.9 dB | edge level -4.66 dB | beyond-Nyquist alias n/a (source tone beyond source Nyquist)
+    r 0.7500: in-band level -2.90 dB, spurious -11.9 dB | edge level -4.66 dB | beyond-Nyquist alias n/a (source tone beyond source Nyquist)
+    r 1.0000: in-band level -1.78 dB, spurious -95.7 dB | edge level -7.18 dB | beyond-Nyquist alias n/a (source tone beyond source Nyquist)
+    r 1.2599: in-band level -0.46 dB, spurious -28.9 dB | edge level -1.96 dB | beyond-Nyquist alias n/a (source tone beyond source Nyquist)
+    r 1.5000: in-band level -0.24 dB, spurious -33.6 dB | edge level -1.06 dB | beyond-Nyquist alias -2.5 dB
+    r 2.0000: in-band level -0.13 dB, spurious -95.7 dB | edge level -0.61 dB | beyond-Nyquist alias -2.0 dB
+    r 3.0000: in-band level -0.03 dB, spurious -95.7 dB | edge level -0.13 dB | beyond-Nyquist alias -0.4 dB
+    r 4.0000: in-band level -0.01 dB, spurious -95.7 dB | edge level -0.04 dB | beyond-Nyquist alias -0.1 dB
+    cost at r 1.00: 3.2 ns/sample (mono; a mip level is built once per sample, not per note)
+    cost at r 1.26: 2.8 ns/sample (mono; a mip level is built once per sample, not per note)
+    cost at r 2.00: 2.7 ns/sample (mono; a mip level is built once per sample, not per note)
+    cost at r 3.00: 2.7 ns/sample (mono; a mip level is built once per sample, not per note)
+
+  Lagrange 6-pt
+    r 0.5000: in-band level -2.74 dB, spurious -15.7 dB | edge level -5.04 dB | beyond-Nyquist alias n/a (source tone beyond source Nyquist)
+    r 0.7500: in-band level -2.73 dB, spurious -15.6 dB | edge level -5.02 dB | beyond-Nyquist alias n/a (source tone beyond source Nyquist)
+    r 1.0000: in-band level -1.04 dB, spurious -95.7 dB | edge level -7.55 dB | beyond-Nyquist alias n/a (source tone beyond source Nyquist)
+    r 1.2599: in-band level -0.21 dB, spurious -41.5 dB | edge level -1.60 dB | beyond-Nyquist alias n/a (source tone beyond source Nyquist)
+    r 1.5000: in-band level -0.08 dB, spurious -50.3 dB | edge level -0.71 dB | beyond-Nyquist alias -2.8 dB
+    r 2.0000: in-band level -0.02 dB, spurious -95.7 dB | edge level -0.23 dB | beyond-Nyquist alias -1.2 dB
+    r 3.0000: in-band level -0.00 dB, spurious -95.7 dB | edge level -0.02 dB | beyond-Nyquist alias -0.1 dB
+    r 4.0000: in-band level -0.00 dB, spurious -95.7 dB | edge level -0.00 dB | beyond-Nyquist alias -0.0 dB
+    cost at r 1.00: 7.1 ns/sample (mono; a mip level is built once per sample, not per note)
+    cost at r 1.26: 7.1 ns/sample (mono; a mip level is built once per sample, not per note)
+    cost at r 2.00: 7.1 ns/sample (mono; a mip level is built once per sample, not per note)
+    cost at r 3.00: 7.1 ns/sample (mono; a mip level is built once per sample, not per note)
+
+  windowed sinc 16 tap, cutoff follows ratio
+    r 0.5000: in-band level -0.67 dB, spurious -36.1 dB | edge level -3.60 dB | beyond-Nyquist alias n/a (source tone beyond source Nyquist)
+    r 0.7500: in-band level -0.67 dB, spurious -36.1 dB | edge level -3.60 dB | beyond-Nyquist alias n/a (source tone beyond source Nyquist)
+    r 1.0000: in-band level -0.00 dB, spurious -95.7 dB | edge level -3.97 dB | beyond-Nyquist alias n/a (source tone beyond source Nyquist)
+    r 1.2599: in-band level -0.00 dB, spurious -95.7 dB | edge level -0.98 dB | beyond-Nyquist alias n/a (source tone beyond source Nyquist)
+    r 1.5000: in-band level +0.00 dB, spurious -95.7 dB | edge level -2.14 dB | beyond-Nyquist alias -91.9 dB
+    r 2.0000: in-band level +0.00 dB, spurious -95.7 dB | edge level -2.86 dB | beyond-Nyquist alias -42.8 dB
+    r 3.0000: in-band level -0.00 dB, spurious -95.7 dB | edge level -2.86 dB | beyond-Nyquist alias -42.8 dB
+    r 4.0000: in-band level -0.00 dB, spurious -95.7 dB | edge level -2.86 dB | beyond-Nyquist alias -42.8 dB
+    cost at r 1.00: 14.8 ns/sample (mono; a mip level is built once per sample, not per note)
+    cost at r 1.26: 22.2 ns/sample (mono; a mip level is built once per sample, not per note)
+    cost at r 2.00: 21.9 ns/sample (mono; a mip level is built once per sample, not per note)
+    cost at r 3.00: 31.2 ns/sample (mono; a mip level is built once per sample, not per note)
+
+  windowed sinc 32 tap (×⌈r⌉), cutoff follows ratio
+    r 0.5000: in-band level -0.00 dB, spurious -95.7 dB | edge level -1.96 dB | beyond-Nyquist alias n/a (source tone beyond source Nyquist)
+    r 0.7500: in-band level -0.00 dB, spurious -95.7 dB | edge level -1.96 dB | beyond-Nyquist alias n/a (source tone beyond source Nyquist)
+    r 1.0000: in-band level +0.00 dB, spurious -95.7 dB | edge level -1.17 dB | beyond-Nyquist alias n/a (source tone beyond source Nyquist)
+    r 1.2599: in-band level -0.00 dB, spurious -95.7 dB | edge level -0.03 dB | beyond-Nyquist alias n/a (source tone beyond source Nyquist)
+    r 1.5000: in-band level +0.00 dB, spurious -95.7 dB | edge level -0.49 dB | beyond-Nyquist alias -96.7 dB
+    r 2.0000: in-band level +0.00 dB, spurious -95.7 dB | edge level -1.10 dB | beyond-Nyquist alias -96.2 dB
+    r 3.0000: in-band level +0.00 dB, spurious -95.7 dB | edge level -1.10 dB | beyond-Nyquist alias -96.5 dB
+    r 4.0000: in-band level +0.00 dB, spurious -95.7 dB | edge level -1.10 dB | beyond-Nyquist alias -96.6 dB
+    cost at r 1.00: 24.3 ns/sample (mono; a mip level is built once per sample, not per note)
+    cost at r 1.26: 43.2 ns/sample (mono; a mip level is built once per sample, not per note)
+    cost at r 2.00: 42.7 ns/sample (mono; a mip level is built once per sample, not per note)
+    cost at r 3.00: 65.9 ns/sample (mono; a mip level is built once per sample, not per note)
+
+  mip pyramid (octaves) + sinc 32 tap
+    r 0.5000: in-band level -0.00 dB, spurious -95.7 dB | edge level -1.96 dB | beyond-Nyquist alias n/a (source tone beyond source Nyquist)
+    r 0.7500: in-band level -0.00 dB, spurious -95.7 dB | edge level -1.96 dB | beyond-Nyquist alias n/a (source tone beyond source Nyquist)
+    r 1.0000: in-band level +0.00 dB, spurious -95.7 dB | edge level -1.17 dB | beyond-Nyquist alias n/a (source tone beyond source Nyquist)
+    r 1.2599: in-band level -0.00 dB, spurious -95.7 dB | edge level -0.03 dB | beyond-Nyquist alias n/a (source tone beyond source Nyquist)
+    r 1.5000: in-band level +0.00 dB, spurious -95.7 dB | edge level -0.49 dB | beyond-Nyquist alias -96.7 dB
+    r 2.0000: in-band level +0.00 dB, spurious -95.7 dB | edge level -7.08 dB | beyond-Nyquist alias -96.0 dB
+    r 3.0000: in-band level +0.00 dB, spurious -95.7 dB | edge level -0.49 dB | beyond-Nyquist alias -97.9 dB
+    r 4.0000: in-band level +0.00 dB, spurious -95.7 dB | edge level -7.04 dB | beyond-Nyquist alias -96.0 dB
+    cost at r 1.00: 21.9 ns/sample (mono; a mip level is built once per sample, not per note)
+    cost at r 1.26: 43.1 ns/sample (mono; a mip level is built once per sample, not per note)
+    cost at r 2.00: 119.3 ns/sample (mono; a mip level is built once per sample, not per note)
+    cost at r 3.00: 139.0 ns/sample (mono; a mip level is built once per sample, not per note)

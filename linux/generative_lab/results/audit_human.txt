@@ -1,0 +1,10 @@
+
+== HUMAN (timing push): spread between notes that share a step. Offsets in steps (0.25 = a 16th/4) ==
+four-on-the-floor (kick+hat on 0/4/8) HUMAN 25  mean push 0.03 max 0.06  mean flam between simultaneous hits 0.02  max 0.06
+four-on-the-floor (kick+hat on 0/4/8) HUMAN 50  mean push 0.06 max 0.12  mean flam between simultaneous hits 0.05  max 0.12
+four-on-the-floor (kick+hat on 0/4/8) HUMAN 100 mean push 0.12 max 0.25  mean flam between simultaneous hits 0.10  max 0.23
+triad on one melodic step, HUMAN 100: 50 strikes, the three notes are strummed low→high in 9 of them (random order otherwise)
+
+== HUMAN is seeded only under DICE: two runs, same seed — are the pushes identical? ==
+DICE FREE: identical between runs: false
+DICE 2: identical between runs: true

@@ -1,0 +1,9 @@
+
+== INTER-TRACK RELATIONS: which derivations give music that fits? (300 seeds; kick = syncopated-drums kick lane) ==
+bass from kick, follow 0.00: bass onsets on kick 1.00  bass/kick count 0.20  bass syncopation 0.00 (kick 3.00)
+bass from kick, follow 0.50: bass onsets on kick 0.83  bass/kick count 0.77  bass syncopation 1.83 (kick 3.00)
+bass from kick, follow 1.00: bass onsets on kick 0.80  bass/kick count 1.29  bass syncopation 3.00 (kick 3.00)
+kick count 2…8 → bass count: correlation 0.85  (bass follows the kick's density, as intended)
+melody vs bass collisions: before 0.83 after leave-room 0.00 · melody notes kept 1.00 · contour kept 1.00
+perc answers the melody's rests: onsets on melody 0.00 (0 = pure answer) · perc density 0.19 · syncopation 0.00
+random 6-note line vs the bass: collision 0.44 (chance level)

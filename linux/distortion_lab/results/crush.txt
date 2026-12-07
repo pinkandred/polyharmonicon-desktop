@@ -1,0 +1,36 @@
+BIT CRUSH measurements (shipping engine, MIX 100, DRIVE 0 dB = knob 33.3, LEVEL 0 dB, TONE flat)
+
+1. QUANTISER: SNR of a full-scale-ish sine (−1 dBFS, 997 Hz, no sample-rate reduction) vs bits; theory for a mid-tread rounding quantiser: 6.02·N + 1.76 dB for full scale
+      2 bit: SNR   12.3 dB (theory at −1 dBFS:   12.8 dB)   distinct output levels 5 (≤ 5)
+      4 bit: SNR   25.4 dB (theory at −1 dBFS:   24.8 dB)   distinct output levels 15 (≤ 17)
+      6 bit: SNR   36.6 dB (theory at −1 dBFS:   36.9 dB)   distinct output levels 59 (≤ 65)
+      8 bit: SNR   49.1 dB (theory at −1 dBFS:   48.9 dB)   distinct output levels 229 (≤ 257)
+     10 bit: SNR   61.0 dB (theory at −1 dBFS:   61.0 dB)   distinct output levels 913 (≤ 1025)
+     12 bit: SNR   73.0 dB (theory at −1 dBFS:   73.0 dB)   distinct output levels 3651 (≤ 4097)
+     16 bit: SNR   97.1 dB (theory at −1 dBFS:   97.1 dB)   distinct output levels 21991 (≤ 65537)
+
+2. SAMPLE-RATE REDUCTION: hold structure at several RATE settings (sine 440 Hz, 16 bit); rate in Hz = 48000 · 2^(−8(1−r))
+   RATE 100.0 → 48000.0 Hz: hold runs min 1 max 1 mean   1.00 samples (48000/rate =   1.00)
+   RATE  87.5 → 24000.0 Hz: hold runs min 1 max 4 mean   2.01 samples (48000/rate =   2.00)
+   RATE  75.0 → 12000.0 Hz: hold runs min 3 max 4 mean   4.00 samples (48000/rate =   4.00)
+   RATE  62.5 → 6000.0 Hz: hold runs min 7 max 8 mean   8.00 samples (48000/rate =   8.00)
+   RATE  50.0 → 3000.0 Hz: hold runs min 7 max 16 mean  15.99 samples (48000/rate =  16.00)
+   RATE  25.0 → 750.0 Hz: hold runs min 55 max 64 mean  63.95 samples (48000/rate =  64.00)
+   RATE   0.0 → 187.5 Hz: hold runs min 119 max 256 mean 252.81 samples (48000/rate = 256.00)
+
+3. FOLDOVER AND FILTER: tones ABOVE the new Nyquist (R = 8 kHz, Nyquist 4 kHz) fold down. Output level re input (dB) of the folded tone for FILTER 0 / 50 / 100, and where it lands
+   4500 Hz (folds to 3500 Hz):  FILTER 0:    -2.9  FILTER 50:    -2.9  FILTER 100:   -11.6
+   5500 Hz (folds to 2500 Hz):  FILTER 0:    -1.4  FILTER 50:    -1.6  FILTER 100:   -17.1
+   6500 Hz (folds to 1500 Hz):  FILTER 0:    -0.5  FILTER 50:    -1.4  FILTER 100:   -22.6
+   7500 Hz (folds to 500 Hz):  FILTER 0:    -0.1  FILTER 50:    -2.8  FILTER 100:   -27.9
+
+4. DITHER: a −50 dBFS 997 Hz sine at 8 bits: harmonic distortion (H2…H9 energy re fundamental, dB) and noise floor (rms of y − x, dBFS)
+   DITHER    0: THD   26.48 %   error rms   -51.6 dBFS
+   DITHER   50: THD   10.27 %   error rms   -50.8 dBFS
+   DITHER  100: THD    2.36 %   error rms   -49.5 dBFS
+
+5. SILENCE, DC and LOW LEVEL: silence in → exactly zero out? DC 0.01 at 4 bits → ?
+   silence → max |y| 0.0   DC 0.01 → y = 0.0 (step at 4 bits = 0.125)
+
+6. STEREO: both channels hold on the same samples (coherent clock); independent dither streams
+   hold instants coincide on 99.3 % of samples; left/right correlation  0.385

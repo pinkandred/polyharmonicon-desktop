@@ -1,0 +1,8 @@
+
+== COST of the generative path in the real step() (µs per tick incl. the rig's own tick() overhead, 8 tracks loaded; run the release build for real numbers) ==
+baseline (nothing generative)                6153.72 µs/tick
+trig+vel+oct+zone+ratchet 50 all tracks      6256.40 µs/tick
+MUT 100 all tracks                           19908.32 µs/tick
+HUMAN 100 all tracks                         6014.64 µs/tick
+DICE 2 + trig/vel/oct/zone/ratchet           6121.68 µs/tick
+ARP RND on 3 tracks                          6027.07 µs/tick

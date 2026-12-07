@@ -1,0 +1,28 @@
+CPU of the shipping family, one slot, 256-frame blocks (µs mean / p99 / worst; % of the 5.33 ms budget at 48 kHz). Release build, one core.
+  at 44100 Hz, budget 5804 µs
+     TAPE SAT    default  stereo  112.0 /  116.7 /  157.2 µs (1.93 %)   mono   56.7 µs
+     TAPE SAT    worst    stereo  112.4 /  118.3 /  161.0 µs (1.94 %)   mono   56.8 µs
+     DISTORTION  default  stereo  105.4 /  117.7 /  163.5 µs (1.82 %)   mono   54.3 µs
+     DISTORTION  worst    stereo  105.7 /  128.9 /  230.2 µs (1.82 %)   mono   52.6 µs
+     FUZZ        default  stereo  160.1 /  164.4 /  184.0 µs (2.76 %)   mono   81.2 µs
+     FUZZ        worst    stereo  157.3 /  160.2 /  198.1 µs (2.71 %)   mono   78.2 µs
+     BIT CRUSH   default  stereo   15.4 /   17.1 /   28.8 µs (0.27 %)   mono    8.4 µs
+     BIT CRUSH   worst    stereo   17.5 /   18.8 /   19.7 µs (0.30 %)   mono    9.6 µs
+  at 48000 Hz, budget 5333 µs
+     TAPE SAT    default  stereo  114.8 /  145.0 /  175.4 µs (2.15 %)   mono   58.9 µs
+     TAPE SAT    worst    stereo  115.5 /  166.1 /  173.5 µs (2.16 %)   mono   58.0 µs
+     DISTORTION  default  stereo  105.3 /  108.0 /  140.8 µs (1.97 %)   mono   53.4 µs
+     DISTORTION  worst    stereo  104.4 /  118.4 /  172.6 µs (1.96 %)   mono   53.8 µs
+     FUZZ        default  stereo  161.6 /  176.0 /  232.8 µs (3.03 %)   mono   80.8 µs
+     FUZZ        worst    stereo  158.6 /  163.9 /  190.8 µs (2.97 %)   mono   77.3 µs
+     BIT CRUSH   default  stereo   15.4 /   17.1 /   23.5 µs (0.29 %)   mono    8.5 µs
+     BIT CRUSH   worst    stereo   17.7 /   19.6 /   28.6 µs (0.33 %)   mono    9.6 µs
+  at 96000 Hz, budget 2666 µs
+     TAPE SAT    default  stereo  114.0 /  124.4 /  144.4 µs (4.27 %)   mono   57.7 µs
+     TAPE SAT    worst    stereo  115.6 /  151.8 /  186.7 µs (4.33 %)   mono   57.6 µs
+     DISTORTION  default  stereo  103.1 /  118.8 /  148.7 µs (3.87 %)   mono   52.6 µs
+     DISTORTION  worst    stereo  102.9 /  108.4 /  141.8 µs (3.86 %)   mono   52.9 µs
+     FUZZ        default  stereo  158.8 /  162.0 /  177.0 µs (5.95 %)   mono   80.5 µs
+     FUZZ        worst    stereo  161.9 /  176.7 /  241.8 µs (6.07 %)   mono   76.8 µs
+     BIT CRUSH   default  stereo   15.2 /   16.7 /   19.7 µs (0.57 %)   mono    8.5 µs
+     BIT CRUSH   worst    stereo   17.6 /   18.9 /   21.2 µs (0.66 %)   mono    9.6 µs

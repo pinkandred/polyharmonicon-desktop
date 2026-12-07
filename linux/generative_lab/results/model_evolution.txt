@@ -1,0 +1,29 @@
+
+== EVOLUTION over 256 loops: today's drift vs a tethered drift (role-aware edits + a pull toward the authored phrase). simple-melody, rate 1 edit/loop, mean of 40 runs ==
+model                         | noteKept at loop 4 / 16 / 64 / 256 | contour at 64 / 256 | density× at 256 | loops 16…255 equal to the authored phrase (mean count of 240)
+today (toggle, no pull)       | 0.76 / 0.34 / 0.07 / 0.06 | 0.52 / 0.47 | 1.13 | 0.00
+tethered gravity 0.00         | 0.65 / 0.34 / 0.17 / 0.16 | 0.53 / 0.48 | 1.10 | 0.00
+tethered gravity 0.05         | 0.67 / 0.34 / 0.22 / 0.21 | 0.61 / 0.58 | 0.96 | 0.00
+tethered gravity 0.15         | 0.70 / 0.42 / 0.31 / 0.30 | 0.72 / 0.64 | 0.82 | 0.00
+tethered gravity 0.40         | 0.73 / 0.50 / 0.46 / 0.49 | 0.83 / 0.82 | 0.80 | 0.35
+tethered gravity 1.00         | 0.80 / 0.66 / 0.68 / 0.69 | 0.93 / 0.96 | 0.79 | 4.45
+
+== EVOLUTION by determinism (no randomness at play time): accumulator · unmask · conditional ladder. 64 loops of the 4-note motif cell and the bass ostinato ==
+repeating-motif  accumulate +1 step/loop, ±3 pendulum distinct 7  /64 · exact cycle period 12 · longest identical run 1 · noteKept min 0.00 mean 0.17 · contour min 1.00 · loop-to-loop change mean 1.00
+repeating-motif  accumulate +2/loop wrap ±3         distinct 7  /64 · exact cycle period 7 · longest identical run 1 · noteKept min 0.00 mean 0.16 · contour min 1.00 · loop-to-loop change mean 1.00
+repeating-motif  accumulate only the beats (anchors) distinct 5  /64 · exact cycle period 8 · longest identical run 1 · noteKept min 0.83 mean 0.88 · contour min 0.82 · loop-to-loop change mean 0.29
+repeating-motif  unmask 6 authored extras, 16-loop wave distinct 5  /64 · exact cycle period 32 · longest identical run 13 · noteKept min 1.00 mean 1.00 · contour min 1.00 · loop-to-loop change mean 0.02
+repeating-motif  ladder: 4th fill · 8th rotate · 16th +2 distinct 17 /64 · exact cycle none in 64 · longest identical run 7 · noteKept min 0.00 mean 0.43 · contour min 0.12 · loop-to-loop change mean 0.29
+repeating-motif  flat repeat (control)              distinct 1  /64 · exact cycle period 1 · longest identical run 64 · noteKept min 1.00 mean 1.00 · contour min 1.00 · loop-to-loop change mean 0.00
+bass-ostinato    accumulate +1 step/loop, ±3 pendulum distinct 7  /64 · exact cycle period 12 · longest identical run 1 · noteKept min 0.00 mean 0.17 · contour min 1.00 · loop-to-loop change mean 1.00
+bass-ostinato    accumulate +2/loop wrap ±3         distinct 7  /64 · exact cycle period 7 · longest identical run 1 · noteKept min 0.00 mean 0.16 · contour min 1.00 · loop-to-loop change mean 1.00
+bass-ostinato    accumulate only the beats (anchors) distinct 5  /64 · exact cycle period 8 · longest identical run 1 · noteKept min 0.71 mean 0.79 · contour min 0.67 · loop-to-loop change mean 0.44
+bass-ostinato    unmask 6 authored extras, 16-loop wave distinct 7  /64 · exact cycle period 32 · longest identical run 3 · noteKept min 1.00 mean 1.00 · contour min 1.00 · loop-to-loop change mean 0.04
+bass-ostinato    ladder: 4th fill · 8th rotate · 16th +2 distinct 16 /64 · exact cycle none in 64 · longest identical run 3 · noteKept min 0.00 mean 0.44 · contour min 0.25 · loop-to-loop change mean 0.28
+bass-ostinato    flat repeat (control)              distinct 1  /64 · exact cycle period 1 · longest identical run 64 · noteKept min 1.00 mean 1.00 · contour min 1.00 · loop-to-loop change mean 0.00
+simple-melody    accumulate +1 step/loop, ±3 pendulum distinct 7  /64 · exact cycle period 12 · longest identical run 1 · noteKept min 0.00 mean 0.17 · contour min 1.00 · loop-to-loop change mean 1.00
+simple-melody    accumulate +2/loop wrap ±3         distinct 7  /64 · exact cycle period 7 · longest identical run 1 · noteKept min 0.00 mean 0.16 · contour min 1.00 · loop-to-loop change mean 1.00
+simple-melody    accumulate only the beats (anchors) distinct 5  /64 · exact cycle period 8 · longest identical run 1 · noteKept min 0.71 mean 0.79 · contour min 0.67 · loop-to-loop change mean 0.44
+simple-melody    unmask 6 authored extras, 16-loop wave distinct 7  /64 · exact cycle period 32 · longest identical run 3 · noteKept min 1.00 mean 1.00 · contour min 1.00 · loop-to-loop change mean 0.04
+simple-melody    ladder: 4th fill · 8th rotate · 16th +2 distinct 15 /64 · exact cycle none in 64 · longest identical run 7 · noteKept min 0.00 mean 0.44 · contour min 0.75 · loop-to-loop change mean 0.28
+simple-melody    flat repeat (control)              distinct 1  /64 · exact cycle period 1 · longest identical run 64 · noteKept min 1.00 mean 1.00 · contour min 1.00 · loop-to-loop change mean 0.00

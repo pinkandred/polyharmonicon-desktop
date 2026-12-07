@@ -1,0 +1,82 @@
+FOLD-BACK (model 0): held note, 48 kHz, leak-free (see foldMetric). fold = non-partial energy vs total, worst = strongest non-partial bin vs strongest partial, bright = spectral centroid / centroid of the ideal 192 kHz CLASSIC rendering (how much of the intended brightness survives), >10k = energy above 10 kHz vs total
+ vs PITCH (PAIRS, A ratio 3, 4.1 rad)
+  PAIRS r3 lev .5    93.8 Hz: fold  -378.9 dB, worst  -371.7 dB, bright  100 %, >10k -141.6 dB
+  PAIRS r3 lev .5   281.2 Hz: fold  -141.3 dB, worst  -147.3 dB, bright  100 %, >10k -101.8 dB
+  PAIRS r3 lev .5   468.8 Hz: fold  -139.4 dB, worst  -146.9 dB, bright  100 %, >10k  -34.7 dB
+  PAIRS r3 lev .5   656.2 Hz: fold  -133.0 dB, worst  -126.8 dB, bright  100 %, >10k  -15.7 dB
+  PAIRS r3 lev .5  1031.2 Hz: fold   -58.7 dB, worst   -51.8 dB, bright  100 %, >10k   -3.9 dB
+  PAIRS r3 lev .5  1593.8 Hz: fold   -23.9 dB, worst   -18.1 dB, bright  100 %, >10k   -1.7 dB
+  PAIRS r3 lev .5  2156.2 Hz: fold    -7.4 dB, worst    -3.4 dB, bright  111 %, >10k   -1.2 dB
+  PAIRS r3 lev .5  2906.2 Hz: fold    -2.3 dB, worst     0.9 dB, bright  150 %, >10k   -1.5 dB
+ vs INDEX (PAIRS, A ratio 2, ~1 kHz)
+  PAIRS r2 lev 0.25  1031.2 Hz: fold  -139.6 dB, worst  -149.4 dB, bright  100 %, >10k  -43.2 dB
+  PAIRS r2 lev 0.50  1031.2 Hz: fold  -133.1 dB, worst  -130.8 dB, bright  100 %, >10k  -19.8 dB
+  PAIRS r2 lev 0.75  1031.2 Hz: fold   -85.5 dB, worst   -83.6 dB, bright  100 %, >10k   -6.3 dB
+  PAIRS r2 lev 1.00  1031.2 Hz: fold   -55.4 dB, worst   -51.8 dB, bright  100 %, >10k   -2.2 dB
+ vs CASCADE (CHAIN, ratios A 2, B1 3, B2 1)
+  CHAIN lev 0.2    93.8 Hz: fold  -379.1 dB, worst  -377.5 dB, bright  100 %, >10k -140.0 dB
+  CHAIN lev 0.2   281.2 Hz: fold  -138.3 dB, worst  -148.2 dB, bright  100 %, >10k  -44.1 dB
+  CHAIN lev 0.2   656.2 Hz: fold   -54.1 dB, worst   -58.3 dB, bright  100 %, >10k  -19.4 dB
+  CHAIN lev 0.4    93.8 Hz: fold  -379.0 dB, worst  -372.5 dB, bright  100 %, >10k  -37.8 dB
+  CHAIN lev 0.4   281.2 Hz: fold   -34.3 dB, worst   -35.9 dB, bright  100 %, >10k   -9.3 dB
+  CHAIN lev 0.4   656.2 Hz: fold   -11.0 dB, worst   -10.6 dB, bright  112 %, >10k   -6.9 dB
+  CHAIN lev 0.6    93.8 Hz: fold  -379.4 dB, worst  -371.7 dB, bright  100 %, >10k  -11.7 dB
+  CHAIN lev 0.6   281.2 Hz: fold   -11.0 dB, worst   -14.6 dB, bright  105 %, >10k   -6.4 dB
+  CHAIN lev 0.6   656.2 Hz: fold    -4.9 dB, worst    -8.8 dB, bright  106 %, >10k   -4.4 dB
+ vs FEEDBACK (TRI, B2 self-feedback on the Y tap, no modulators)
+  feedback knob 0.3    93.8 Hz: fold  -378.9 dB, worst  -378.6 dB, bright  100 %, >10k -143.8 dB
+  feedback knob 0.3   468.8 Hz: fold  -141.5 dB, worst  -158.2 dB, bright  100 %, >10k -135.2 dB
+  feedback knob 0.3  1031.2 Hz: fold  -140.7 dB, worst  -156.6 dB, bright   99 %, >10k  -71.7 dB
+  feedback knob 0.5    93.8 Hz: fold  -378.9 dB, worst  -378.1 dB, bright   99 %, >10k -143.0 dB
+  feedback knob 0.5   468.8 Hz: fold  -141.4 dB, worst  -154.1 dB, bright   96 %, >10k  -68.7 dB
+  feedback knob 0.5  1031.2 Hz: fold  -119.5 dB, worst  -120.7 dB, bright   95 %, >10k  -41.8 dB
+  feedback knob 0.7    93.8 Hz: fold  -378.5 dB, worst  -377.2 dB, bright   87 %, >10k  -68.5 dB
+  feedback knob 0.7   468.8 Hz: fold  -102.2 dB, worst  -105.4 dB, bright   88 %, >10k  -41.0 dB
+  feedback knob 0.7  1031.2 Hz: fold   -77.3 dB, worst   -78.8 dB, bright   91 %, >10k  -27.5 dB
+  feedback knob 0.9    93.8 Hz: fold  -377.8 dB, worst  -376.2 dB, bright   86 %, >10k  -42.9 dB
+  feedback knob 0.9   468.8 Hz: fold   -66.2 dB, worst   -71.1 dB, bright   91 %, >10k  -28.1 dB
+  feedback knob 0.9  1031.2 Hz: fold   -52.2 dB, worst   -55.3 dB, bright  103 %, >10k  -18.8 dB
+ vs EXTREME RATIOS (TRI 8/12/16)
+  TRI 8/12/16 lev 0.3  1031.2 Hz: fold    -4.4 dB, worst    -6.7 dB, bright   95 %, >10k   -6.0 dB
+  TRI 8/12/16 lev 0.6  1031.2 Hz: fold    -2.6 dB, worst    -3.0 dB, bright   87 %, >10k   -2.0 dB
+FOLD-BACK (model 1): held note, 48 kHz, leak-free (see foldMetric). fold = non-partial energy vs total, worst = strongest non-partial bin vs strongest partial, bright = spectral centroid / centroid of the ideal 192 kHz CLASSIC rendering (how much of the intended brightness survives), >10k = energy above 10 kHz vs total
+ vs PITCH (PAIRS, A ratio 3, 4.1 rad)
+  PAIRS r3 lev .5    93.8 Hz: fold  -377.0 dB, worst  -369.7 dB, bright  100 %, >10k -141.9 dB
+  PAIRS r3 lev .5   281.2 Hz: fold  -143.3 dB, worst  -150.4 dB, bright  100 %, >10k -101.8 dB
+  PAIRS r3 lev .5   468.8 Hz: fold  -142.1 dB, worst  -149.9 dB, bright  100 %, >10k  -34.7 dB
+  PAIRS r3 lev .5   656.2 Hz: fold  -141.5 dB, worst  -149.0 dB, bright  100 %, >10k  -15.7 dB
+  PAIRS r3 lev .5  1031.2 Hz: fold  -141.4 dB, worst  -148.8 dB, bright  100 %, >10k   -3.9 dB
+  PAIRS r3 lev .5  1593.8 Hz: fold  -134.2 dB, worst  -132.3 dB, bright   95 %, >10k   -2.1 dB
+  PAIRS r3 lev .5  2156.2 Hz: fold  -125.3 dB, worst  -121.8 dB, bright   91 %, >10k   -2.5 dB
+  PAIRS r3 lev .5  2906.2 Hz: fold  -110.5 dB, worst  -108.0 dB, bright  114 %, >10k   -2.7 dB
+ vs INDEX (PAIRS, A ratio 2, ~1 kHz)
+  PAIRS r2 lev 0.25  1031.2 Hz: fold  -142.5 dB, worst  -153.2 dB, bright  100 %, >10k  -43.2 dB
+  PAIRS r2 lev 0.50  1031.2 Hz: fold  -143.6 dB, worst  -151.7 dB, bright  100 %, >10k  -19.8 dB
+  PAIRS r2 lev 0.75  1031.2 Hz: fold  -139.3 dB, worst  -149.1 dB, bright  100 %, >10k   -6.3 dB
+  PAIRS r2 lev 1.00  1031.2 Hz: fold  -137.9 dB, worst  -146.9 dB, bright  100 %, >10k   -2.2 dB
+ vs CASCADE (CHAIN, ratios A 2, B1 3, B2 1)
+  CHAIN lev 0.2    93.8 Hz: fold  -377.1 dB, worst  -375.6 dB, bright  100 %, >10k -139.7 dB
+  CHAIN lev 0.2   281.2 Hz: fold  -137.9 dB, worst  -147.6 dB, bright  100 %, >10k  -44.1 dB
+  CHAIN lev 0.2   656.2 Hz: fold  -139.4 dB, worst  -152.6 dB, bright  100 %, >10k  -19.4 dB
+  CHAIN lev 0.4    93.8 Hz: fold  -377.1 dB, worst  -370.5 dB, bright  100 %, >10k  -37.8 dB
+  CHAIN lev 0.4   281.2 Hz: fold  -128.8 dB, worst  -135.9 dB, bright  100 %, >10k   -9.3 dB
+  CHAIN lev 0.4   656.2 Hz: fold   -61.6 dB, worst   -66.0 dB, bright   80 %, >10k   -8.2 dB
+  CHAIN lev 0.6    93.8 Hz: fold  -377.4 dB, worst  -369.7 dB, bright  100 %, >10k  -11.7 dB
+  CHAIN lev 0.6   281.2 Hz: fold   -66.2 dB, worst   -68.4 dB, bright   95 %, >10k   -8.1 dB
+  CHAIN lev 0.6   656.2 Hz: fold   -64.6 dB, worst   -68.2 dB, bright   55 %, >10k   -8.4 dB
+ vs FEEDBACK (TRI, B2 self-feedback on the Y tap, no modulators)
+  feedback knob 0.3    93.8 Hz: fold  -377.0 dB, worst  -376.5 dB, bright  104 %, >10k -144.1 dB
+  feedback knob 0.3   468.8 Hz: fold  -141.3 dB, worst  -156.4 dB, bright  103 %, >10k -103.4 dB
+  feedback knob 0.3  1031.2 Hz: fold  -143.0 dB, worst  -158.3 dB, bright  101 %, >10k  -57.5 dB
+  feedback knob 0.5    93.8 Hz: fold  -376.6 dB, worst  -375.4 dB, bright  115 %, >10k  -74.1 dB
+  feedback knob 0.5   468.8 Hz: fold  -143.1 dB, worst  -157.1 dB, bright  103 %, >10k  -43.3 dB
+  feedback knob 0.5  1031.2 Hz: fold  -141.9 dB, worst  -155.4 dB, bright  101 %, >10k  -28.8 dB
+  feedback knob 0.7    93.8 Hz: fold  -375.4 dB, worst  -373.7 dB, bright  102 %, >10k  -36.8 dB
+  feedback knob 0.7   468.8 Hz: fold  -132.6 dB, worst  -141.4 dB, bright  104 %, >10k  -23.8 dB
+  feedback knob 0.7  1031.2 Hz: fold  -107.5 dB, worst  -110.7 dB, bright  123 %, >10k  -15.2 dB
+  feedback knob 0.9    93.8 Hz: fold  -377.0 dB, worst  -372.1 dB, bright 3722 %, >10k   -2.9 dB
+  feedback knob 0.9   468.8 Hz: fold   -20.2 dB, worst   -21.8 dB, bright  800 %, >10k   -4.1 dB
+  feedback knob 0.9  1031.2 Hz: fold   -31.0 dB, worst   -32.1 dB, bright  505 %, >10k   -3.6 dB
+ vs EXTREME RATIOS (TRI 8/12/16)
+  TRI 8/12/16 lev 0.3  1031.2 Hz: fold   -43.3 dB, worst   -40.8 dB, bright   93 %, >10k   -5.7 dB
+  TRI 8/12/16 lev 0.6  1031.2 Hz: fold   -43.3 dB, worst   -40.8 dB, bright   59 %, >10k   -5.7 dB

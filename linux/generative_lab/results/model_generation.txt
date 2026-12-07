@@ -1,0 +1,22 @@
+
+== GENERATION: Proteus-style melody vs a uniform random pitch per note (today's WILD), same rest-order rhythm, 300 seeds ==
+shares are of consecutive intervals; run = mean length of same-direction runs; strong-beat chord share on steps %4==0
+uniform random (today)         stepwise 0.23 repeat 0.12 leap≥3 0.47 run 1.28 strong-beat chord share 0.49 distinct trigrams 1.00 distinct pitches 5.89
+proposed complexity 0.00      stepwise 0.00 repeat 0.82 leap≥3 0.04 run 1.00 strong-beat chord share 1.00 distinct trigrams 0.47 distinct pitches 2.08
+proposed complexity 0.25      stepwise 0.45 repeat 0.27 leap≥3 0.09 run 1.27 strong-beat chord share 0.70 distinct trigrams 0.98 distinct pitches 5.03
+proposed complexity 0.50      stepwise 0.43 repeat 0.20 leap≥3 0.14 run 1.47 strong-beat chord share 0.70 distinct trigrams 0.98 distinct pitches 5.65
+proposed complexity 0.75      stepwise 0.43 repeat 0.14 leap≥3 0.19 run 1.56 strong-beat chord share 0.68 distinct trigrams 0.99 distinct pitches 5.95
+proposed complexity 1.00      stepwise 0.43 repeat 0.09 leap≥3 0.23 run 1.63 strong-beat chord share 0.68 distinct trigrams 0.99 distinct pitches 6.12
+
+== DENSITY rest-order: are the notes at density d a subset of the notes at d' > d (so turning density down and up returns the same phrase)? ==
+proposed rest-order nested across density 0.1…1.0 for 50 seeds: true
+today's TRIG drop: the set that survives is a fresh roll per hit — never nested (only repeatable under DICE)
+
+== RHYTHM generation: drums with a syncopation dial vs rotations of one Euclid pattern ==
+sync dial 0.00: kick syncopation 0.29  kit onset entropy 2.32 bits  density 0.32  backbeat snare kept 1.00
+sync dial 0.25: kick syncopation 1.42  kit onset entropy 2.53 bits  density 0.36  backbeat snare kept 1.00
+sync dial 0.50: kick syncopation 2.52  kit onset entropy 2.81 bits  density 0.44  backbeat snare kept 1.00
+sync dial 0.75: kick syncopation 5.50  kit onset entropy 2.95 bits  density 0.48  backbeat snare kept 1.00
+sync dial 1.00: kick syncopation 8.30  kit onset entropy 3.11 bits  density 0.54  backbeat snare kept 1.00
+Euclid E(5,16) rotations → syncopation (kick lane): 4.00 4.00 5.00 6.00 3.00 6.00 3.00 6.00 5.00 4.00 4.00 7.00 3.00 5.00 3.00 7.00
+Euclid E(7,16) rotations → syncopation (kick lane): 6.00 8.00 5.00 8.00 6.00 8.00 4.00 7.00 7.00 7.00 6.00 7.00 7.00 7.00 4.00 8.00

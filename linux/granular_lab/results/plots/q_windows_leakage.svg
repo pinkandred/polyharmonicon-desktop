@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="440" font-family="sans-serif" font-size="12">
+<rect width="760" height="440" fill="#fcfbf7"/>
+<text x="70" y="24" font-size="15" font-weight="bold">Window functions: harmonics created from a pure sine grain train (dB re fundamental)</text>
+<line x1="70.0" y1="40" x2="70.0" y2="385" stroke="#ddd"/><text x="70.0" y="401" text-anchor="middle">0</text>
+<line x1="133.8" y1="40" x2="133.8" y2="385" stroke="#ddd"/><text x="133.8" y="401" text-anchor="middle">2.625</text>
+<line x1="197.5" y1="40" x2="197.5" y2="385" stroke="#ddd"/><text x="197.5" y="401" text-anchor="middle">5.25</text>
+<line x1="261.2" y1="40" x2="261.2" y2="385" stroke="#ddd"/><text x="261.2" y="401" text-anchor="middle">7.875</text>
+<line x1="325.0" y1="40" x2="325.0" y2="385" stroke="#ddd"/><text x="325.0" y="401" text-anchor="middle">10.5</text>
+<line x1="388.8" y1="40" x2="388.8" y2="385" stroke="#ddd"/><text x="388.8" y="401" text-anchor="middle">13.125</text>
+<line x1="452.5" y1="40" x2="452.5" y2="385" stroke="#ddd"/><text x="452.5" y="401" text-anchor="middle">15.75</text>
+<line x1="516.2" y1="40" x2="516.2" y2="385" stroke="#ddd"/><text x="516.2" y="401" text-anchor="middle">18.375</text>
+<line x1="580.0" y1="40" x2="580.0" y2="385" stroke="#ddd"/><text x="580.0" y="401" text-anchor="middle">21</text>
+<line x1="70" y1="385.0" x2="580" y2="385.0" stroke="#ddd"/><text x="64" y="389.0" text-anchor="end">-95</text>
+<line x1="70" y1="341.9" x2="580" y2="341.9" stroke="#ddd"/><text x="64" y="345.9" text-anchor="end">-83.1</text>
+<line x1="70" y1="298.8" x2="580" y2="298.8" stroke="#ddd"/><text x="64" y="302.8" text-anchor="end">-71.2</text>
+<line x1="70" y1="255.6" x2="580" y2="255.6" stroke="#ddd"/><text x="64" y="259.6" text-anchor="end">-59.4</text>
+<line x1="70" y1="212.5" x2="580" y2="212.5" stroke="#ddd"/><text x="64" y="216.5" text-anchor="end">-47.5</text>
+<line x1="70" y1="169.4" x2="580" y2="169.4" stroke="#ddd"/><text x="64" y="173.4" text-anchor="end">-35.6</text>
+<line x1="70" y1="126.2" x2="580" y2="126.2" stroke="#ddd"/><text x="64" y="130.2" text-anchor="end">-23.8</text>
+<line x1="70" y1="83.1" x2="580" y2="83.1" stroke="#ddd"/><text x="64" y="87.1" text-anchor="end">-11.9</text>
+<line x1="70" y1="40.0" x2="580" y2="40.0" stroke="#ddd"/><text x="64" y="44.0" text-anchor="end">0</text>
+<text x="325.0" y="428" text-anchor="middle">window table id</text>
+<text x="16" y="212.5" transform="rotate(-90 16 212.5)" text-anchor="middle">dB</text>
+<path d="M264.3,179.6 L70.0,71.5 L142.9,115.8 L361.4,142.2 L410.0,124.3 L458.6,109.9 L482.9,190.2 L507.1,157.7 L531.4,138.8 L555.7,226.2 L580.0,157.9" fill="none" stroke="#2a78c2" stroke-width="2"/>
+<line x1="594" y1="54" x2="614" y2="54" stroke="#2a78c2" stroke-width="3"/><text x="620" y="58">H2</text>
+<path d="M264.3,258.2 L70.0,115.2 L142.9,187.8 L361.4,189.0 L410.0,166.0 L458.6,145.8 L482.9,257.6 L507.1,217.4 L531.4,181.5 L555.7,295.7 L580.0,198.0" fill="none" stroke="#d9822b" stroke-width="2"/>
+<line x1="594" y1="74" x2="614" y2="74" stroke="#d9822b" stroke-width="3"/><text x="620" y="78">H3</text>
+<path d="M264.3,346.9 L70.0,186.9 L142.9,262.8 L361.4,246.2 L410.0,215.7 L458.6,188.7 L482.9,312.8 L507.1,335.9 L531.4,357.2 L555.7,376.3 L580.0,247.7" fill="none" stroke="#3a9a5b" stroke-width="2"/>
+<line x1="594" y1="94" x2="614" y2="94" stroke="#3a9a5b" stroke-width="3"/><text x="620" y="98">H5</text>
+</svg>

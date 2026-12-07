@@ -1,0 +1,14 @@
+##### FOLLOW / CHORD STATE QUIRKS (production behaviour, demonstrated) #####
+
+1. No chord yet: SNAP degree 1 (D) -> D3 (unchanged: passes through)
+2. After chord F: SNAP D -> ["C3"] (F chord = F A C: D is 2 below... only C is nearest -> no tie)
+   After chord C: SNAP D -> ["C3", "E3"]   (C E G: D is 2 from C and 2 from E: an unseeded coin flip every time the step fires)
+   After chord C: SNAP A (degree 5) -> ["G3"]
+   After chord C: SNAP B (degree 6) -> ["C4"]
+3. Active chord F major (IV of C major): PCs ["C", "F", "A"]
+   User switches global scale to Minor -> the ACTIVE chord is re-derived at the same degree: PCs ["C", "F", "Ab"] (the stored progression is untouched)
+   User moves root to G -> active chord re-rooted: PCs ["C", "Eb", "G"]
+4. Two chord tracks, C then F voiced in the same tick: FOLLOW sees only ["C", "F", "A"] (last voiced chord track wins; no union)
+5. Recorded exact pitch G#3 (degree G + accidental +1) replayed over F: SNAP maps the G (degree 4) to ["F3", "A3"], THEN the +1 accidental is added -> result is off the chord (accidental rides the snapped note, so it is not the pitch that was recorded)
+   FOLLOW off => G#3 exactly. FOLLOW on => the intent of an exact-pitch step is replaced.
+6. TRANSPOSE of a bass pedal (degree 0, octave -1) under I, IV, V, vi: C2 → F2 → G2 → A2 (parallel transposition: the pedal becomes the chord roots, but a vi chord sits a major sixth above the I chord, so the register climbs rather than folding to the nearest root)

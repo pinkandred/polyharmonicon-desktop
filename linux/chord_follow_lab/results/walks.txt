@@ -1,0 +1,23 @@
+##### LONG-WALK SIMULATION: random presses among the first 4 pads, 3000 chords × 10 seeds, start on C major (major key) #####
+
+  CURRENT:
+    chord share  bVII 13.6%  IV 13.1%  iv 12.1%  V 8.6%  ii 6.7%  v 6.3%  I 6.3%  bIII 6.2%  i 6.2%  ii° 5.8%
+    I/IV/V/vi share 32%   tonic share 6.3%   outside C major ∪ C minor 0.0%
+    distinct chords per 16-chord window 9.2   windows stuck on ≤3 chords 0.0%
+
+  PROPOSED:
+    chord share  I 15.0%  IV 6.5%  V 6.4%  ii 5.5%  bIII 5.5%  bVII 5.5%  bVI 5.3%  bII 4.8%  #IV 4.5%  iv 4.2%
+    I/IV/V/vi share 32%   tonic share 15.0%   outside C major ∪ C minor 27.0%
+    distinct chords per 16-chord window 11.6   windows stuck on ≤3 chords 0.0%
+
+  CORPUS (major-tonic songs, chord onsets) for reference: I 32.7%  IV 24.9%  V 17.0%  vi 7.2%  bVII 5.3%  ii 3.6%  iii 2.1%  v 1.1%  bVI 1.0%  bIII 0.8%
+
+=== Deterministic walks: always press the same pad, 12 chords, from C ===
+  CURRENT   pad 1: C → F → Bb → Eb → Ab → Eb → Ab → Eb → Ab → Eb → Ab → Eb → Ab
+  CURRENT   pad 2: C → Fm → Cm → F → C → Fm → Cm → F → C → Fm → Cm → F → C
+  CURRENT   pad 3: C → G → Em → C → G → Em → C → G → Em → C → G → Em → C
+  CURRENT   pad 4: C → Am → Fm → F → Fm → F → Fm → F → Fm → F → Fm → F → Fm
+  PROPOSED  pad 1: C → F → C → G → C → F → C → G → C → F → C → G → C
+  PROPOSED  pad 2: C → G → Dm → F → Am → Em → Bdim → Dm → G → Dm → Am → Em → Bdim
+  PROPOSED  pad 3: C → Fm → Cm → Gm → D → A → E → B → F# → Bm → E → Bdim → B
+  PROPOSED  pad 4: C → Ab → B → Eb → Ab → Bb → Db → Bdim → E → Ab → B → Eb → Ab
