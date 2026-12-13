@@ -16,11 +16,15 @@ QtObject {
         { name: "1966", shell: "#E5CAA0", glass: "#092B2C", key: "#FFF0CF", root: "#E7BC79", lamp: "#FFC05A", light: "#71F3D9", reel: "#D7B16B", note: "#EF9981" },
         { name: "Lagoon", shell: "#8DD2C5", glass: "#142D4B", key: "#EFF9F0", root: "#98DDDA", lamp: "#FF9B70", light: "#95F7E8", reel: "#C5F2E8", note: "#FFCB76" },
         { name: "Sorbet", shell: "#F5A799", glass: "#431E37", key: "#FFECD9", root: "#FFBB91", lamp: "#FFE979", light: "#FFDF86", reel: "#FFD4BB", note: "#89E2D0" },
-        { name: "Glacier", shell: "#B1CFF3", glass: "#172554", key: "#F4F7FF", root: "#94B8FC", lamp: "#8EFAEB", light: "#97FFF1", reel: "#DEECFE", note: "#FBABDA" }
+        { name: "Glacier", shell: "#B1CFF3", glass: "#172554", key: "#F4F7FF", root: "#94B8FC", lamp: "#8EFAEB", light: "#97FFF1", reel: "#DEECFE", note: "#FBABDA" },
+        { name: "Nocturne", shell: "#182943", glass: "#071525", key: "#E6E7DD", root: "#80CBC9", lamp: "#FFB489", light: "#93F5E8", reel: "#D48A61", note: "#7DE2D7" }
     ]
     readonly property var finish: finishes.find(f => f.name === preferences.finish) || finishes[0]
     readonly property bool orbit: finish.name === "Orbit"
-    readonly property color shell: finish.shell
+    readonly property bool night: finish.name === "Nocturne"
+    readonly property color panelPrint: night ? "#F6D6B9" : ink
+    readonly property color panelDetail: night ? "#B6D5E2" : inkSoft
+    readonly property color shell: night ? "#A9BFD0" : finish.shell
     readonly property color keyFace: finish.key
     readonly property color rootFace: finish.root
     readonly property color darkKey: orbit ? "#49415C" : lighter(petrolLo, 0.16)

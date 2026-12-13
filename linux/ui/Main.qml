@@ -118,21 +118,25 @@ Window {
 
     // One injection-moulded shell with a rolled edge and a fine stippled finish.
     Rectangle {
-        anchors.fill: parent; radius: 26*u; color: Theme.darker(Theme.shell,0.44)
+        anchors.fill: parent; radius: 26*u; color: Theme.darker(Theme.finish.shell,0.44)
         Rectangle {
             anchors.fill: parent; anchors.margins: 2*u; anchors.bottomMargin: 9*u; radius: 24*u
             gradient: Gradient {
-                GradientStop { position: 0; color: Theme.lighter(Theme.shell,0.81) }
-                GradientStop { position: 0.012; color: Theme.lighter(Theme.shell,0.32) }
-                GradientStop { position: 0.56; color: Theme.shell }
-                GradientStop { position: 0.99; color: Theme.darker(Theme.shell,0.045) }
-                GradientStop { position: 1; color: Theme.shellShadow }
+                GradientStop { position: 0; color: Theme.lighter(Theme.finish.shell,0.81) }
+                GradientStop { position: 0.012; color: Theme.lighter(Theme.finish.shell,Theme.night ? 0.095 : 0.32) }
+                GradientStop { position: 0.56; color: Theme.finish.shell }
+                GradientStop { position: 0.99; color: Theme.darker(Theme.finish.shell,0.045) }
+                GradientStop { position: 1; color: Theme.night ? "#080F20" : Theme.shellShadow }
             }
             Image { anchors.fill: parent; anchors.margins: 9*u; source: "assets/physical/phosphor-grain.png"; fillMode: Image.Tile; opacity: 0.055 }
         }
     }
     Rectangle { x: m; y: bodyY - g/2; width: centerX + centerW - m; height: Math.max(1,u); color: "#715F5377" }
     Rectangle { x: centerX + centerW + g/2; y: m; width: Math.max(1,u); height: win.height - 2*m; color: "#715F5377" }
+    Rectangle {
+        visible: Theme.night; anchors.fill: parent; anchors.margins: 11*u
+        radius: 16*u; color: "transparent"; border.color: "#986F59"
+    }
     // Flush slotted fasteners, clear of the playable area.
     Repeater {
         model: 4

@@ -10,7 +10,7 @@ Plate {
     signal call(string name, var args)
     radius: 8 * Theme.u
 
-    Text { anchors.horizontalCenter: parent.horizontalCenter; y: 9 * Theme.u; text: "STRUM"; color: Theme.ink; font.family: Theme.sans; font.bold: true; font.pixelSize: 15 * Theme.u; font.letterSpacing: 1.5 * Theme.u }
+    Text { anchors.horizontalCenter: parent.horizontalCenter; y: 9 * Theme.u; text: "STRUM"; color: Theme.panelPrint; font.family: Theme.sans; font.bold: true; font.pixelSize: 15 * Theme.u; font.letterSpacing: 1.5 * Theme.u }
 
     Rectangle {
         id: slot
@@ -195,12 +195,12 @@ Plate {
     // what the strip does for this track (the ENGINE group's STRIP mode) + humanize
     Column {
         anchors.horizontalCenter: parent.horizontalCenter; y: slot.y + slot.height + 8 * Theme.u; spacing: 6 * Theme.u; width: parent.width - 16 * Theme.u
-        Text { anchors.horizontalCenter: parent.horizontalCenter; text: "STRIP MODE"; color: Theme.inkSoft; font.family: Theme.narrow; font.bold: true; font.pixelSize: 9.5 * Theme.u; font.letterSpacing: 1 * Theme.u }
+        Text { anchors.horizontalCenter: parent.horizontalCenter; text: "STRIP MODE"; color: Theme.panelDetail; font.family: Theme.narrow; font.bold: true; font.pixelSize: 9.5 * Theme.u; font.letterSpacing: 1 * Theme.u }
         Choice { objectName: "stripMode"; width: parent.width; height: 30 * Theme.u; fontSize: 11 * Theme.u; cream: false; model: dk.stripOptions || []; current: dk.stripIndex || 0
             onPicked: (i) => sp.call("deskStripMode", [i]) }
-        Text { visible: st.strip && st.strip.target !== undefined; anchors.horizontalCenter: parent.horizontalCenter; text: "→ TRACK " + (((st.strip && st.strip.target) || 0) + 1); color: Theme.inkSoft; font.family: Theme.narrow; font.pixelSize: 10 * Theme.u }
+        Text { visible: st.strip && st.strip.target !== undefined; anchors.horizontalCenter: parent.horizontalCenter; text: "→ TRACK " + (((st.strip && st.strip.target) || 0) + 1); color: Theme.panelDetail; font.family: Theme.narrow; font.pixelSize: 10 * Theme.u }
         Knob { anchors.horizontalCenter: parent.horizontalCenter; dial: 32 * Theme.u; tint: Theme.brassLo; value: dk.humanize / 100; defaultValue: 0
-            label: "HUMANIZE"; readout: dk.humanize === 0 ? "OFF" : dk.humanize + "%"; showLabels: true; labelColor: Theme.inkSoft; readoutColor: Theme.ink
+            label: "HUMANIZE"; readout: dk.humanize === 0 ? "OFF" : dk.humanize + "%"; showLabels: true; labelColor: Theme.panelDetail; readoutColor: Theme.panelPrint
             onMoved: (v) => sp.call("deskHumanize", [Math.round(v * 100)]) }
     }
 }

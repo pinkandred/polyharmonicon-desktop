@@ -10,7 +10,7 @@ Plate {
     radius: 8 * Theme.u
     readonly property real pad: 12 * Theme.u
 
-    Text { x: tp.pad + 2 * Theme.u; y: 9 * Theme.u; text: "01   TRACKS"; color: Theme.ink; font.family: Theme.sans; font.bold: true; font.pixelSize: 15 * Theme.u; font.letterSpacing: 1.5 * Theme.u }
+    Text { x: tp.pad + 2 * Theme.u; y: 9 * Theme.u; text: "01   TRACKS"; color: Theme.panelPrint; font.family: Theme.sans; font.bold: true; font.pixelSize: 15 * Theme.u; font.letterSpacing: 1.5 * Theme.u }
     KeyButton { objectName: "trackPage"; anchors.right: parent.right; anchors.rightMargin: tp.pad; y: 5 * Theme.u; width: 78 * Theme.u; height: 24 * Theme.u; fontSize: 11 * Theme.u
         dark: dk.trackPage === 0; active: dk.trackPage === 1; tint: Theme.brass; text: "PAGE " + (dk.trackPage + 1) + (dk.trackPage === 0 ? " ▾" : " ▴")
         onClicked: tp.call("deskTrackPage", []) }
@@ -49,7 +49,7 @@ Plate {
     Item {
         anchors.bottom: parent.bottom; anchors.bottomMargin: 12 * Theme.u; x: tp.pad; width: parent.width - 2 * tp.pad; height: 34 * Theme.u
         readonly property bool pitched: st.trackType === "melodic" || st.trackType === "chord"
-        Text { anchors.verticalCenter: parent.verticalCenter; text: "OCTAVE"; color: Theme.ink; opacity: parent.pitched ? 1 : 0.4
+        Text { anchors.verticalCenter: parent.verticalCenter; text: "OCTAVE"; color: Theme.panelPrint; opacity: parent.pitched ? 1 : 0.4
             font.family: Theme.sans; font.bold: true; font.pixelSize: 12 * Theme.u; font.letterSpacing: 1 * Theme.u }
         Row { anchors.right: parent.right; spacing: 6 * Theme.u; opacity: parent.pitched ? 1 : 0.4
             KeyButton { physical: !Theme.studio; objectName: "octDown"; width: 40 * Theme.u; height: 32 * Theme.u; text: "−"; fontSize: 17 * Theme.u; onClicked: tp.call("deskOctave", [-1]) }

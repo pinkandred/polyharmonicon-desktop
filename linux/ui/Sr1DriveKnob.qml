@@ -15,11 +15,13 @@ Item {
 
     Canvas {
         anchors.fill: parent
+        property color markings: Theme.panelPrint
+        onMarkingsChanged: requestPaint()
         onWidthChanged: requestPaint()
         onPaint: {
             var g = getContext("2d"); g.reset()
             var c = width / 2, r0 = k.dial * 0.555, rMaj = r0 + k.dial * 0.115, rMin = r0 + k.dial * 0.065, rNum = r0 + k.dial * 0.255
-            g.strokeStyle = "#2A2418"; g.fillStyle = "#2A2418"
+            g.strokeStyle = Theme.panelPrint; g.fillStyle = Theme.panelPrint
             g.font = "bold " + Math.round(8.5 * Theme.u) + "px '" + Theme.narrow + "'"; g.textAlign = "center"; g.textBaseline = "middle"
             for (var i = 0; i <= 20; i++) {
                 var a = (-135 + i * 13.5) * Math.PI / 180, s = Math.sin(a), co = -Math.cos(a), major = i % 2 === 0

@@ -20,7 +20,33 @@ Item {
     Plate {
         id: head
         width: parent.width; height: parent.height * 0.185; radius: 6 * Theme.u; screws: true
+        // Eight stars mark pairs of sixteenths. Only the moving highlight changes.
+        Item {
+            id: sky
+            visible: Theme.night; width: parent.width-30*Theme.u; height: 43*Theme.u
+            anchors.horizontalCenter: parent.horizontalCenter; y: 6*Theme.u
+            readonly property var pathY: [0.63,0.3,0.54,0.82,0.31,0.47,0.17,0.69]
+            readonly property int cursor: visible && tp.st.playing && tp.dk.seq.playCol >= 0 ? Math.floor(tp.dk.seq.playCol/2)%8 : -1
+            Repeater {
+                model: sky.visible ? 8 : 0
+                Item {
+                    x: index*sky.width/7; y: sky.pathY[index]*sky.height
+                    readonly property bool lit: index === sky.cursor
+                    Rectangle {
+                        visible: index < 7; transformOrigin: Item.Left
+                        readonly property real dy: ((sky.pathY[index+1] || 0)-sky.pathY[index])*sky.height
+                        width: Math.hypot(sky.width/7,dy); height: Math.max(1,Theme.u)
+                        rotation: Math.atan2(dy,sky.width/7)*180/Math.PI; color: "#809AB6"
+                    }
+                    Rectangle { anchors.centerIn: parent; width: parent.lit ? 14*Theme.u : (index%3===0 ? 8 : 5)*Theme.u
+                        height: width; radius: width/2; color: parent.lit ? Theme.lcd : Theme.amber
+                        Behavior on width { NumberAnimation { duration: 70 } }
+                    }
+                }
+            }
+        }
         Row {
+            visible: !Theme.night
             anchors.horizontalCenter: parent.horizontalCenter; y: 10*Theme.u; spacing: 4*Theme.u
             Repeater { model: 25
                 Rectangle { width: 4*Theme.u; height: 36*Theme.u; radius: width/2; color: "#EFE9FF"
@@ -28,8 +54,8 @@ Item {
                 }
             }
         }
-        Text { x: 12*Theme.u; y: 58*Theme.u; text: "SR–1"; color: Theme.ink; font.family: Theme.sans; font.bold: true; font.pixelSize: 29*Theme.u; font.letterSpacing: -Theme.u }
-        Text { anchors.right: parent.right; anchors.rightMargin: 12*Theme.u; y: 70*Theme.u; text: "STEREO TAPE"; color: Theme.ink; font.family: Theme.mono; font.pixelSize: 13*Theme.u; font.letterSpacing: 1.5*Theme.u }
+        Text { x: 12*Theme.u; y: 58*Theme.u; text: "SR–1"; color: Theme.panelPrint; font.family: Theme.sans; font.bold: true; font.pixelSize: 29*Theme.u; font.letterSpacing: -Theme.u }
+        Text { anchors.right: parent.right; anchors.rightMargin: 12*Theme.u; y: 70*Theme.u; text: "STEREO TAPE"; color: Theme.panelPrint; font.family: Theme.mono; font.pixelSize: 13*Theme.u; font.letterSpacing: 1.5*Theme.u }
         Rectangle {
             anchors.horizontalCenter: parent.horizontalCenter; y: 100*Theme.u; width: head.width-18*Theme.u; height: 38*Theme.u
             radius: 6*Theme.u; color: Theme.petrolDeep
@@ -174,7 +200,7 @@ Item {
         y: tr.y + tr.height + tp.seam; width: parent.width; height: parent.height - y; radius: 12 * Theme.u; screws: true
         Rectangle { x: parent.width / 2; y: 5 * Theme.u; width: Theme.u; height: parent.height - 10 * Theme.u; color: "#7D7292"; opacity: 0.6 }
         Item { x: 8 * Theme.u; width: parent.width / 2 - 10 * Theme.u; height: parent.height
-            Text { x: 8 * Theme.u; y: 14 * Theme.u; text: "TAPE"; color: Theme.ink; font.family: Theme.sans; font.bold: true; font.pixelSize: 14 * Theme.u; font.letterSpacing: 1.2 * Theme.u }
+            Text { x: 8 * Theme.u; y: 14 * Theme.u; text: "TAPE"; color: Theme.panelPrint; font.family: Theme.sans; font.bold: true; font.pixelSize: 14 * Theme.u; font.letterSpacing: 1.2 * Theme.u }
 
             Item { id: lamp; visible: Theme.studio; x: 10 * Theme.u; y: 43 * Theme.u; width: 16 * Theme.u; height: width
                 property real lit: tape.on ? 1 : 0
@@ -191,7 +217,7 @@ Item {
                     gradient: Gradient { GradientStop { position: 0; color: tape.on ? "#FFF4AF" : "#805B33" } GradientStop { position: 1; color: tape.on ? "#ED7A27" : "#493119" } }
                 }
             }
-            Text { x: 34 * Theme.u; y: 45 * Theme.u; text: tape.on ? "ON" : "OFF"; color: Theme.inkSoft; font.family: Theme.narrow; font.bold: true; font.pixelSize: 11 * Theme.u }
+            Text { x: 34 * Theme.u; y: 45 * Theme.u; text: tape.on ? "ON" : "OFF"; color: Theme.panelDetail; font.family: Theme.narrow; font.bold: true; font.pixelSize: 11 * Theme.u }
             Item { objectName: "tapeSwitch"; x: 6 * Theme.u; y: 69 * Theme.u; width: 68 * Theme.u; height: 34 * Theme.u
                 Rectangle { anchors.fill: parent; radius: height/2; color: Theme.petrolDeep
                     Rectangle { x: tape.on ? parent.width-width-4*Theme.u : 4*Theme.u; y: 4*Theme.u; height: parent.height-8*Theme.u; width: height; radius: width/2
@@ -201,7 +227,7 @@ Item {
                 }
                 MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: tp.call("deskTape", [!tape.on]) }
             }
-            Text { x: 8 * Theme.u; y: parent.height - 69 * Theme.u; text: "SPEED (IPS)"; color: Theme.ink; font.family: Theme.narrow; font.bold: true; font.pixelSize: 10.5 * Theme.u; font.letterSpacing: 0.7 * Theme.u }
+            Text { x: 8 * Theme.u; y: parent.height - 69 * Theme.u; text: "SPEED (IPS)"; color: Theme.panelPrint; font.family: Theme.narrow; font.bold: true; font.pixelSize: 10.5 * Theme.u; font.letterSpacing: 0.7 * Theme.u }
             Rectangle { x: 5 * Theme.u; y: parent.height - 51 * Theme.u; width: parent.width - 12 * Theme.u; height: 42 * Theme.u; radius: 4 * Theme.u; color: Theme.petrolDeep; border.color: Theme.ink; border.width: Theme.u }
             Row { x: 10 * Theme.u; y: parent.height - 46 * Theme.u; spacing: 4 * Theme.u
                 Repeater { model: [15, 30]
@@ -212,11 +238,11 @@ Item {
             }
         }
         Item { x: parent.width / 2 + 4 * Theme.u; width: parent.width / 2 - 14 * Theme.u; height: parent.height
-            Text { anchors.horizontalCenter: parent.horizontalCenter; y: 14 * Theme.u; text: "DRIVE"; color: Theme.ink; font.family: Theme.sans; font.bold: true; font.pixelSize: 14 * Theme.u; font.letterSpacing: 1.2 * Theme.u }
-            Text { anchors.horizontalCenter: parent.horizontalCenter; y: 32 * Theme.u; text: "RECORD LEVEL"; color: Theme.inkSoft; font.family: Theme.narrow; font.pixelSize: 9 * Theme.u; font.letterSpacing: 0.8 * Theme.u }
+            Text { anchors.horizontalCenter: parent.horizontalCenter; y: 14 * Theme.u; text: "DRIVE"; color: Theme.panelPrint; font.family: Theme.sans; font.bold: true; font.pixelSize: 14 * Theme.u; font.letterSpacing: 1.2 * Theme.u }
+            Text { anchors.horizontalCenter: parent.horizontalCenter; y: 32 * Theme.u; text: "RECORD LEVEL"; color: Theme.panelDetail; font.family: Theme.narrow; font.pixelSize: 9 * Theme.u; font.letterSpacing: 0.8 * Theme.u }
             Sr1DriveKnob { objectName: "tapeDrive"; x: (parent.width - width) / 2; y: 52 * Theme.u; dial: 60 * Theme.u; value: tape.drive; defaultValue: 0.4
                 onMoved: (v) => tp.call("deskTapeDrive", [v]) }
-            Text { anchors.horizontalCenter: parent.horizontalCenter; y: parent.height - 24 * Theme.u; text: "GAIN"; color: Theme.ink; font.family: Theme.narrow; font.bold: true; font.pixelSize: 10 * Theme.u; font.letterSpacing: 1 * Theme.u }
+            Text { anchors.horizontalCenter: parent.horizontalCenter; y: parent.height - 24 * Theme.u; text: "GAIN"; color: Theme.panelPrint; font.family: Theme.narrow; font.bold: true; font.pixelSize: 10 * Theme.u; font.letterSpacing: 1 * Theme.u }
         }
     }
 }

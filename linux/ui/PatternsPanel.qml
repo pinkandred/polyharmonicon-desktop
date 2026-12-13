@@ -10,7 +10,7 @@ Plate {
     radius: 8 * Theme.u
     readonly property real pad: 12 * Theme.u
 
-    Text { x: pp.pad + 2 * Theme.u; y: 9 * Theme.u; text: "02   PATTERNS"; color: Theme.ink; font.family: Theme.sans; font.bold: true; font.pixelSize: 15 * Theme.u; font.letterSpacing: 1.5 * Theme.u }
+    Text { x: pp.pad + 2 * Theme.u; y: 9 * Theme.u; text: "02   PATTERNS"; color: Theme.panelPrint; font.family: Theme.sans; font.bold: true; font.pixelSize: 15 * Theme.u; font.letterSpacing: 1.5 * Theme.u }
 
     Grid {
         id: cards

@@ -10,7 +10,7 @@ Item {
     Rectangle {
         visible: p.inset; anchors.fill: parent; radius: p.radius
         color: Theme.shellShadow; border.color: "#847995"
-        Rectangle { anchors.fill: parent; anchors.topMargin: 3*Theme.u; radius: p.radius; color: Theme.darker(Theme.shell,0.05) }
+        Rectangle { anchors.fill: parent; anchors.topMargin: 3*Theme.u; radius: p.radius; color: Theme.night ? "#213957" : Theme.darker(Theme.shell,0.05) }
     }
     Item { id: inner; anchors.fill: parent }
 }
