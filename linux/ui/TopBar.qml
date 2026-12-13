@@ -2,7 +2,7 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 
-// Global transport + project information (cream faceplate, transport keys on a dark strip).
+
 Plate {
     id: bar
     property var st
@@ -13,35 +13,33 @@ Plate {
 
     RowLayout {
         id: rowL
-        anchors.fill: parent; anchors.leftMargin: 26 * Theme.u; anchors.rightMargin: 26 * Theme.u; spacing: 12 * Theme.u
+        anchors.fill: parent; anchors.leftMargin: 5 * Theme.u; anchors.rightMargin: 5 * Theme.u; spacing: 12 * Theme.u
 
         // ---- logo + wordmark ----
         Item {
             Layout.fillWidth: true; Layout.minimumWidth: 200 * Theme.u; Layout.fillHeight: true
-            Logo { id: logo; x: 4 * Theme.u; anchors.verticalCenter: parent.verticalCenter; size: 64 * Theme.u }
+            Logo { x: 4*Theme.u; size: 68*Theme.u; anchors.verticalCenter: parent.verticalCenter }
             Column {
-                x: 92 * Theme.u; width: parent.width - 92 * Theme.u; anchors.verticalCenter: parent.verticalCenter; spacing: 6 * Theme.u
-                Text { width: parent.width; text: "POLYHARMONICON"; color: Theme.ink; font.family: Theme.sans; font.bold: true
-                    font.pixelSize: 31 * Theme.u; minimumPixelSize: 6; fontSizeMode: Text.HorizontalFit; font.letterSpacing: 3 * Theme.u; elide: Text.ElideNone }
-                Text { width: parent.width; text: "SEQUENCER  /  SYNTHESIZER  /  TAPE"; color: Theme.inkSoft; font.family: Theme.narrow
-                    font.pixelSize: 13 * Theme.u; minimumPixelSize: 8; fontSizeMode: Text.HorizontalFit; font.letterSpacing: 2 * Theme.u }
+                x: 88*Theme.u; width: parent.width-x; anchors.verticalCenter: parent.verticalCenter; spacing: 2*Theme.u
+                Text { width: parent.width; text: "polyharmonicon"; font.family: Theme.sans; font.bold: true
+                    color: Theme.ink; font.letterSpacing: -2*Theme.u; font.pixelSize: 48*Theme.u; fontSizeMode: Text.HorizontalFit; minimumPixelSize: 8 }
+                Text { text: "SYNTHESIS   +   SEQUENCE   +   TAPE"; color: Theme.inkSoft; font.family: Theme.mono
+                    width: parent.width; font.pixelSize: 11*Theme.u; font.letterSpacing: 1.9*Theme.u; fontSizeMode: Text.HorizontalFit; minimumPixelSize: 6 }
             }
         }
 
         // ---- transport ----
         Rectangle {
             id: tstrip
-            Layout.preferredWidth: 292 * Theme.u; Layout.preferredHeight: 68 * Theme.u; radius: 6 * Theme.u; color: Theme.petrolDeep
-            border.color: "#031012"; border.width: Theme.u * 1.5
-            BorderImage { visible: Theme.studio; x: 0; y: 0; width: tstrip.width * k; height: tstrip.height * k; scale: 1 / k; readonly property real k: 3 / Math.min(1, Theme.u); transformOrigin: Item.TopLeft
-                source: "assets/skin/screen-frame.png"; border { left: 40; right: 40; top: 40; bottom: 40 }
-                horizontalTileMode: BorderImage.Stretch; verticalTileMode: BorderImage.Stretch; smooth: true }
+            Layout.preferredWidth: 252 * Theme.u; Layout.preferredHeight: 82 * Theme.u; radius: 6 * Theme.u; color: "transparent"
+            border.width: 0
+
             Row {
-                anchors.centerIn: parent; spacing: 4 * Theme.u
-                KeyButton { physical: true; id: playKey; objectName: "playKey"; width: 82 * Theme.u; height: 40 * Theme.u; art: Theme.studio ? "assets/skin/transport-play.png" : ""; artLit: Theme.studio ? "assets/skin/transport-play-lit.png" : ""; glowColor: "#35E8DA"; active: st.playing; capColor: "#0A4A3A"; inkColor: "#BFEFE0"; text: "▶"; fontSize: 27 * Theme.u
+                anchors.centerIn: parent; spacing: 17 * Theme.u
+                KeyButton { dark: false; id: playKey; objectName: "playKey"; width: 64 * Theme.u; height: 64 * Theme.u; glowColor: "#DFFF51"; active: st.playing; symbol: "play"; fontSize: 27 * Theme.u
                     onClicked: bar.call("togglePlay", []) }
-                KeyButton { physical: true; objectName: "stopKey"; width: 82 * Theme.u; height: 40 * Theme.u; art: Theme.studio ? "assets/skin/transport-stop.png" : ""; capColor: "#E8D8B3"; text: "■"; fontSize: 25 * Theme.u; onClicked: bar.call("stop", []) }
-                KeyButton { physical: true; objectName: "recKey"; width: 82 * Theme.u; height: 40 * Theme.u; art: Theme.studio ? "assets/skin/transport-rec.png" : ""; artLit: Theme.studio ? "assets/skin/transport-rec-lit.png" : ""; glowColor: "#FF5A2A"; active: st.recording; capColor: "#A81D14"; inkColor: "#FFF0CD"; text: "●"; fontSize: 27 * Theme.u
+                KeyButton { dark: false; objectName: "stopKey"; width: 64 * Theme.u; height: 64 * Theme.u; symbol: "stop"; fontSize: 25 * Theme.u; onClicked: bar.call("stop", []) }
+                KeyButton { dark: false; objectName: "recKey"; width: 64 * Theme.u; height: 64 * Theme.u; glowColor: "#FF5A2A"; active: st.recording; symbol: "record"; inkColor: "#C42B50"; fontSize: 27 * Theme.u
                     onClicked: bar.call("toggleRecord", []) }
             }
         }
@@ -51,9 +49,7 @@ Plate {
             id: bpm
             objectName: "bpm"
             Layout.preferredWidth: 104 * Theme.u; Layout.preferredHeight: 68 * Theme.u; radius: 6 * Theme.u; color: Theme.petrolDeep; border.color: "#031012"; border.width: Theme.u * 1.5
-            BorderImage { visible: Theme.studio && true; x: 0; y: 0; width: bpm.width * k; height: bpm.height * k; scale: 1 / k; readonly property real k: 3 / Math.min(1, Theme.u); transformOrigin: Item.TopLeft
-        source: "assets/skin/screen-frame.png"; border { left: 40; right: 40; top: 40; bottom: 40 }
-        horizontalTileMode: BorderImage.Stretch; verticalTileMode: BorderImage.Stretch; smooth: true }
+
             Column { anchors.centerIn: parent; spacing: 0
                 GlowText { anchors.horizontalCenter: parent.horizontalCenter; text: (st.bpm || 128).toFixed(1); color: Theme.lcd; font.family: Theme.sans; font.bold: true; font.pixelSize: 27 * Theme.u }
                 Text { anchors.horizontalCenter: parent.horizontalCenter; text: "BPM"; color: Theme.lcdFaint; font.family: Theme.narrow; font.pixelSize: 11 * Theme.u; font.letterSpacing: 1.5 * Theme.u }

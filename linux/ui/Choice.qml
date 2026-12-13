@@ -15,13 +15,9 @@ Item {
 
     Rectangle {
         anchors.fill: parent; radius: 4 * Theme.u
-        color: c.cream ? Theme.cream : "#08262A"; border.color: c.cream ? Theme.creamEdge : "#031012"; border.width: Math.max(1, Theme.u)
+        color: c.cream ? Theme.cream : "#2B243D"; border.color: c.cream ? Theme.creamEdge : "#1A142B"; border.width: Math.max(1, Theme.u)
         Rectangle { anchors.fill: parent; anchors.margins: Theme.u; radius: 3 * Theme.u; color: "transparent"; border.color: Theme.alpha("#FFFFFF", 0.05) }
     }
-    // studio skin: enamel display bezel with a brass lip around the petrol field
-    BorderImage { visible: Theme.studio && !c.cream && c.height >= 34 * Theme.u; x: 0; y: 0; width: c.width * k; height: c.height * k; scale: 1 / k; readonly property real k: 3 / Math.min(1, Theme.u); transformOrigin: Item.TopLeft
-        source: "assets/skin/screen-frame.png"; border { left: 40; right: 40; top: 40; bottom: 40 }
-        horizontalTileMode: BorderImage.Stretch; verticalTileMode: BorderImage.Stretch; smooth: true }
     Column {
         anchors.verticalCenter: parent.verticalCenter; x: (Theme.studio && !c.cream && c.height >= 34 * Theme.u ? 13 : 9) * Theme.u; spacing: -1 * Theme.u
         Text { visible: c.caption.length > 0; text: c.caption; color: c.cream ? Theme.inkFaint : Theme.screenFaint
@@ -45,7 +41,7 @@ Item {
             y = Math.max(4, Math.min(p.y + c.height + 2 * Theme.u, Overlay.overlay.height - height - 4))
         }
         closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutside
-        background: Rectangle { color: "#08262A"; radius: 4 * Theme.u; border.color: Theme.brass; border.width: Math.max(1, Theme.u) }
+        background: Rectangle { color: "#2B243D"; radius: 4 * Theme.u; border.color: Theme.brass; border.width: Math.max(1, Theme.u) }
         contentItem: ListView {
             implicitHeight: Math.min(contentHeight, 320 * Theme.u); clip: true; model: c.model
             delegate: Rectangle {

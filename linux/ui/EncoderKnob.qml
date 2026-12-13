@@ -45,8 +45,23 @@ Item {
             }
         } }
     Rectangle { visible: k.scaled; x: k.width * (0.5 - k.discFrac / 2 + 0.03); y: k.height * (0.5 - k.discFrac / 2 + 0.06); width: k.width * k.discFrac * 0.97; height: width; radius: width / 2; color: "#66000000" }
-    Image { visible: k.style === "brass" || k.style === "bakelite"; width: k.width * k.discFrac; height: width; x: (k.width - width) / 2; y: x
-        source: "assets/skin/knob-" + k.style + ".png"; mipmap: true; smooth: true; rotation: k.angle }
+    Rectangle {
+        visible: k.style === "brass" || k.style === "bakelite"
+        anchors.centerIn: parent; width: k.width*k.discFrac; height: width; radius: width/2
+        color: "#191425"; border.color: "#0D0914"
+        Rectangle {
+            anchors.fill: parent; anchors.margins: 2*Theme.u; radius: width/2
+            gradient: Gradient {
+                GradientStop { position: 0; color: "#8C809E" }
+                GradientStop { position: 0.15; color: "#5E536F" }
+                GradientStop { position: 1; color: "#37304C" }
+            }
+        }
+        Item { anchors.fill: parent; rotation: k.angle
+            Rectangle { anchors.horizontalCenter: parent.horizontalCenter; y: Theme.u; width: Math.max(2,2.5*Theme.u)
+                height: parent.height*0.36; radius: width/2; color: Theme.lcd }
+        }
+    }
     // an LFO is waiting for a target: the knob's tint comes in as the armed highlight
     Rectangle { visible: k.scaled && Qt.colorEqual(k.tint, "#FFE9A0"); anchors.centerIn: parent; width: k.width * k.discFrac * 1.1; height: width; radius: width / 2
         color: "transparent"; border.color: "#FFE9A0"; border.width: Math.max(1.5, k.width * 0.035); opacity: 0.9 }

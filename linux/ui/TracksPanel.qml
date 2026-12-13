@@ -10,13 +10,13 @@ Plate {
     radius: 8 * Theme.u
     readonly property real pad: 12 * Theme.u
 
-    Text { x: tp.pad + 2 * Theme.u; y: 9 * Theme.u; text: "TRACKS"; color: Theme.ink; font.family: Theme.sans; font.bold: true; font.pixelSize: 15 * Theme.u; font.letterSpacing: 1.5 * Theme.u }
+    Text { x: tp.pad + 2 * Theme.u; y: 9 * Theme.u; text: "01   TRACKS"; color: Theme.ink; font.family: Theme.sans; font.bold: true; font.pixelSize: 15 * Theme.u; font.letterSpacing: 1.5 * Theme.u }
     KeyButton { objectName: "trackPage"; anchors.right: parent.right; anchors.rightMargin: tp.pad; y: 5 * Theme.u; width: 78 * Theme.u; height: 24 * Theme.u; fontSize: 11 * Theme.u
         dark: dk.trackPage === 0; active: dk.trackPage === 1; tint: Theme.brass; text: "PAGE " + (dk.trackPage + 1) + (dk.trackPage === 0 ? " ▾" : " ▴")
         onClicked: tp.call("deskTrackPage", []) }
 
     Column {
-        x: tp.pad; y: 36 * Theme.u; spacing: 3 * Theme.u
+        x: tp.pad; y: 36 * Theme.u; spacing: 4 * Theme.u
         Repeater {
             model: 8
             delegate: Item {
@@ -26,16 +26,16 @@ Plate {
                 readonly property var ti: dk.tracks[trk]
                 readonly property bool sel: st.track === trk
                 readonly property color tc: Theme.track[trk]
-                width: tp.width - 2 * tp.pad; height: 31 * Theme.u
+                width: tp.width - 2 * tp.pad; height: (tp.height - 117*Theme.u)/8
                 Rectangle {
                     anchors.fill: parent; radius: 4 * Theme.u
                     gradient: Gradient { orientation: Gradient.Vertical
-                        GradientStop { position: 0; color: row.sel ? Theme.petrolHi : (rowMa.containsMouse ? Theme.creamHi : Theme.creamLo) }
-                        GradientStop { position: 1; color: row.sel ? Theme.petrolDeep : Theme.cream } }
-                    border.color: row.sel ? Theme.darker(row.tc, 0.35) : Theme.creamShade; border.width: row.sel ? Math.max(1.5, Theme.u * 1.5) : 1
+                        GradientStop { position: 0; color: row.sel ? Theme.petrolHi : (rowMa.containsMouse ? Theme.creamHi : "#E3DEEF") }
+                        GradientStop { position: 1; color: row.sel ? Theme.petrolDeep : "#CAC3DC" } }
+                    border.color: row.sel ? Theme.ink : "#9389A5"; border.width: row.sel ? Math.max(1.5, Theme.u * 1.5) : 1
                 }
                 Text { x: 9 * Theme.u; anchors.verticalCenter: parent.verticalCenter; text: row.trk + 1; color: row.sel ? Theme.amber : Theme.ink; font.family: Theme.sans; font.bold: true; font.pixelSize: 12 * Theme.u }
-                Rectangle { x: 30 * Theme.u; anchors.verticalCenter: parent.verticalCenter; width: 12 * Theme.u; height: 12 * Theme.u; radius: 3 * Theme.u
+                Rectangle { x: 30 * Theme.u; anchors.verticalCenter: parent.verticalCenter; width: 10 * Theme.u; height: 10 * Theme.u; radius: 5 * Theme.u
                     color: row.tc; border.color: Theme.darker(row.tc, 0.4); border.width: 1; opacity: row.ti.muted ? 0.35 : 1 }
                 Text { x: 52 * Theme.u; anchors.verticalCenter: parent.verticalCenter; text: row.ti.name
                     color: row.sel ? Theme.creamHi : Theme.ink; opacity: row.ti.muted ? 0.45 : 1; font.family: Theme.sans; font.bold: row.sel; font.pixelSize: 12.5 * Theme.u; font.letterSpacing: 0.8 * Theme.u }

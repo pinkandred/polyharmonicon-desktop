@@ -16,26 +16,26 @@ Canvas {
     onWidthChanged: requestPaint(); onHeightChanged: requestPaint(); onDisabledFromChanged: requestPaint()
     onPaint: {
         var c = getContext("2d"); c.reset()
-        c.fillStyle = "#082426"; c.fillRect(0, 0, width, height)
+        c.fillStyle = "#211B30"; c.fillRect(0, 0, width, height)
         var cw = width / cols, rh = height / rows
         for (var r = 0; r < rows; r++) {
             var t = rowTint.length > r ? rowTint[r] : 0
-            c.fillStyle = t === 1 ? "rgba(120,190,170,0.055)" : t === 2 ? "rgba(0,0,0,0.20)" : t === 3 ? "rgba(232,206,131,0.075)" : "rgba(0,0,0,0)"
+            c.fillStyle = t === 1 ? "rgba(120,190,170,0.055)" : t === 2 ? "rgba(0,0,0,0.20)" : t === 3 ? "rgba(190,164,228,0.075)" : "rgba(0,0,0,0)"
             if (t) c.fillRect(0, r * rh, width, rh)
         }
         // alternate bars carry a faint wash, so in the 32 / 64-step views the bar a note belongs to reads at a glance
         for (var b = Math.floor(firstStep / bar); b * bar < firstStep + cols; b++) {
             if (b % 2 === 0) continue
             var x0 = Math.max(0, (b * bar - firstStep) * cw), x1 = Math.min(width, ((b + 1) * bar - firstStep) * cw)
-            c.fillStyle = "rgba(160,220,200,0.035)"; c.fillRect(x0, 0, x1 - x0, height)
+            c.fillStyle = "rgba(211,183,254,0.035)"; c.fillRect(x0, 0, x1 - x0, height)
         }
         // horizontal hairlines (very quiet)
-        c.strokeStyle = "rgba(90,150,140,0.10)"; c.lineWidth = 1
+        c.strokeStyle = "rgba(180,151,218,0.10)"; c.lineWidth = 1
         for (var r2 = 1; r2 < rows; r2++) { c.beginPath(); c.moveTo(0, Math.round(r2 * rh) + 0.5); c.lineTo(width, Math.round(r2 * rh) + 0.5); c.stroke() }
         for (var k = 1; k < cols; k++) {
             var abs = firstStep + k
             var isBar = abs % bar === 0, isBeat = abs % beat === 0
-            c.strokeStyle = isBar ? "rgba(232,202,106,0.78)" : isBeat ? "rgba(216,186,91,0.52)" : "rgba(90,150,140,0.10)"
+            c.strokeStyle = isBar ? "rgba(226,245,154,0.78)" : isBeat ? "rgba(186,165,214,0.52)" : "rgba(180,151,218,0.10)"
             c.lineWidth = isBar ? 1.6 : 1
             c.beginPath(); c.moveTo(Math.round(k * cw) + 0.5, 0); c.lineTo(Math.round(k * cw) + 0.5, height); c.stroke()
         }

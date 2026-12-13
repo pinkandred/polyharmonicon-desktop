@@ -1,8 +1,7 @@
 pragma Singleton
 import QtQuick
 
-// Design tokens for the desktop faceplate: pristine late-60s equipment — cream faceplate, petrol working
-// surfaces, restrained wood and brass, soft pastel accents.
+// Orbit desktop palette. Shared token names keep existing editor bindings intact.
 QtObject {
     property real designW: 1672              // window width in design units (layout decisions)
     property real u: 1                       // px per design unit; bound by Main.qml
@@ -12,34 +11,33 @@ QtObject {
     readonly property color creamLo: "#CABC9F"
     readonly property color creamEdge: "#948366"
     readonly property color creamShade: "#B9A57C"
-    readonly property color ink: "#26261F"
-    readonly property color inkSoft: "#4A4636"
-    readonly property color inkFaint: "#7A705A"
+    readonly property color ink: "#272139"
+    readonly property color inkSoft: "#49415E"
+    readonly property color inkFaint: "#685E79"
     // working surfaces
-    readonly property color petrolHi: "#1C4137"
-    readonly property color petrol: "#14332E"
-    readonly property color petrolLo: "#0A241F"
-    readonly property color petrolDeep: "#061A16"
+    readonly property color petrolHi: "#443B58"
+    readonly property color petrol: "#2C253E"
+    readonly property color petrolLo: "#211B32"
+    readonly property color petrolDeep: "#161225"
     readonly property color grid: "#1B4746"
     readonly property color gridBeat: "#2A5F5C"
     readonly property color gridBar: "#3C7A72"
-    readonly property color screenInk: "#DCE8D8"
-    readonly property color screenDim: "#8FB0A6"
-    readonly property color screenFaint: "#5C8079"
-    // Illuminated readouts only (curves, display text, page titles on the dark screens; never buttons): studio = green phosphor, classic = the pale ink above
-    readonly property color lcd: studio ? "#A9F3BC" : screenInk
-    readonly property color lcdDim: studio ? "#86C9A3" : screenDim
-    readonly property color lcdFaint: studio ? "#75A78F" : screenFaint
-    readonly property color screenGlow: "#91E5AA"
-    // Amber marks a selected control. Coral marks the active pattern and the record path.
-    readonly property color amber: "#F6BC58"
-    readonly property color coral: "#EC7958"
+    readonly property color screenInk: "#F6F1FF"
+    readonly property color screenDim: "#C3B9DC"
+    readonly property color screenFaint: "#A69ABD"
+    // Illuminated readouts only (curves, display text, page titles on the dark screens; never buttons): studio = citron phosphor, classic = the pale ink above
+    readonly property color lcd: studio ? "#E4FF60" : screenInk
+    readonly property color lcdDim: studio ? "#D2E497" : screenDim
+    readonly property color lcdFaint: studio ? "#AFA6C3" : screenFaint
+    readonly property color screenGlow: "#DCFF64"
+    // Citron marks a selected control. Coral marks the active pattern and the record path.
+    readonly property color amber: "#E1FC53"
+    readonly property color coral: "#FC897F"
     // hardware
-    // Skin: "studio" = generated walnut / enamel plate / brass-bezel keys (assets/skin); "classic" = the previous procedural + photo look.
-    // One switch, nothing else changes: set to "classic" to revert every skinned element at once.
+    // Legacy editor switches retained for the engine and effects surfaces.
     readonly property string skin: "studio"
     readonly property bool studio: skin === "studio"
-    // performance pads under the studio skin: "rubber" | "bakelite" | "glass" | "classic" (the moulded cream cap)
+    // Pad spacing preset for the workspace layouts.
     readonly property string padStyle: "bakelite"
     readonly property color brass: "#DCC896"
     readonly property color brassHi: "#F2E7CE"
@@ -51,7 +49,7 @@ QtObject {
     readonly property color playGreen: "#1F5A4C"
     readonly property color modeHot: "#E5502E"
     // pastel accents (soft, never saturated RGB)
-    readonly property var trackBase: ["#C58E80", "#C5A17D", "#C7B779", "#8DB49C", "#79AAA9", "#8EAABD", "#AC9BB8", "#BC98AA"]
+    readonly property var trackBase: ["#F598A0", "#C5A17D", "#C7B779", "#8DB49C", "#79AAA9", "#8EAABD", "#AC9BB8", "#BC98AA"]
     // sixteen tracks: page 2 (tracks 9–16) repeats the eight accents in order, so a page is always eight distinct colours
     readonly property var track: trackBase.concat(trackBase)
     readonly property var pattern: ["#5FB79A", "#2E7F6A", "#E3B94E", "#E4795C",

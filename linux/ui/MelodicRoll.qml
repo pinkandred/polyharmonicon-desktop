@@ -106,11 +106,11 @@ Item {
                 y: index * roll.cellH; width: keys.width; height: roll.cellH
                 readonly property bool black: modelData.black === true
                 Rectangle { anchors.fill: parent; anchors.bottomMargin: 1
-                    color: black ? "#0B1F21" : (modelData.root ? "#C9C2A2" : "#B7BFAE"); opacity: black ? 1 : 0.88
+                    color: black ? "#0B1F21" : (modelData.root ? "#E3D9F0" : "#BDB3D1"); opacity: black ? 1 : 0.88
                     border.color: "#061516"; border.width: 0.5 }
                 Text { anchors.verticalCenter: parent.verticalCenter; anchors.right: parent.right; anchors.rightMargin: 5 * Theme.u
                     visible: !black && roll.cellH > 9 * Theme.u
-                    text: modelData.label; color: modelData.root ? "#1B2A20" : "#33463D"; font.family: Theme.mono; font.bold: modelData.root
+                    text: modelData.label; color: modelData.root ? "#201730" : "#38294F"; font.family: Theme.mono; font.bold: modelData.root
                     font.pixelSize: Math.min(Math.max(9, 11 * Theme.u), roll.cellH * 0.75) }
             }
         }

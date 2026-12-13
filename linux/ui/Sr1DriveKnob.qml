@@ -1,8 +1,8 @@
 import QtQuick
 
-// SR-1 DRIVE / record level. Studio skin: a strict top-down generated knob (assets/skin/sr1-drive-top.png) so it spins true about its centre; classic: the supplied photographic asset (assets/physical/sr1-drive-knob.png: petrol brushed cap, knurled brass
-// skirt, cap screw, index bar); it turns about its centre, so the index bar and cap screw travel with it. The 0–10 calibration is printed on the
-// stationary panel around it. value 0…1 sweeps −135° … +135°. Drag vertically (Shift/Ctrl = fine), wheel = fine, double-click = reset.
+
+// SR-1 record level. The index turns against the fixed calibration ring.
+
 Item {
     id: k
     property real value: 0
@@ -29,15 +29,21 @@ Item {
             }
         }
     }
-    // contact shadow, then the supplied knob
+
     Rectangle { x: (k.span - k.dial) / 2 + Theme.u * 1.5; y: (k.span - k.dial) / 2 + Theme.u * 3; width: k.dial; height: width; radius: width / 2; color: "#40000000" }
-    Image {
+    Rectangle {
         id: body
-        objectName: "sr1KnobBody"
-        width: k.dial; height: k.dial; x: (k.span - k.dial) / 2; y: x
-        source: Theme.studio ? "assets/skin/sr1-drive-top.png" : "assets/physical/sr1-drive-knob.png"; mipmap: true; smooth: true
+        objectName: "sr1KnobBody"; width: k.dial; height: width; radius: width/2
+        x: (k.span-k.dial)/2; y: x; color: Theme.ink
         rotation: k.angle
         Behavior on rotation { enabled: !ma.pressed; NumberAnimation { duration: 45 } }
+        Repeater { model: 36
+            Item { anchors.fill: parent; rotation: index*10
+                Rectangle { anchors.horizontalCenter: parent.horizontalCenter; y: Theme.u; width: 2*Theme.u; height: 4*Theme.u; color: "#726880" }
+            }
+        }
+        Rectangle { anchors.fill: parent; anchors.margins: 5*Theme.u; radius: width/2; color: "#473D60"; border.color: "#746A82" }
+        Rectangle { anchors.horizontalCenter: parent.horizontalCenter; y: 3*Theme.u; width: 3*Theme.u; height: k.dial*0.33; color: Theme.amber }
     }
     MouseArea {
         id: ma

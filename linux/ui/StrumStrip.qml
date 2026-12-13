@@ -16,28 +16,28 @@ Plate {
         id: slot
         objectName: "strumSlot"
         x: 12 * Theme.u; y: 38 * Theme.u; width: parent.width - 24 * Theme.u; height: parent.height - 38 * Theme.u - 158 * Theme.u
-        radius: 5 * Theme.u; color: "#071514"; border.color: "#64583D"; border.width: Theme.u
+        radius: 5 * Theme.u; color: "#211C31"; border.color: "#594D71"; border.width: Theme.u
         clip: true
 
         // Machined retaining rails and an inset, unlit phosphor target. All highlights
         // belong to the glass/enclosure and stay fixed when the beam moves.
         Rectangle { x: 2 * Theme.u; y: Theme.u; width: parent.width - 4 * Theme.u; height: parent.height - 2 * Theme.u; radius: 4 * Theme.u
             gradient: Gradient { orientation: Gradient.Horizontal
-                GradientStop { position: 0; color: "#8E8061" }
-                GradientStop { position: 0.045; color: "#D7C69C" }
-                GradientStop { position: 0.09; color: "#26352D" }
-                GradientStop { position: 0.18; color: "#091C19" }
-                GradientStop { position: 0.82; color: "#122720" }
-                GradientStop { position: 0.94; color: "#060E0D" }
-                GradientStop { position: 1; color: "#998866" }
+                GradientStop { position: 0; color: "#827694" }
+                GradientStop { position: 0.045; color: "#E0DBED" }
+                GradientStop { position: 0.09; color: "#332A4A" }
+                GradientStop { position: 0.18; color: "#211B31" }
+                GradientStop { position: 0.82; color: "#302A43" }
+                GradientStop { position: 0.94; color: "#181325" }
+                GradientStop { position: 1; color: "#958BA6" }
             }
         }
         Rectangle { x: parent.width * 0.25; y: 6 * Theme.u; width: parent.width * 0.5; height: parent.height - 12 * Theme.u; radius: 14 * Theme.u
             gradient: Gradient { orientation: Gradient.Horizontal
-                GradientStop { position: 0; color: Theme.studio ? "#0B2523" : "#1B3027" }
-                GradientStop { position: 0.3; color: Theme.studio ? "#12403D" : "#344638" }
-                GradientStop { position: 0.7; color: Theme.studio ? "#10393A" : "#304235" }
-                GradientStop { position: 1; color: Theme.studio ? "#0A2321" : "#172D24" }
+                GradientStop { position: 0; color: Theme.studio ? "#383048" : "#1B3027" }
+                GradientStop { position: 0.3; color: Theme.studio ? "#605775" : "#344638" }
+                GradientStop { position: 0.7; color: Theme.studio ? "#524A68" : "#304235" }
+                GradientStop { position: 1; color: Theme.studio ? "#332E43" : "#172D24" }
             }
         }
         Canvas {
@@ -112,9 +112,9 @@ Plate {
                     var e = sm[i0] * (1 - bl) + sm[Math.min(i0 + 1, n - 1)] * bl
                     if (e < 0.01) continue
                     var halo = g.createRadialGradient(cx, y, 0, cx, y, span * 0.95)
-                    halo.addColorStop(0, T ? "rgba(46,242,214," + (0.16 * e) + ")" : "rgba(139,216,164," + (0.16 * e) + ")")
-                    halo.addColorStop(0.5, T ? "rgba(46,242,214," + (0.055 * e) + ")" : "rgba(139,216,164," + (0.055 * e) + ")")
-                    halo.addColorStop(1, "rgba(46,242,214,0)")
+                    halo.addColorStop(0, T ? "rgba(220,250,87," + (0.16 * e) + ")" : "rgba(139,216,164," + (0.16 * e) + ")")
+                    halo.addColorStop(0.5, T ? "rgba(220,250,87," + (0.055 * e) + ")" : "rgba(139,216,164," + (0.055 * e) + ")")
+                    halo.addColorStop(1, "rgba(220,250,87,0)")
                     g.fillStyle = halo; g.fillRect(cx - span, y - span, span * 2, span * 2)
                     var core = g.createLinearGradient(cx - span * 0.5, 0, cx + span * 0.5, 0)
                     var hot = e * e
@@ -133,9 +133,9 @@ Plate {
                         thread.addColorStop(1, "rgba(70,248,224,0)")
                         g.fillStyle = thread; g.fillRect(cx - span * 0.62, py - 0.8 * u, span * 1.24, 1.6 * u)
                         var glow = g.createLinearGradient(0, py - 5 * u, 0, py + 5 * u)
-                        glow.addColorStop(0, "rgba(46,242,214,0)")
-                        glow.addColorStop(0.5, "rgba(46,242,214," + (0.28 * pluck[q]) + ")")
-                        glow.addColorStop(1, "rgba(46,242,214,0)")
+                        glow.addColorStop(0, "rgba(220,250,87,0)")
+                        glow.addColorStop(0.5, "rgba(220,250,87," + (0.28 * pluck[q]) + ")")
+                        glow.addColorStop(1, "rgba(220,250,87,0)")
                         g.fillStyle = glow; g.fillRect(cx - span * 0.55, py - 5 * u, span * 1.1, 10 * u)
                     }
                 }
@@ -145,8 +145,8 @@ Plate {
                     g.save(); g.translate(cx, cy); g.scale(1, 0.22)
                     var bloom = g.createRadialGradient(0, 0, 0, 0, 0, span * 0.8)
                     bloom.addColorStop(0, T ? "rgba(140,255,238,0.95)" : "rgba(179,243,187,0.9)")
-                    bloom.addColorStop(0.35, T ? "rgba(46,242,214,0.35)" : "rgba(130,215,159,0.3)")
-                    bloom.addColorStop(1, "rgba(46,242,214,0)")
+                    bloom.addColorStop(0.35, T ? "rgba(220,250,87,0.35)" : "rgba(130,215,159,0.3)")
+                    bloom.addColorStop(1, "rgba(220,250,87,0)")
                     g.fillStyle = bloom; g.fillRect(-span, -span, span * 2, span * 2)
                     g.restore()
                     var fil = g.createLinearGradient(cx - span * 0.46, 0, cx + span * 0.46, 0)
@@ -159,12 +159,21 @@ Plate {
         }
         Timer { interval: 16; repeat: true; running: field.alive && sp.visible
             onTriggered: field.advance() }
+        Repeater {
+            model: 17
+            Rectangle {
+                anchors.horizontalCenter: parent.horizontalCenter
+                y: 18*Theme.u + index*(slot.height-36*Theme.u)/16-height/2
+                width: (index%4===0 ? 11 : 3)*Theme.u; height: 3*Theme.u; radius: height/2
+                color: index===8 ? Theme.lcd : "#B5AACA"; opacity: field.alive ? 0.18 : 0.84
+            }
+        }
         // Etched, unnumbered divisions are a continuous travel scale, not note buttons.
         Repeater { model: 41
             Rectangle { required property int index
                 x: 8 * Theme.u; y: 7 * Theme.u + index / 40 * (slot.height - 14 * Theme.u)
                 width: (index % 5 === 0 ? 6 : 3) * Theme.u; height: Theme.u
-                color: index % 5 === 0 ? "#A29975" : "#626B51"
+                color: index % 5 === 0 ? "#F6F3FC" : "#968EA9"
             }
         }
         Rectangle { x: parent.width * 0.21; y: 9 * Theme.u; width: 1 * Theme.u; height: parent.height - 18 * Theme.u; color: "#346F8E76" }
@@ -187,7 +196,7 @@ Plate {
     Column {
         anchors.horizontalCenter: parent.horizontalCenter; y: slot.y + slot.height + 8 * Theme.u; spacing: 6 * Theme.u; width: parent.width - 16 * Theme.u
         Text { anchors.horizontalCenter: parent.horizontalCenter; text: "STRIP MODE"; color: Theme.inkSoft; font.family: Theme.narrow; font.bold: true; font.pixelSize: 9.5 * Theme.u; font.letterSpacing: 1 * Theme.u }
-        Choice { objectName: "stripMode"; width: parent.width; height: 30 * Theme.u; fontSize: 11 * Theme.u; cream: true; model: dk.stripOptions || []; current: dk.stripIndex || 0
+        Choice { objectName: "stripMode"; width: parent.width; height: 30 * Theme.u; fontSize: 11 * Theme.u; cream: false; model: dk.stripOptions || []; current: dk.stripIndex || 0
             onPicked: (i) => sp.call("deskStripMode", [i]) }
         Text { visible: st.strip && st.strip.target !== undefined; anchors.horizontalCenter: parent.horizontalCenter; text: "→ TRACK " + (((st.strip && st.strip.target) || 0) + 1); color: Theme.inkSoft; font.family: Theme.narrow; font.pixelSize: 10 * Theme.u }
         Knob { anchors.horizontalCenter: parent.horizontalCenter; dial: 32 * Theme.u; tint: Theme.brassLo; value: dk.humanize / 100; defaultValue: 0

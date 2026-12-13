@@ -10,14 +10,14 @@ Plate {
     radius: 8 * Theme.u
     readonly property real pad: 12 * Theme.u
 
-    Text { x: pp.pad + 2 * Theme.u; y: 9 * Theme.u; text: "PATTERNS"; color: Theme.ink; font.family: Theme.sans; font.bold: true; font.pixelSize: 15 * Theme.u; font.letterSpacing: 1.5 * Theme.u }
+    Text { x: pp.pad + 2 * Theme.u; y: 9 * Theme.u; text: "02   PATTERNS"; color: Theme.ink; font.family: Theme.sans; font.bold: true; font.pixelSize: 15 * Theme.u; font.letterSpacing: 1.5 * Theme.u }
 
     Grid {
         id: cards
         x: pp.pad; y: 36 * Theme.u
         columns: 4; spacing: 6 * Theme.u
         readonly property real cw: (pp.width - 2 * pp.pad - 3 * spacing) / 4
-        readonly property real ch: cw * 0.82
+        readonly property real ch: (pp.height - 149*Theme.u)/4
         Repeater {
             model: 16
             delegate: Item {
@@ -27,13 +27,13 @@ Plate {
                 readonly property var info: dk.patterns[index]
                 readonly property bool active: info.active
                 readonly property bool has: info.has
-                readonly property color base: active ? Theme.coral
-                    : has ? Theme.mix(Theme.pattern[index], Theme.creamHi, 0.29) : Theme.cream
+                readonly property color base: active ? Theme.amber
+                    : has ? Theme.mix(Theme.pattern[index], Theme.creamHi, 0.29) : "#DFD9EC"
                 readonly property string sig: info.mini.join("") + "|" + dk.trackPage
                 onSigChanged: mini.requestPaint()
                 Rectangle { anchors.fill: parent; radius: 4 * Theme.u; color: Theme.alpha("#000000", 0.35); anchors.topMargin: Theme.u * (card.active ? 0.5 : 1.6) }
                 // studio skin: a machined pocket round each pattern cap
-                Rectangle { visible: Theme.studio; anchors.fill: parent; anchors.margins: -1.2 * Theme.u; radius: 6 * Theme.u; color: "#031012"; border.color: Theme.alpha(Theme.brassLo, 0.8); border.width: Math.max(1, Theme.u) }
+                Rectangle { visible: Theme.studio; anchors.fill: parent; anchors.margins: -1.2 * Theme.u; radius: 6 * Theme.u; color: "#4E455F"; border.color: "#AEA3C5"; border.width: Math.max(1, Theme.u) }
                 Rectangle {
                     id: face
                     anchors.fill: parent; anchors.topMargin: card.active ? Theme.u * 1.2 : 0; anchors.bottomMargin: card.active ? -Theme.u * 1.2 : 0
@@ -52,7 +52,7 @@ Plate {
                         visible: card.active
                         anchors.right: parent.right; anchors.rightMargin: 7 * Theme.u
                         y: 8 * Theme.u; width: 7 * Theme.u; height: width; radius: width / 2
-                        color: "#FFF2CB"; border.color: "#87432B"
+                        color: Theme.ink
                     }
                     Canvas {
                         id: mini

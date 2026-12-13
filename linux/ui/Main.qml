@@ -116,126 +116,63 @@ Window {
         onRejected: win.call("importCancel")
     }
 
-    // ---- cabinet: dark surround with restrained wood end-cheeks ----
-    Rectangle { anchors.fill: parent
-        gradient: Gradient { orientation: Gradient.Vertical
-            GradientStop { position: 0; color: "#0F1A1B" } GradientStop { position: 1; color: "#070D0E" } } }
-    Rectangle { id: woodL; x: 0; width: frameW; height: parent.height
-        gradient: Gradient { orientation: Gradient.Horizontal
-            GradientStop { position: 0; color: Theme.woodLo } GradientStop { position: 0.5; color: Theme.woodHi } GradientStop { position: 1; color: Theme.wood } }
-        Image { anchors.fill: parent; source: Theme.studio ? "assets/skin/wood-v.jpg" : "assets/physical/wood-rail-photo.png"; fillMode: Theme.studio ? Image.Stretch : Image.Stretch; mipmap: true }
-        Rectangle { anchors.right: parent.right; width: 1.2 * u; height: parent.height; color: "#59170904" }
+    // One injection-moulded shell with a rolled edge and a fine stippled finish.
+    Rectangle {
+        anchors.fill: parent; radius: 26*u; color: "#716881"
+        Rectangle {
+            anchors.fill: parent; anchors.margins: 2*u; anchors.bottomMargin: 9*u; radius: 24*u
+            gradient: Gradient {
+                GradientStop { position: 0; color: "#F5F0FF" }
+                GradientStop { position: 0.012; color: "#D7D1E5" }
+                GradientStop { position: 0.56; color: "#C2BBD5" }
+                GradientStop { position: 0.99; color: "#B9B1CE" }
+                GradientStop { position: 1; color: "#958AA6" }
+            }
+            Image { anchors.fill: parent; anchors.margins: 9*u; source: "assets/physical/phosphor-grain.png"; fillMode: Image.Tile; opacity: 0.055 }
+        }
     }
-    Rectangle { id: woodR; anchors.right: parent.right; width: frameW; height: parent.height
-        gradient: Gradient { orientation: Gradient.Horizontal
-            GradientStop { position: 0; color: Theme.wood } GradientStop { position: 0.5; color: Theme.woodHi } GradientStop { position: 1; color: Theme.woodLo } }
-        Image { anchors.fill: parent; source: Theme.studio ? "assets/skin/wood-v.jpg" : "assets/physical/wood-rail-photo.png"; mirror: true; mipmap: true }
-        Rectangle { anchors.left: parent.left; width: 1.2 * u; height: parent.height; color: "#59170904" }
-    }
-
-    // top / bottom rails close the wood frame around the cabinet
-    Repeater { model: 2
-        Rectangle { y: index === 0 ? 0 : win.height - height; width: win.width; height: railH
-            gradient: Gradient { orientation: Gradient.Vertical
-                GradientStop { position: 0; color: index === 0 ? Theme.woodLo : Theme.woodHi } GradientStop { position: 0.5; color: Theme.wood } GradientStop { position: 1; color: index === 0 ? Theme.woodHi : Theme.woodLo } }
-            Image { anchors.fill: parent; source: Theme.studio ? "assets/skin/wood-h.jpg" : "assets/physical/wood-rail-photo.png"; fillMode: Image.Stretch; opacity: Theme.studio ? 1 : 0.55; mipmap: true }
-            Rectangle { y: index === 0 ? parent.height - height : 0; width: parent.width; height: 1.2 * u; color: "#59170904" } } }
-
-    // wood trim between the instrument and the SR-1 tape machine
-    Rectangle { id: woodMid; x: win.width - m - tapeW - g + 0.5 * u; y: railH; width: g - u; height: win.height - 2 * railH
-        gradient: Gradient { orientation: Gradient.Horizontal
-            GradientStop { position: 0; color: Theme.woodLo } GradientStop { position: 0.45; color: Theme.woodHi } GradientStop { position: 1; color: Theme.wood } }
-        Image { anchors.fill: parent; source: Theme.studio ? "assets/skin/wood-v.jpg" : "assets/physical/wood-rail-photo.png"; mipmap: true; opacity: Theme.studio ? 1 : 0.9 }
-        Rectangle { anchors.left: parent.left; width: 1.2 * u; height: parent.height; color: "#59170904" }
-        Rectangle { anchors.right: parent.right; width: 1.2 * u; height: parent.height; color: "#59170904" }
-        Rectangle { x: 2 * u; width: u; height: parent.height; color: "#30FFD9A0" } }
-
-    // studio skin: lacquer sheen across the walnut, and the dark cabinet well casts a soft shadow onto the wood
-    Item { visible: Theme.studio; anchors.fill: parent
-        Rectangle { x: 0; width: parent.width; height: parent.height; gradient: Gradient { orientation: Gradient.Horizontal
-            GradientStop { position: 0; color: "#00FFFFFF" } GradientStop { position: 0.12; color: "#12FFE2B0" } GradientStop { position: 0.2; color: "#00FFFFFF" }
-            GradientStop { position: 0.8; color: "#00FFFFFF" } GradientStop { position: 0.9; color: "#0AFFE2B0" } GradientStop { position: 1; color: "#00FFFFFF" } } }
-        Rectangle { x: frameW; width: 7 * u; height: parent.height; gradient: Gradient { orientation: Gradient.Horizontal
-            GradientStop { position: 0; color: "#80000000" } GradientStop { position: 1; color: "#00000000" } } }
-        Rectangle { x: parent.width - frameW - 7 * u; width: 7 * u; height: parent.height; gradient: Gradient { orientation: Gradient.Horizontal
-            GradientStop { position: 0; color: "#00000000" } GradientStop { position: 1; color: "#80000000" } } }
-        Rectangle { y: railH; width: parent.width; height: 6 * u; gradient: Gradient { GradientStop { position: 0; color: "#80000000" } GradientStop { position: 1; color: "#00000000" } } }
-        Rectangle { y: parent.height - railH - 6 * u; width: parent.width; height: 6 * u; gradient: Gradient { GradientStop { position: 0; color: "#00000000" } GradientStop { position: 1; color: "#80000000" } } }
-    }
-
-    // wood case thickness (the walnut cheeks and rails around the cabinet)
-    readonly property real frameW: 20 * u
-    readonly property real railH: 13 * u
-
-    // studio skin: turned and polished walnut. The frame is a rounded moulding lit from the top left: a bright crown on the lit side, falling to shade on the far side,
-    // a bevelled lip against the cabinet, a lacquer streak, and mitred corner joints. Painted over the grain, under the instrument.
-    Item { id: woodFinish; visible: Theme.studio; anchors.fill: parent
-        // left cheek
-        Rectangle { x: 0; width: frameW; height: parent.height; gradient: Gradient { orientation: Gradient.Horizontal
-            GradientStop { position: 0; color: "#58000000" } GradientStop { position: 0.12; color: "#10000000" } GradientStop { position: 0.34; color: "#58FFE0B0" }
-            GradientStop { position: 0.55; color: "#14FFE0B0" } GradientStop { position: 0.85; color: "#2E000000" } GradientStop { position: 1; color: "#70000000" } } }
-        // right cheek
-        Rectangle { x: parent.width - frameW; width: frameW; height: parent.height; gradient: Gradient { orientation: Gradient.Horizontal
-            GradientStop { position: 0; color: "#60000000" } GradientStop { position: 0.15; color: "#1CFFE0B0" } GradientStop { position: 0.38; color: "#34FFE0B0" }
-            GradientStop { position: 0.7; color: "#18000000" } GradientStop { position: 1; color: "#7A000000" } } }
-        // top rail
-        Rectangle { x: frameW; width: parent.width - 2 * frameW; height: railH; gradient: Gradient { orientation: Gradient.Vertical
-            GradientStop { position: 0; color: "#58000000" } GradientStop { position: 0.14; color: "#10000000" } GradientStop { position: 0.36; color: "#60FFE0B0" }
-            GradientStop { position: 0.6; color: "#14FFE0B0" } GradientStop { position: 0.88; color: "#30000000" } GradientStop { position: 1; color: "#74000000" } } }
-        // bottom rail (the cabinet looks down on its top edge, so the crown is higher up and the lower half is in shade)
-        Rectangle { x: frameW; y: parent.height - railH; width: parent.width - 2 * frameW; height: railH; gradient: Gradient { orientation: Gradient.Vertical
-            GradientStop { position: 0; color: "#66000000" } GradientStop { position: 0.2; color: "#14FFE0B0" } GradientStop { position: 0.4; color: "#42FFE0B0" }
-            GradientStop { position: 0.7; color: "#10000000" } GradientStop { position: 1; color: "#80000000" } } }
-        // the trim between the instrument and the tape machine is the same moulding
-        Rectangle { x: woodMid.x; y: railH; width: woodMid.width; height: parent.height - 2 * railH; gradient: Gradient { orientation: Gradient.Horizontal
-            GradientStop { position: 0; color: "#50000000" } GradientStop { position: 0.3; color: "#52FFE0B0" } GradientStop { position: 0.6; color: "#10FFE0B0" } GradientStop { position: 1; color: "#60000000" } } }
-        // lacquer streak: one long soft highlight down the left cheek and across the top rail
-        Rectangle { x: frameW * 0.32; y: railH; width: frameW * 0.16; height: parent.height - 2 * railH; radius: width / 2; opacity: 0.55
-            gradient: Gradient { GradientStop { position: 0; color: "#00FFF4D8" } GradientStop { position: 0.25; color: "#50FFF4D8" } GradientStop { position: 0.6; color: "#18FFF4D8" } GradientStop { position: 1; color: "#00FFF4D8" } } }
-        Rectangle { x: frameW; y: railH * 0.34; width: parent.width - 2 * frameW; height: railH * 0.14; radius: height / 2; opacity: 0.5
-            gradient: Gradient { orientation: Gradient.Horizontal; GradientStop { position: 0; color: "#00FFF4D8" } GradientStop { position: 0.2; color: "#48FFF4D8" } GradientStop { position: 0.7; color: "#14FFF4D8" } GradientStop { position: 1; color: "#00FFF4D8" } } }
-        // bevelled lip where the wood meets the cabinet: a lit edge facing the light, a dark one away from it
-        Rectangle { x: frameW - 1.4 * u; y: railH; width: 1.4 * u; height: parent.height - 2 * railH; color: "#40FFE8C0" }
-        Rectangle { x: parent.width - frameW; y: railH; width: 1.4 * u; height: parent.height - 2 * railH; color: "#66000000" }
-        Rectangle { x: frameW; y: railH - 1.4 * u; width: parent.width - 2 * frameW; height: 1.4 * u; color: "#46FFE8C0" }
-        Rectangle { x: frameW; y: parent.height - railH; width: parent.width - 2 * frameW; height: 1.4 * u; color: "#70000000" }
-        // mitred corners: a dark seam with a light edge beside it, as in a picture frame
-        Canvas { anchors.fill: parent
-            onWidthChanged: requestPaint(); onHeightChanged: requestPaint()
-            onPaint: {
-                var g = getContext("2d"); g.reset()
-                var fw = win.frameW, rh = win.railH, W = width, H = height, u1 = Math.max(1, win.u)
-                var corners = [[0, 0, fw, rh], [W, 0, W - fw, rh], [0, H, fw, H - rh], [W, H, W - fw, H - rh]]
-                for (var i = 0; i < corners.length; i++) {
-                    var c = corners[i]
-                    g.strokeStyle = "rgba(20,8,2,0.62)"; g.lineWidth = u1 * 1.1
-                    g.beginPath(); g.moveTo(c[0], c[1]); g.lineTo(c[2], c[3]); g.stroke()
-                    g.strokeStyle = "rgba(255,226,170,0.30)"; g.lineWidth = u1 * 0.8
-                    g.beginPath(); g.moveTo(c[0] + u1 * 1.1, c[1]); g.lineTo(c[2] + u1 * 1.1, c[3]); g.stroke()
+    Rectangle { x: m; y: bodyY - g/2; width: centerX + centerW - m; height: Math.max(1,u); color: "#715F5377" }
+    Rectangle { x: centerX + centerW + g/2; y: m; width: Math.max(1,u); height: win.height - 2*m; color: "#715F5377" }
+    // Flush slotted fasteners, clear of the playable area.
+    Repeater {
+        model: 4
+        Rectangle {
+            width: 13*u; height: width; radius: width/2
+            x: index%2 ? win.width-26*u : 13*u
+            y: index<2 ? 15*u : win.height-29*u
+            gradient: Gradient {
+                GradientStop { position: 0; color: "#716781" }
+                GradientStop { position: 1; color: "#F7F4FF" }
+            }
+            Rectangle {
+                anchors.centerIn: parent; width: 10*u; height: width; radius: width/2
+                gradient: Gradient {
+                    GradientStop { position: 0; color: "#F4F1F9" }
+                    GradientStop { position: 0.55; color: "#B7B0C5" }
+                    GradientStop { position: 1; color: "#81798E" }
                 }
+                Rectangle { anchors.centerIn: parent; width: parent.width*0.8; height: Math.max(1,1.5*u); color: "#514A60"; rotation: index*52+16 }
             }
         }
     }
-
     // ---- layout (design units × u) ----
-    readonly property real m: 26 * u                       // outer margin from window edge
-    readonly property real g: 10 * u
-    readonly property real leftW: 272 * u
-    readonly property real strumW: 96 * u
-    readonly property real tapeW: Math.max(206, Math.min(250, 250 - Math.max(0, 1500 - designW) * 0.3)) * u
-    readonly property real topH: 96 * u
-    readonly property real botH: 62 * u
-    readonly property real bodyY: m - 6 * u + topH + g
-    readonly property real bodyH: height - bodyY - (m - 6 * u) - botH - g
-    readonly property real centerX: m + leftW + g + strumW + g
+    readonly property real m: 30*u
+    readonly property real g: 16*u
+    readonly property real leftW: 252*u
+    readonly property real strumW: 94*u
+    readonly property real tapeW: 254*u
+    readonly property real topH: 98*u
+    readonly property real bodyY: m + topH + g
+    readonly property real bodyH: height - bodyY - m
+    readonly property real centerX: m + leftW + strumW + 2*g
     readonly property real centerW: width - m - tapeW - g - centerX
-
-    TopBar { id: topBar; x: m; y: m - 6 * u; width: win.width - 2 * m - tapeW - g; height: topH; st: win.st; onCall: (n, a) => win.call(n, a) }
-    PatternsPanel { id: patterns; x: m; y: bodyY; width: leftW; height: bodyH * 0.475; st: win.st; onCall: (n, a) => win.call(n, a) }
-    TracksPanel { x: m; y: patterns.y + patterns.height + g; width: leftW; height: bodyH - patterns.height - g; st: win.st; onCall: (n, a) => win.call(n, a) }
-    StrumStrip { x: m + leftW + g; y: bodyY; width: strumW; height: bodyH; st: win.st; onCall: (n, a) => win.call(n, a) }
-    TapePanel { meters: panel.meters; x: win.width - m - tapeW + 4.75 * u; y: m - 6 * u; width: tapeW; height: win.height - 2 * (m - 6 * u); st: win.st; onCall: (n, a) => win.call(n, a) }
-    ModeBar { id: modeBar; x: m; y: win.height - (m - 6 * u) - botH; width: win.width - 2 * m - tapeW - g; height: botH; st: win.st; current: win.uiMode; onPick: (k) => win.uiMode = k }
+    readonly property real stageY: modeBar.y + modeBar.height + g
+    TopBar { id: topBar; x: m; y: m; width: centerX + centerW - m; height: topH; st: win.st; onCall: (n,a) => win.call(n,a) }
+    TracksPanel { id: tracks; x: m; y: bodyY; width: leftW; height: bodyH * 0.536; st: win.st; onCall: (n,a) => win.call(n,a) }
+    PatternsPanel { id: patterns; x: m; y: tracks.y + tracks.height + g; width: leftW; height: bodyY + bodyH - y; st: win.st; onCall: (n,a) => win.call(n,a) }
+    StrumStrip { x: m + leftW + g; y: bodyY; width: strumW; height: bodyH; st: win.st; onCall: (n,a) => win.call(n,a) }
+    TapePanel { meters: panel.meters; x: win.width - m - tapeW; y: m; width: tapeW; height: win.height - 2*m; st: win.st; onCall: (n,a) => win.call(n,a) }
+    ModeBar { id: modeBar; x: centerX; y: bodyY; width: centerW; height: 58*u; st: win.st; current: win.uiMode; onPick: (k) => win.uiMode = k }
 
     // the instrument's own short read-out ("COPIED", "PASTED", "MUTATE"…): a small pill over the workspace, then gone
     Rectangle {
@@ -252,7 +189,7 @@ Window {
     // ---- the morphing workspace ----
     Item {
         id: stage
-        x: centerX; y: bodyY; width: centerW; height: bodyH
+        x: centerX; y: stageY; width: centerW; height: bodyY + bodyH - stageY
         Workspace { anchors.fill: parent; st: win.st; uiMode: win.uiMode; sel: win.sel
             onSelect: (s) => win.sel = s; onOpenEngine: win.uiMode = "ENGINE"; onOpenFx: (t, sl) => { win.call("deskTrack", [t]); win.uiMode = "FX"; win.call("deskFxSelect", [sl]) }; onCall: (n, a) => win.call(n, a) }
     }
