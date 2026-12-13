@@ -53,8 +53,8 @@ Item {
             anchors.fill: parent; anchors.margins: 2*Theme.u; radius: width/2
             gradient: Gradient {
                 GradientStop { position: 0; color: "#8C809E" }
-                GradientStop { position: 0.15; color: "#5E536F" }
-                GradientStop { position: 1; color: "#37304C" }
+                GradientStop { position: 0.15; color: Theme.darkKey }
+                GradientStop { position: 1; color: Theme.petrol }
             }
         }
         Item { anchors.fill: parent; rotation: k.angle

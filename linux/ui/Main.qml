@@ -118,15 +118,15 @@ Window {
 
     // One injection-moulded shell with a rolled edge and a fine stippled finish.
     Rectangle {
-        anchors.fill: parent; radius: 26*u; color: "#716881"
+        anchors.fill: parent; radius: 26*u; color: Theme.darker(Theme.shell,0.44)
         Rectangle {
             anchors.fill: parent; anchors.margins: 2*u; anchors.bottomMargin: 9*u; radius: 24*u
             gradient: Gradient {
-                GradientStop { position: 0; color: "#F5F0FF" }
-                GradientStop { position: 0.012; color: "#D7D1E5" }
-                GradientStop { position: 0.56; color: "#C2BBD5" }
-                GradientStop { position: 0.99; color: "#B9B1CE" }
-                GradientStop { position: 1; color: "#958AA6" }
+                GradientStop { position: 0; color: Theme.lighter(Theme.shell,0.81) }
+                GradientStop { position: 0.012; color: Theme.lighter(Theme.shell,0.32) }
+                GradientStop { position: 0.56; color: Theme.shell }
+                GradientStop { position: 0.99; color: Theme.darker(Theme.shell,0.045) }
+                GradientStop { position: 1; color: Theme.shellShadow }
             }
             Image { anchors.fill: parent; anchors.margins: 9*u; source: "assets/physical/phosphor-grain.png"; fillMode: Image.Tile; opacity: 0.055 }
         }

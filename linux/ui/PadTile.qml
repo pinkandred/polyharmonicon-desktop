@@ -20,7 +20,7 @@ Item {
     property real lum: lit ? 1 : restLum
     Behavior on lum { NumberAnimation { duration: lit ? 40 : 160; easing.type: Easing.OutQuad } }
     property int litOverride: -1
-    readonly property color resting: dim ? "#8B849E" : accent ? "#CBC1EB" : "#F6F2E9"
+    readonly property color resting: dim ? "#8B849E" : accent ? Theme.rootFace : Theme.keyFace
     readonly property color resin: Theme.mix(resting, litOverride >= 0 ? Theme.track[litOverride] : tint, lum)
     readonly property real corner: Math.min(height*0.2, 10*Theme.u)
     property real travel: (ma.pressed ? 3.5 : lit ? 2 : 0)*Theme.u

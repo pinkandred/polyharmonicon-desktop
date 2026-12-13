@@ -41,9 +41,9 @@ Item {
     Rectangle {
         x: v.ox+12*v.s; y: v.oy+16*v.s; width: 214*v.s; height: 158*v.s; radius: 12*v.s
         gradient: Gradient {
-            GradientStop { position: 0; color: "#BFB6CC" }
-            GradientStop { position: 0.12; color: "#FCF6E9" }
-            GradientStop { position: 1; color: "#E1DAED" }
+            GradientStop { position: 0; color: Theme.shell }
+            GradientStop { position: 0.12; color: Theme.keyFace }
+            GradientStop { position: 1; color: Theme.lighter(Theme.shell,0.55) }
         }
         Text { anchors.horizontalCenter: parent.horizontalCenter; y: 104*v.s; text: "VU"
             font.family: Theme.sans; font.bold: true; font.pixelSize: 23*v.s; color: Theme.ink }

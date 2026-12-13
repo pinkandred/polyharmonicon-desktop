@@ -15,7 +15,7 @@ Item {
 
     Rectangle {
         anchors.fill: parent; radius: 4 * Theme.u
-        color: c.cream ? Theme.cream : "#2B243D"; border.color: c.cream ? Theme.creamEdge : "#1A142B"; border.width: Math.max(1, Theme.u)
+        color: c.cream ? Theme.cream : Theme.petrol; border.color: c.cream ? Theme.creamEdge : "#1A142B"; border.width: Math.max(1, Theme.u)
         Rectangle { anchors.fill: parent; anchors.margins: Theme.u; radius: 3 * Theme.u; color: "transparent"; border.color: Theme.alpha("#FFFFFF", 0.05) }
     }
     Column {
@@ -41,13 +41,13 @@ Item {
             y = Math.max(4, Math.min(p.y + c.height + 2 * Theme.u, Overlay.overlay.height - height - 4))
         }
         closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutside
-        background: Rectangle { color: "#2B243D"; radius: 4 * Theme.u; border.color: Theme.brass; border.width: Math.max(1, Theme.u) }
+        background: Rectangle { color: Theme.petrol; radius: 4 * Theme.u; border.color: Theme.brass; border.width: Math.max(1, Theme.u) }
         contentItem: ListView {
             implicitHeight: Math.min(contentHeight, 320 * Theme.u); clip: true; model: c.model
             delegate: Rectangle {
                 objectName: c.objectName ? c.objectName + "-option" + index : ""
                 width: ListView.view.width; height: 26 * Theme.u
-                color: ma2.containsMouse ? "#1B4746" : (index === c.current ? "#12393B" : "transparent")
+                color: ma2.containsMouse ? Theme.petrolHi : (index === c.current ? "#12393B" : "transparent")
                 Text { anchors.verticalCenter: parent.verticalCenter; x: 8 * Theme.u; text: modelData
                     color: index === c.current ? Theme.brassHi : Theme.screenInk; font.family: Theme.sans; font.pixelSize: 11 * Theme.u }
                 MouseArea { id: ma2; anchors.fill: parent; hoverEnabled: true; onClicked: { c.picked(index); pop.close() } }

@@ -9,8 +9,8 @@ Item {
     default property alias content: inner.data
     Rectangle {
         visible: p.inset; anchors.fill: parent; radius: p.radius
-        color: "#AFA6C3"; border.color: "#847995"
-        Rectangle { anchors.fill: parent; anchors.topMargin: 3*Theme.u; radius: p.radius; color: "#B9B1CC" }
+        color: Theme.shellShadow; border.color: "#847995"
+        Rectangle { anchors.fill: parent; anchors.topMargin: 3*Theme.u; radius: p.radius; color: Theme.darker(Theme.shell,0.05) }
     }
     Item { id: inner; anchors.fill: parent }
 }

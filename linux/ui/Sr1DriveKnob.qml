@@ -42,7 +42,7 @@ Item {
                 Rectangle { anchors.horizontalCenter: parent.horizontalCenter; y: Theme.u; width: 2*Theme.u; height: 4*Theme.u; color: "#726880" }
             }
         }
-        Rectangle { anchors.fill: parent; anchors.margins: 5*Theme.u; radius: width/2; color: "#473D60"; border.color: "#746A82" }
+        Rectangle { anchors.fill: parent; anchors.margins: 5*Theme.u; radius: width/2; color: Theme.darkKey; border.color: "#746A82" }
         Rectangle { anchors.horizontalCenter: parent.horizontalCenter; y: 3*Theme.u; width: 3*Theme.u; height: k.dial*0.33; color: Theme.amber }
     }
     MouseArea {

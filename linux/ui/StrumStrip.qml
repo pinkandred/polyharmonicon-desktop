@@ -24,20 +24,20 @@ Plate {
         Rectangle { x: 2 * Theme.u; y: Theme.u; width: parent.width - 4 * Theme.u; height: parent.height - 2 * Theme.u; radius: 4 * Theme.u
             gradient: Gradient { orientation: Gradient.Horizontal
                 GradientStop { position: 0; color: "#827694" }
-                GradientStop { position: 0.045; color: "#E0DBED" }
+                GradientStop { position: 0.045; color: Theme.keyFace }
                 GradientStop { position: 0.09; color: "#332A4A" }
-                GradientStop { position: 0.18; color: "#211B31" }
-                GradientStop { position: 0.82; color: "#302A43" }
+                GradientStop { position: 0.18; color: Theme.petrolLo }
+                GradientStop { position: 0.82; color: Theme.petrol }
                 GradientStop { position: 0.94; color: "#181325" }
                 GradientStop { position: 1; color: "#958BA6" }
             }
         }
         Rectangle { x: parent.width * 0.25; y: 6 * Theme.u; width: parent.width * 0.5; height: parent.height - 12 * Theme.u; radius: 14 * Theme.u
             gradient: Gradient { orientation: Gradient.Horizontal
-                GradientStop { position: 0; color: Theme.studio ? "#383048" : "#1B3027" }
-                GradientStop { position: 0.3; color: Theme.studio ? "#605775" : "#344638" }
-                GradientStop { position: 0.7; color: Theme.studio ? "#524A68" : "#304235" }
-                GradientStop { position: 1; color: Theme.studio ? "#332E43" : "#172D24" }
+                GradientStop { position: 0; color: Theme.studio ? Theme.petrol : "#1B3027" }
+                GradientStop { position: 0.3; color: Theme.studio ? Theme.lighter(Theme.darkKey,0.09) : "#344638" }
+                GradientStop { position: 0.7; color: Theme.studio ? Theme.darkKey : "#304235" }
+                GradientStop { position: 1; color: Theme.studio ? Theme.petrol : "#172D24" }
             }
         }
         Canvas {

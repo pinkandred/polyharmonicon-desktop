@@ -24,7 +24,7 @@ Item {
             anchors.horizontalCenter: parent.horizontalCenter; y: 10*Theme.u; spacing: 4*Theme.u
             Repeater { model: 25
                 Rectangle { width: 4*Theme.u; height: 36*Theme.u; radius: width/2; color: "#EFE9FF"
-                    Rectangle { width: parent.width; height: parent.height-1.5*Theme.u; radius: width/2; color: "#514961" }
+                    Rectangle { width: parent.width; height: parent.height-1.5*Theme.u; radius: width/2; color: Theme.inkSoft }
                 }
             }
         }
@@ -62,9 +62,9 @@ Item {
         Rectangle {
             anchors.fill: parent; radius: 14*Theme.u
             gradient: Gradient {
-                GradientStop { position: 0; color: "#171324" }
-                GradientStop { position: 0.06; color: "#362F49" }
-                GradientStop { position: 1; color: "#241E33" }
+                GradientStop { position: 0; color: Theme.petrolDeep }
+                GradientStop { position: 0.06; color: Theme.petrolHi }
+                GradientStop { position: 1; color: Theme.petrolLo }
             }
             border.color: "#171222"; border.width: 2*Theme.u
         }
@@ -130,7 +130,7 @@ Item {
             spinning: tp.spinning; speed: 0.85 * tp.ips; angle: 0 }
         Rectangle {
             x: deck.rx(362); y: deck.by(615); width: 302*deck.k; height: 123*deck.k
-            radius: 10*deck.k; color: "#171322"; border.color: "#635B76"
+            radius: 10*deck.k; color: Theme.petrolDeep; border.color: "#635B76"
             Row { anchors.centerIn: parent; spacing: 5*Theme.u
                 Repeater { model: 13
                     Rectangle { width: 3*Theme.u; height: (index%3===0 ? 21 : 11)*Theme.u; anchors.verticalCenter: parent.verticalCenter
@@ -179,11 +179,11 @@ Item {
             Item { id: lamp; visible: Theme.studio; x: 10 * Theme.u; y: 43 * Theme.u; width: 16 * Theme.u; height: width
                 property real lit: tape.on ? 1 : 0
                 Behavior on lit { NumberAnimation { duration: 140; easing.type: Easing.OutQuad } }
-                Halo { z: -1; width: lamp.width; height: lamp.height; color: "#E1FC53"; amount: lamp.lit; cornerRadius: width / 2; spread: 28 * Theme.u; peak: 0.55 }
+                Halo { z: -1; width: lamp.width; height: lamp.height; color: Theme.amber; amount: lamp.lit; cornerRadius: width / 2; spread: 28 * Theme.u; peak: 0.55 }
                 Rectangle { anchors.fill: parent; radius: width / 2; color: "#2A2113"; border.color: Theme.brass; border.width: 1.6 * Theme.u }
                 Rectangle { anchors.fill: parent; anchors.margins: 2.2 * Theme.u; radius: width / 2
-                    gradient: Gradient { GradientStop { position: 0; color: Theme.mix("#302841", "#F1FF98", lamp.lit) }
-                                         GradientStop { position: 1; color: Theme.mix("#201932", "#BCD72E", lamp.lit) } } }
+                    gradient: Gradient { GradientStop { position: 0; color: Theme.mix("#302841", Theme.lighter(Theme.amber,0.4), lamp.lit) }
+                                         GradientStop { position: 1; color: Theme.mix("#201932", Theme.darker(Theme.amber,0.12), lamp.lit) } } }
                 Rectangle { x: 4.6 * Theme.u; y: 3.6 * Theme.u; width: 4 * Theme.u; height: 2.4 * Theme.u; radius: height / 2; color: Qt.rgba(1, 1, 1, 0.35 + 0.5 * lamp.lit) }
             }
             Rectangle { visible: !Theme.studio; x: 10 * Theme.u; y: 43 * Theme.u; width: 16 * Theme.u; height: width; radius: width / 2; color: "#8F682F"; border.color: "#534128"; border.width: Theme.u

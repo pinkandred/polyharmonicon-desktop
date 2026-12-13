@@ -30,9 +30,9 @@ Plate {
                 Rectangle {
                     anchors.fill: parent; radius: 4 * Theme.u
                     gradient: Gradient { orientation: Gradient.Vertical
-                        GradientStop { position: 0; color: row.sel ? Theme.petrolHi : (rowMa.containsMouse ? Theme.creamHi : "#E3DEEF") }
-                        GradientStop { position: 1; color: row.sel ? Theme.petrolDeep : "#CAC3DC" } }
-                    border.color: row.sel ? Theme.ink : "#9389A5"; border.width: row.sel ? Math.max(1.5, Theme.u * 1.5) : 1
+                        GradientStop { position: 0; color: row.sel ? Theme.petrolHi : (rowMa.containsMouse ? Theme.creamHi : Theme.lighter(Theme.shell,0.52)) }
+                        GradientStop { position: 1; color: row.sel ? Theme.petrolDeep : Theme.lighter(Theme.shell,0.12) } }
+                    border.color: row.sel ? Theme.ink : Theme.shellShadow; border.width: row.sel ? Math.max(1.5, Theme.u * 1.5) : 1
                 }
                 Text { x: 9 * Theme.u; anchors.verticalCenter: parent.verticalCenter; text: row.trk + 1; color: row.sel ? Theme.amber : Theme.ink; font.family: Theme.sans; font.bold: true; font.pixelSize: 12 * Theme.u }
                 Rectangle { x: 30 * Theme.u; anchors.verticalCenter: parent.verticalCenter; width: 10 * Theme.u; height: 10 * Theme.u; radius: 5 * Theme.u

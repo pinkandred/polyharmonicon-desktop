@@ -21,14 +21,14 @@ Item {
         id: sprite
         objectName: "reelSprite"; anchors.centerIn: parent
         width: r.size*0.87; height: width; radius: width/2; rotation: r.angle
-        color: "#E9E5F2"; border.width: 2*Theme.u; border.color: "#BBB4CA"
-        Rectangle { anchors.fill: parent; anchors.margins: 5*Theme.u; radius: width/2; color: "transparent"; border.color: "#AAA2B8" }
+        color: Theme.finish.reel; border.width: 2*Theme.u; border.color: Theme.darker(Theme.finish.reel,0.22)
+        Rectangle { anchors.fill: parent; anchors.margins: 5*Theme.u; radius: width/2; color: "transparent"; border.color: Theme.darker(Theme.finish.reel,0.28) }
         Repeater { model: 6
             Item { anchors.fill: parent; rotation: index*60
-                Rectangle { anchors.horizontalCenter: parent.horizontalCenter; y: parent.height*0.11; width: parent.width*0.22; height: width; radius: width/2; color: "#241D33"; border.color: "#A499B9"; border.width: Theme.u }
+                Rectangle { anchors.horizontalCenter: parent.horizontalCenter; y: parent.height*0.11; width: parent.width*0.22; height: width; radius: width/2; color: Theme.petrolDeep; border.color: "#A499B9"; border.width: Theme.u }
             }
         }
-        Rectangle { anchors.centerIn: parent; width: parent.width*0.29; height: width; radius: width/2; color: "#332B45"
+        Rectangle { anchors.centerIn: parent; width: parent.width*0.29; height: width; radius: width/2; color: Theme.petrol
             Rectangle { anchors.centerIn: parent; width: parent.width*0.61; height: width; radius: width/2; color: Theme.amber
                 Rectangle { anchors.centerIn: parent; width: parent.width*0.6; height: 2*Theme.u; color: Theme.ink }
             }

@@ -4,6 +4,8 @@ import QtQuick
 // faint tint (`rowTint`: 0 none, 1 in-scale/lighter, 2 dark row, 3 root) so the events supply the colour.
 Canvas {
     id: g
+    readonly property color bedColor: Theme.petrolLo
+    onBedColorChanged: requestPaint()
     property int cols: 16
     property int rows: 8
     property int beat: 4
@@ -16,7 +18,7 @@ Canvas {
     onWidthChanged: requestPaint(); onHeightChanged: requestPaint(); onDisabledFromChanged: requestPaint()
     onPaint: {
         var c = getContext("2d"); c.reset()
-        c.fillStyle = "#211B30"; c.fillRect(0, 0, width, height)
+        c.fillStyle = bedColor; c.fillRect(0, 0, width, height)
         var cw = width / cols, rh = height / rows
         for (var r = 0; r < rows; r++) {
             var t = rowTint.length > r ? rowTint[r] : 0

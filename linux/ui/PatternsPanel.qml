@@ -28,12 +28,12 @@ Plate {
                 readonly property bool active: info.active
                 readonly property bool has: info.has
                 readonly property color base: active ? Theme.amber
-                    : has ? Theme.mix(Theme.pattern[index], Theme.creamHi, 0.29) : "#DFD9EC"
+                    : has ? Theme.mix(Theme.pattern[index], Theme.creamHi, 0.29) : Theme.lighter(Theme.shell,0.48)
                 readonly property string sig: info.mini.join("") + "|" + dk.trackPage
                 onSigChanged: mini.requestPaint()
                 Rectangle { anchors.fill: parent; radius: 4 * Theme.u; color: Theme.alpha("#000000", 0.35); anchors.topMargin: Theme.u * (card.active ? 0.5 : 1.6) }
                 // studio skin: a machined pocket round each pattern cap
-                Rectangle { visible: Theme.studio; anchors.fill: parent; anchors.margins: -1.2 * Theme.u; radius: 6 * Theme.u; color: "#4E455F"; border.color: "#AEA3C5"; border.width: Math.max(1, Theme.u) }
+                Rectangle { visible: Theme.studio; anchors.fill: parent; anchors.margins: -1.2 * Theme.u; radius: 6 * Theme.u; color: "#4E455F"; border.color: Theme.shellShadow; border.width: Math.max(1, Theme.u) }
                 Rectangle {
                     id: face
                     anchors.fill: parent; anchors.topMargin: card.active ? Theme.u * 1.2 : 0; anchors.bottomMargin: card.active ? -Theme.u * 1.2 : 0

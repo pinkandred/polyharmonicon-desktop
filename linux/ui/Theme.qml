@@ -1,37 +1,57 @@
 pragma Singleton
 import QtQuick
+import QtCore
 
 // Orbit desktop palette. Shared token names keep existing editor bindings intact.
 QtObject {
     property real designW: 1672              // window width in design units (layout decisions)
     property real u: 1                       // px per design unit; bound by Main.qml
+    // The finish belongs to this desktop, independent of songs and transport.
+    readonly property Settings preferences: Settings {
+        location: StandardPaths.writableLocation(StandardPaths.AppConfigLocation) + "/polyharmonicon-faceplate.ini"
+        property string finish: "Orbit"
+    }
+    readonly property var finishes: [
+        { name: "Orbit", shell: "#C2BBD5", glass: "#211B32", key: "#F6F2E9", root: "#CBC1EB", lamp: "#E1FC53", light: "#E4FF60", reel: "#E9E5F2", note: "#F598A0" },
+        { name: "1966", shell: "#E5CAA0", glass: "#092B2C", key: "#FFF0CF", root: "#E7BC79", lamp: "#FFC05A", light: "#71F3D9", reel: "#D7B16B", note: "#EF9981" },
+        { name: "Lagoon", shell: "#8DD2C5", glass: "#142D4B", key: "#EFF9F0", root: "#98DDDA", lamp: "#FF9B70", light: "#95F7E8", reel: "#C5F2E8", note: "#FFCB76" },
+        { name: "Sorbet", shell: "#F5A799", glass: "#431E37", key: "#FFECD9", root: "#FFBB91", lamp: "#FFE979", light: "#FFDF86", reel: "#FFD4BB", note: "#89E2D0" },
+        { name: "Glacier", shell: "#B1CFF3", glass: "#172554", key: "#F4F7FF", root: "#94B8FC", lamp: "#8EFAEB", light: "#97FFF1", reel: "#DEECFE", note: "#FBABDA" }
+    ]
+    readonly property var finish: finishes.find(f => f.name === preferences.finish) || finishes[0]
+    readonly property bool orbit: finish.name === "Orbit"
+    readonly property color shell: finish.shell
+    readonly property color keyFace: finish.key
+    readonly property color rootFace: finish.root
+    readonly property color darkKey: orbit ? "#49415C" : lighter(petrolLo, 0.16)
+    readonly property color shellShadow: darker(shell, 0.26)
     // faceplate
     readonly property color creamHi: "#F2E7CE"
     readonly property color cream: "#DED1B6"
     readonly property color creamLo: "#CABC9F"
     readonly property color creamEdge: "#948366"
     readonly property color creamShade: "#B9A57C"
-    readonly property color ink: "#272139"
-    readonly property color inkSoft: "#49415E"
+    readonly property color ink: orbit ? "#272139" : petrolLo
+    readonly property color inkSoft: orbit ? "#49415E" : lighter(ink, 0.13)
     readonly property color inkFaint: "#685E79"
     // working surfaces
-    readonly property color petrolHi: "#443B58"
-    readonly property color petrol: "#2C253E"
-    readonly property color petrolLo: "#211B32"
-    readonly property color petrolDeep: "#161225"
+    readonly property color petrolHi: orbit ? "#443B58" : lighter(petrolLo, 0.14)
+    readonly property color petrol: orbit ? "#2C253E" : lighter(petrolLo, 0.045)
+    readonly property color petrolLo: finish.glass
+    readonly property color petrolDeep: orbit ? "#161225" : darker(petrolLo, 0.36)
     readonly property color grid: "#1B4746"
     readonly property color gridBeat: "#2A5F5C"
     readonly property color gridBar: "#3C7A72"
     readonly property color screenInk: "#F6F1FF"
-    readonly property color screenDim: "#C3B9DC"
-    readonly property color screenFaint: "#A69ABD"
+    readonly property color screenDim: orbit ? "#C3B9DC" : lighter(petrolLo, 0.77)
+    readonly property color screenFaint: orbit ? "#A69ABD" : lighter(petrolLo, 0.65)
     // Illuminated readouts only (curves, display text, page titles on the dark screens; never buttons): studio = citron phosphor, classic = the pale ink above
-    readonly property color lcd: studio ? "#E4FF60" : screenInk
-    readonly property color lcdDim: studio ? "#D2E497" : screenDim
-    readonly property color lcdFaint: studio ? "#AFA6C3" : screenFaint
-    readonly property color screenGlow: "#DCFF64"
+    readonly property color lcd: studio ? finish.light : screenInk
+    readonly property color lcdDim: studio ? lighter(lcd, 0.22) : screenDim
+    readonly property color lcdFaint: screenFaint
+    readonly property color screenGlow: finish.light
     // Citron marks a selected control. Coral marks the active pattern and the record path.
-    readonly property color amber: "#E1FC53"
+    readonly property color amber: finish.lamp
     readonly property color coral: "#FC897F"
     // hardware
     // Legacy editor switches retained for the engine and effects surfaces.
@@ -49,7 +69,7 @@ QtObject {
     readonly property color playGreen: "#1F5A4C"
     readonly property color modeHot: "#E5502E"
     // pastel accents (soft, never saturated RGB)
-    readonly property var trackBase: ["#F598A0", "#C5A17D", "#C7B779", "#8DB49C", "#79AAA9", "#8EAABD", "#AC9BB8", "#BC98AA"]
+    readonly property var trackBase: [finish.note, "#C5A17D", "#C7B779", "#8DB49C", "#79AAA9", "#8EAABD", "#AC9BB8", "#BC98AA"]
     // sixteen tracks: page 2 (tracks 9–16) repeats the eight accents in order, so a page is always eight distinct colours
     readonly property var track: trackBase.concat(trackBase)
     readonly property var pattern: ["#5FB79A", "#2E7F6A", "#E3B94E", "#E4795C",

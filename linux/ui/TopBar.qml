@@ -36,7 +36,7 @@ Plate {
 
             Row {
                 anchors.centerIn: parent; spacing: 17 * Theme.u
-                KeyButton { dark: false; id: playKey; objectName: "playKey"; width: 64 * Theme.u; height: 64 * Theme.u; glowColor: "#DFFF51"; active: st.playing; symbol: "play"; fontSize: 27 * Theme.u
+                KeyButton { dark: false; id: playKey; objectName: "playKey"; width: 64 * Theme.u; height: 64 * Theme.u; glowColor: Theme.amber; active: st.playing; symbol: "play"; fontSize: 27 * Theme.u
                     onClicked: bar.call("togglePlay", []) }
                 KeyButton { dark: false; objectName: "stopKey"; width: 64 * Theme.u; height: 64 * Theme.u; symbol: "stop"; fontSize: 25 * Theme.u; onClicked: bar.call("stop", []) }
                 KeyButton { dark: false; objectName: "recKey"; width: 64 * Theme.u; height: 64 * Theme.u; glowColor: "#FF5A2A"; active: st.recording; symbol: "record"; inkColor: "#C42B50"; fontSize: 27 * Theme.u
@@ -92,10 +92,35 @@ Plate {
         x: Math.max(4, bar.mapToItem(Overlay.overlay, bar.width, 0).x - width); y: bar.mapToItem(Overlay.overlay, 0, bar.height).y + 6 * Theme.u
         width: 330 * Theme.u; padding: 10 * Theme.u
         closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutside
-        background: Rectangle { color: "#08262A"; radius: 6 * Theme.u; border.color: Theme.brass; border.width: Math.max(1, Theme.u) }
+        background: Rectangle { color: Theme.petrolDeep; radius: 6 * Theme.u; border.color: Theme.brass; border.width: Math.max(1, Theme.u) }
         contentItem: Column {
             spacing: 4 * Theme.u
             Text { text: "PROJECT & SETTINGS"; color: Theme.brassHi; font.family: Theme.narrow; font.bold: true; font.pixelSize: 12 * Theme.u; font.letterSpacing: 1.5 * Theme.u }
+            Text { text: "FINISH   /   " + Theme.finish.name.toUpperCase(); color: Theme.lcd
+                font.family: Theme.mono; font.pixelSize: Math.max(9, 12*Theme.u) }
+            Row {
+                spacing: 5*Theme.u
+                Repeater {
+                    model: Theme.finishes
+                    delegate: Rectangle {
+                        required property var modelData
+                        objectName: "finish-" + modelData.name
+                        width: 57*Theme.u; height: 42*Theme.u; radius: 5*Theme.u
+                        color: modelData.shell
+                        Rectangle { anchors.centerIn: parent; width: parent.width*0.74; height: parent.height*0.55
+                            radius: 3*Theme.u; color: modelData.glass
+                            Rectangle { anchors.centerIn: parent; width: parent.width*0.6; height: parent.height*0.4; radius: 2*Theme.u; color: modelData.lamp }
+                        }
+                        Rectangle { anchors.fill: parent; anchors.margins: -2*Theme.u; color: "transparent"; radius: 6*Theme.u
+                            border.width: 2*Theme.u; border.color: Theme.finish.name === modelData.name ? Theme.lcd : "transparent" }
+                        MouseArea { id: pickFinish; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
+                            onClicked: { Theme.preferences.finish = modelData.name; settings.close() } }
+                        ToolTip.visible: pickFinish.containsMouse
+                        ToolTip.text: modelData.name
+                    }
+                }
+            }
+            Item { width: 1; height: 6*Theme.u }
             Row { spacing: 6 * Theme.u
                 KeyButton { width: 150 * Theme.u; height: 30 * Theme.u; dark: true; text: "SAVE → SLOT " + (dk.projectSlot + 1); fontSize: 10 * Theme.u; onClicked: bar.call("deskSave", []) }
                 KeyButton { width: 150 * Theme.u; height: 30 * Theme.u; dark: true; text: "LOAD ← SLOT " + (dk.projectSlot + 1); fontSize: 10 * Theme.u; onClicked: bar.call("deskLoad", []) }
@@ -104,7 +129,7 @@ Plate {
                 model: dk.menu.filter(function (m) { return m.name !== "PROJECT SLOT" && m.name !== "SAVE PROJECT" && m.name !== "LOAD PROJECT" })
                 delegate: Rectangle {
                     width: 308 * Theme.u; height: 26 * Theme.u; radius: 3 * Theme.u
-                    color: rowMa.containsMouse ? "#1B4746" : "transparent"
+                    color: rowMa.containsMouse ? Theme.petrolHi : "transparent"
                     Text { anchors.verticalCenter: parent.verticalCenter; x: 8 * Theme.u; text: modelData.label; color: Theme.screenInk; font.family: Theme.sans; font.pixelSize: 11 * Theme.u }
                     MouseArea { id: rowMa; anchors.fill: parent; hoverEnabled: true; onClicked: bar.call("deskMenu", [modelData.name]) }
                 }

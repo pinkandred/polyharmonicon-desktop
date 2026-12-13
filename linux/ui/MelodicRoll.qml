@@ -106,7 +106,7 @@ Item {
                 y: index * roll.cellH; width: keys.width; height: roll.cellH
                 readonly property bool black: modelData.black === true
                 Rectangle { anchors.fill: parent; anchors.bottomMargin: 1
-                    color: black ? "#0B1F21" : (modelData.root ? "#E3D9F0" : "#BDB3D1"); opacity: black ? 1 : 0.88
+                    color: black ? "#0B1F21" : (modelData.root ? Theme.lighter(Theme.shell,0.45) : Theme.shell); opacity: black ? 1 : 0.88
                     border.color: "#061516"; border.width: 0.5 }
                 Text { anchors.verticalCenter: parent.verticalCenter; anchors.right: parent.right; anchors.rightMargin: 5 * Theme.u
                     visible: !black && roll.cellH > 9 * Theme.u

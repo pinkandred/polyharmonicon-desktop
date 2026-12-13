@@ -61,7 +61,7 @@ Item {
         id: face
         visible: !b.useArt
         anchors.fill: parent; anchors.topMargin: b.dip; anchors.bottomMargin: -b.dip; radius: b.roundKey ? width/2 : 5*Theme.u
-        readonly property color resin: b.symbol === "record" ? (b.active ? "#FF5066" : "#FFA3A2") : b.active ? Theme.amber : b.dark ? "#49415C" : "#F6F2E6"
+        readonly property color resin: b.symbol === "record" ? (b.active ? "#FF5066" : "#FFA3A2") : b.active ? Theme.amber : b.dark ? Theme.darkKey : Theme.keyFace
         color: b.physical ? b.capColor : Theme.darker(resin, 0.35)
         border.width: 1; border.color: "#211C32"
         Rectangle {
