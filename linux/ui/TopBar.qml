@@ -97,50 +97,185 @@ Plate {
 
     Popup {
         id: settings
+        objectName: "orbitSettings"
         parent: Overlay.overlay
-        x: Math.max(4, bar.mapToItem(Overlay.overlay, bar.width, 0).x - width); y: bar.mapToItem(Overlay.overlay, 0, bar.height).y + 6 * Theme.u
-        width: 330 * Theme.u; padding: 10 * Theme.u
+        readonly property real u: Math.max(0.8, Theme.u)
+        readonly property int slot: bar.dk.projectSlot
+        readonly property bool occupied: !!bar.dk.slotHasData[slot]
+        readonly property var actions: bar.dk.menu.filter(m =>
+            !["PROJECT SLOT", "SAVE PROJECT", "LOAD PROJECT", "MIDI SYNC"].includes(m.name))
+        function choose(i) {
+            if (i >= 0 && i < 8 && i !== slot) bar.call("deskSlot", [i])
+        }
+        width: 708*u
+        height: Math.min(Overlay.overlay.height-32*u, (378 + (actions.length ? 30 + 44*Math.ceil(actions.length/2) : 0))*u)
+        anchors.centerIn: Overlay.overlay
+        margins: -1
+        focus: true
+        padding: 22*u
         closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutside
-        background: Rectangle { color: Theme.petrolDeep; radius: 6 * Theme.u; border.color: Theme.brass; border.width: Math.max(1, Theme.u) }
+        background: Rectangle {
+            radius: 16*settings.u
+            color: Theme.finish.shell
+            border.color: Theme.petrolDeep
+            border.width: 2
+            Rectangle {
+                anchors.fill: parent; anchors.margins: 3; radius: parent.radius-2
+                gradient: Gradient {
+                    GradientStop { position: 0; color: "#37FFFFFF" }
+                    GradientStop { position: 0.06; color: "#05FFFFFF" }
+                    GradientStop { position: 1; color: "#17000000" }
+                }
+                border.color: "#65FFFFFF"
+            }
+        }
+        component Legend: Text {
+            color: Theme.panelPrint
+            font.family: Theme.sans
+            font.bold: true
+            font.pixelSize: 13*settings.u
+            font.letterSpacing: 1.2*settings.u
+        }
         contentItem: Column {
-            spacing: 4 * Theme.u
-            Text { text: "PROJECT & SETTINGS"; color: Theme.brassHi; font.family: Theme.narrow; font.bold: true; font.pixelSize: 12 * Theme.u; font.letterSpacing: 1.5 * Theme.u }
-            Text { text: "FINISH   /   " + Theme.finish.name.toUpperCase(); color: Theme.lcd
-                font.family: Theme.mono; font.pixelSize: Math.max(9, 12*Theme.u) }
+            spacing: 12*settings.u
+            Item {
+                width: parent.width; height: 36*settings.u
+                Logo { size: 30*settings.u; ink: Theme.panelPrint; anchors.verticalCenter: parent.verticalCenter }
+                Legend { x: 44*settings.u; text: "PROJECT & SETTINGS"; font.pixelSize: 18*settings.u; anchors.verticalCenter: parent.verticalCenter }
+                KeyButton { objectName: "closeSettings"; anchors.right: parent.right; width: 85*settings.u; height: parent.height
+                    text: "DONE"; dark: true; fontSize: 12*settings.u; onClicked: settings.close() }
+            }
+            Rectangle {
+                width: parent.width; height: 136*settings.u; radius: 10*settings.u
+                color: Theme.petrolDeep
+                Item {
+                    id: dial
+                    width: 128*settings.u; height: width; anchors.verticalCenter: parent.verticalCenter
+                    Repeater {
+                        model: 8
+                        Legend {
+                            readonly property real a: (index/7-0.5)*Math.PI*1.5
+                            x: dial.width*(0.5+0.425*Math.sin(a))-width/2
+                            y: dial.height*(0.5-0.425*Math.cos(a))-height/2
+                            text: index+1; color: index===settings.slot ? Theme.lcd : Theme.screenDim
+                            MouseArea { anchors.fill: parent; anchors.margins: 6*settings.u; onClicked: settings.choose(index) }
+                        }
+                    }
+                    Rectangle {
+                        anchors.centerIn: parent; width: 82*settings.u; height: width; radius: width/2
+                        color: Theme.ink; border.color: Theme.screenFaint
+                        Rectangle { anchors.fill: parent; anchors.margins: 5*settings.u; radius: width/2
+                            gradient: Gradient {
+                                GradientStop { position: 0; color: Theme.lighter(Theme.darkKey,0.32) }
+                                GradientStop { position: 1; color: Theme.darkKey }
+                            }
+                        }
+                        Item {
+                            anchors.fill: parent; rotation: -135+270*settings.slot/7
+                            Behavior on rotation { NumberAnimation { duration: 80 } }
+                            Rectangle { anchors.horizontalCenter: parent.horizontalCenter; y: 3*settings.u
+                                width: 4*settings.u; height: 19*settings.u; radius: 2; color: Theme.lcd }
+                        }
+                        MouseArea {
+                            objectName: "projectDial"; anchors.fill: parent
+                            property real origin
+                            property int initial
+                            onPressed: m => { origin=m.y; initial=settings.slot }
+                            onPositionChanged: m => {
+                                if (pressed) settings.choose(Math.max(0,Math.min(7,initial+Math.round((origin-m.y)/(14*settings.u)))))
+                            }
+                            onWheel: w => settings.choose(settings.slot+(w.angleDelta.y>0 ? 1 : -1))
+                        }
+                    }
+                }
+                Column {
+                    x: 140*settings.u; y: 16*settings.u; spacing: 9*settings.u
+                    Legend { text: "SLOT  0"+(settings.slot+1)+"    /    "+(settings.occupied ? "OCCUPIED" : "EMPTY")
+                        font.family: Theme.mono; color: Theme.lcd }
+                    Row {
+                        spacing: 6*settings.u
+                        Repeater {
+                            model: 8
+                            KeyButton {
+                                objectName: "slot-"+index; width: 32*settings.u; height: 33*settings.u
+                                text: index+1; fontSize: 13*settings.u; active: settings.slot===index; dark: true
+                                onClicked: settings.choose(index)
+                                Rectangle { anchors.horizontalCenter: parent.horizontalCenter; y: 25*settings.u
+                                    width: 10*settings.u; height: 2*settings.u; visible: !!bar.dk.slotHasData[index]
+                                    color: index===settings.slot ? Theme.ink : Theme.lcd }
+                            }
+                        }
+                    }
+                    Row {
+                        spacing: 8*settings.u
+                        KeyButton { objectName: "saveSlot"; width: 145*settings.u; height: 36*settings.u; text: "SAVE"; fontSize: 12*settings.u; onClicked: bar.call("deskSave",[]) }
+                        KeyButton { objectName: "loadSlot"; width: 145*settings.u; height: 36*settings.u; text: "LOAD"; fontSize: 12*settings.u; enabled: settings.occupied; onClicked: bar.call("deskLoad",[]) }
+                    }
+                }
+                Rectangle { x: 458*settings.u; y: 14*settings.u; width: 1; height: parent.height-2*y; color: Theme.darkKey }
+                Column {
+                    x: 476*settings.u; width: 170*settings.u; anchors.verticalCenter: parent.verticalCenter; spacing: 10*settings.u
+                    Legend { anchors.horizontalCenter: parent.horizontalCenter; text: "CLOCK"; color: Theme.screenDim }
+                    Rectangle {
+                        objectName: "clockSwitch"; anchors.horizontalCenter: parent.horizontalCenter
+                        width: 88*settings.u; height: 38*settings.u; radius: height/2; color: Theme.darkKey
+                        Rectangle { x: bar.dk.midiSync ? parent.width-width-4*settings.u : 4*settings.u
+                            y: 4*settings.u; width: 30*settings.u; height: width; radius: width/2
+                            color: bar.dk.midiSync ? Theme.amber : Theme.keyFace
+                            Behavior on x { NumberAnimation { duration: 95 } }
+                        }
+                        MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: bar.call("deskMenu",["MIDI SYNC"]) }
+                    }
+                    Legend { anchors.horizontalCenter: parent.horizontalCenter; text: bar.dk.midiSync ? "MIDI SYNC" : "INTERNAL"; color: Theme.lcd }
+                }
+            }
+            Legend { text: "FINISH"; height: 19*settings.u }
             Row {
-                spacing: 5*Theme.u
+                spacing: 8*settings.u
                 Repeater {
                     model: Theme.finishes
                     delegate: Rectangle {
                         required property var modelData
-                        objectName: "finish-" + modelData.name
-                        width: 46*Theme.u; height: 42*Theme.u; radius: 5*Theme.u
-                        color: modelData.shell
-                        Rectangle { anchors.centerIn: parent; width: parent.width*0.74; height: parent.height*0.55
-                            radius: 3*Theme.u; color: modelData.glass
-                            Rectangle { anchors.centerIn: parent; width: parent.width*0.6; height: parent.height*0.4; radius: 2*Theme.u; color: modelData.lamp }
+                        objectName: "finish-"+modelData.name
+                        readonly property bool selected: modelData.name===Theme.finish.name
+                        width: 104*settings.u; height: 94*settings.u; radius: 8*settings.u
+                        color: Theme.petrolDeep; border.width: 2; border.color: selected ? Theme.lcd : pick.containsMouse ? Theme.screenInk : Theme.petrolDeep
+                        Rectangle {
+                            x: 6*settings.u; y: x; width: parent.width-2*x; height: 56*settings.u; radius: 5*settings.u; color: modelData.shell
+                            Rectangle { x: 8*settings.u; y: x; width: parent.width-2*x; height: 19*settings.u; radius: 3*settings.u; color: modelData.glass
+                                Rectangle { anchors.centerIn: parent; width: parent.width*0.6; height: 3*settings.u; color: modelData.light }
+                            }
+                            Row { x: 8*settings.u; y: 32*settings.u; spacing: 3*settings.u
+                                Repeater { model: [modelData.lamp,modelData.key,modelData.root,modelData.key]
+                                    Rectangle { width: 16.5*settings.u; height: 15*settings.u; radius: 3*settings.u; color: modelData; border.color: "#44000000" }
+                                }
+                            }
                         }
-                        Rectangle { anchors.fill: parent; anchors.margins: -2*Theme.u; color: "transparent"; radius: 6*Theme.u
-                            border.width: 2*Theme.u; border.color: Theme.finish.name === modelData.name ? Theme.lcd : "transparent" }
-                        MouseArea { id: pickFinish; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
-                            onClicked: { Theme.preferences.finish = modelData.name; settings.close() } }
-                        ToolTip.visible: pickFinish.containsMouse
-                        ToolTip.text: modelData.name
+                        Legend { anchors.horizontalCenter: parent.horizontalCenter; y: 69*settings.u; text: modelData.name.toUpperCase()
+                            color: selected ? Theme.lcd : Theme.screenInk; font.pixelSize: 11*settings.u }
+                        MouseArea { id: pick; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
+                            onClicked: Theme.preferences.finish=modelData.name }
                     }
                 }
             }
-            Item { width: 1; height: 6*Theme.u }
-            Row { spacing: 6 * Theme.u
-                KeyButton { width: 150 * Theme.u; height: 30 * Theme.u; dark: true; text: "SAVE → SLOT " + (dk.projectSlot + 1); fontSize: 10 * Theme.u; onClicked: bar.call("deskSave", []) }
-                KeyButton { width: 150 * Theme.u; height: 30 * Theme.u; dark: true; text: "LOAD ← SLOT " + (dk.projectSlot + 1); fontSize: 10 * Theme.u; onClicked: bar.call("deskLoad", []) }
-            }
-            Repeater {
-                model: dk.menu.filter(function (m) { return m.name !== "PROJECT SLOT" && m.name !== "SAVE PROJECT" && m.name !== "LOAD PROJECT" })
-                delegate: Rectangle {
-                    width: 308 * Theme.u; height: 26 * Theme.u; radius: 3 * Theme.u
-                    color: rowMa.containsMouse ? Theme.petrolHi : "transparent"
-                    Text { anchors.verticalCenter: parent.verticalCenter; x: 8 * Theme.u; text: modelData.label; color: Theme.screenInk; font.family: Theme.sans; font.pixelSize: 11 * Theme.u }
-                    MouseArea { id: rowMa; anchors.fill: parent; hoverEnabled: true; onClicked: bar.call("deskMenu", [modelData.name]) }
+            Legend { text: "INSTRUMENT"; visible: settings.actions.length>0; height: 18*settings.u }
+            Flickable {
+                width: parent.width; height: Math.max(0,settings.availableHeight-y)
+                clip: true; contentHeight: actionsGrid.height; boundsBehavior: Flickable.StopAtBounds
+                ScrollBar.vertical: ScrollBar { }
+                Grid {
+                    id: actionsGrid; columns: 2; spacing: 6*settings.u
+                    Repeater {
+                        model: settings.actions
+                        KeyButton {
+                            width: 324*settings.u; height: 38*settings.u; dark: true
+                            objectName: "menu-"+modelData.name
+                            Text { anchors.centerIn: parent; width: parent.width-20*settings.u; color: Theme.screenInk
+                                text: modelData.label; font.family: Theme.sans; font.bold: true; font.pixelSize: 13*settings.u
+                                minimumPixelSize: 8; fontSizeMode: Text.HorizontalFit; elide: Text.ElideRight }
+                            onClicked: bar.call("deskMenu",[modelData.name])
+                        }
+                    }
                 }
             }
         }
