@@ -111,7 +111,7 @@ Item {
                 Text { anchors.verticalCenter: parent.verticalCenter; anchors.right: parent.right; anchors.rightMargin: 5 * Theme.u
                     visible: !black && roll.cellH > 9 * Theme.u
                     text: modelData.label; color: modelData.root ? "#1B2A20" : "#33463D"; font.family: Theme.mono; font.bold: modelData.root
-                    font.pixelSize: Math.min(10 * Theme.u, roll.cellH * 0.75) }
+                    font.pixelSize: Math.min(Math.max(9, 11 * Theme.u), roll.cellH * 0.75) }
             }
         }
     }
@@ -142,9 +142,9 @@ Item {
                 readonly property color base: roll.pitchColor(modelData)
                 PhosphorTrace { anchors.fill: parent; selected: nn.isSel; velocity: modelData.vel; automatic: modelData.auto
                     ink: nn.isSel ? Theme.creamHi : nn.base }
-                Text { visible: nn.isSel && parent.width > 32 * Theme.u && parent.height > 15 * Theme.u
-                    x: 4 * Theme.u; y: 0; text: modelData.name + (modelData.semi > 0 ? "♯" : modelData.semi < 0 ? "♭" : "")
-                    color: Theme.lcd; font.family: Theme.mono; font.pixelSize: 8 * Theme.u }
+                Text { visible: (nn.isSel || roll.compact) && parent.width > Math.max(29, 32 * Theme.u) && parent.height > Math.max(13, 15 * Theme.u)
+                    anchors.centerIn: parent; text: modelData.name + (modelData.semi > 0 ? "♯" : modelData.semi < 0 ? "♭" : "")
+                    color: Theme.ink; font.family: Theme.mono; font.bold: true; font.pixelSize: Math.max(9, 11 * Theme.u) }
                 Rectangle { visible: modelData.pin === true; x: 3 * Theme.u; y: 2 * Theme.u; width: 4 * Theme.u; height: width; radius: width / 2; color: Theme.creamHi }
                 // micro-timing: a hairline where the step would have started
                 Rectangle { visible: modelData.nudge > 0; x: -modelData.nudge / 1000 * roll.cellW; width: modelData.nudge / 1000 * roll.cellW; y: parent.height / 2 - 0.5; height: 1

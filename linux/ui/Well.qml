@@ -24,7 +24,7 @@ Item {
         GradientStop { position: 0; color: "#12FFFFFF" } GradientStop { position: 0.22; color: "#07FFFFFF" } GradientStop { position: 0.5; color: "#00FFFFFF" } GradientStop { position: 1; color: "#00FFFFFF" } } }
     Item { id: inner; anchors.fill: parent; anchors.margins: Theme.u * 1.3 }
     // studio skin: enamel display bezel with a brass inner lip, drawn over the content's edge (9-sliced at half scale)
-    BorderImage { visible: Theme.studio; x: -3 * Theme.u; y: -3 * Theme.u; width: (w.width + 6 * Theme.u) * 2; height: (w.height + 6 * Theme.u) * 2; scale: 0.5; transformOrigin: Item.TopLeft
+    BorderImage { visible: Theme.studio; x: -3 * Theme.u; y: -3 * Theme.u; width: (w.width + 6 * Theme.u) * k; height: (w.height + 6 * Theme.u) * k; scale: 1 / k; readonly property real k: 2 / Math.min(1, Theme.u); transformOrigin: Item.TopLeft
         source: "assets/skin/screen-frame.png"; border { left: 40; right: 40; top: 40; bottom: 40 }
         horizontalTileMode: BorderImage.Stretch; verticalTileMode: BorderImage.Stretch; smooth: true }
 }

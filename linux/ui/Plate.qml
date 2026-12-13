@@ -42,11 +42,17 @@ Item {
         source: "assets/skin/plate.png"; border { left: 26; right: 26; top: 26; bottom: 26 }
         width: parent.width * 2; height: parent.height * 2; scale: 0.5; transformOrigin: Item.TopLeft
         horizontalTileMode: BorderImage.Stretch; verticalTileMode: BorderImage.Stretch; smooth: true }
-    // Warm painted enamel, sampled against the reference rather than silver metal.
+    // Broad champagne reflection over the textured plate.
     Rectangle {
         visible: !p.inset; anchors.fill: parent; anchors.margins: 6 * Theme.u
         radius: Math.max(1, p.radius - 4 * Theme.u)
-        color: "#14FF7020"
+        gradient: Gradient {
+            orientation: Gradient.Horizontal
+            GradientStop { position: 0; color: "#557C796E" }
+            GradientStop { position: 0.24; color: "#68FFFBEF" }
+            GradientStop { position: 0.64; color: "#63878072" }
+            GradientStop { position: 1; color: "#46E7E7D9" }
+        }
     }
     Rectangle { visible: !p.inset; anchors.fill: parent; anchors.margins: 6 * Theme.u
         radius: Math.max(1, p.radius - 4 * Theme.u)

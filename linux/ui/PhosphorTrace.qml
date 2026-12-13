@@ -14,7 +14,7 @@ Item {
 
     // light spilling into the surrounding smoked glass
     Repeater {
-        model: [{ g: 11, a: 0.06 }, { g: 7, a: 0.09 }, { g: 4, a: 0.14 }, { g: 1.8, a: 0.22 }]
+        model: [{ g: 6, a: 0.055 }, { g: 2, a: 0.15 }]
         Rectangle { x: -modelData.g * Theme.u; y: -modelData.g * Theme.u; width: trace.width + 2 * modelData.g * Theme.u; height: trace.height + 2 * modelData.g * Theme.u
             radius: trace.r + modelData.g * Theme.u * 0.8; color: Theme.alpha(trace.ink, modelData.a * trace.lamp * (trace.automatic ? 0.7 : 1)) }
     }
@@ -30,7 +30,7 @@ Item {
         opacity: trace.lamp * (trace.automatic ? 0.78 : 1)
         gradient: Gradient { orientation: Gradient.Vertical
             GradientStop { position: 0; color: Theme.lighter(trace.ink, 0.22) }
-            GradientStop { position: 0.45; color: Theme.lighter(trace.ink, 0.50) }
+            GradientStop { position: 0.45; color: Theme.lighter(trace.ink, 0.32) }
             GradientStop { position: 1; color: Theme.mix(trace.ink, "#06191A", 0.08) } }
         // light pools toward the middle of the window and falls off toward each end
         Rectangle { anchors.fill: parent; radius: parent.radius

@@ -19,7 +19,7 @@ Item {
         Rectangle { anchors.fill: parent; anchors.margins: Theme.u; radius: 3 * Theme.u; color: "transparent"; border.color: Theme.alpha("#FFFFFF", 0.05) }
     }
     // studio skin: enamel display bezel with a brass lip around the petrol field
-    BorderImage { visible: Theme.studio && !c.cream && c.height >= 34 * Theme.u; x: 0; y: 0; width: c.width * 3; height: c.height * 3; scale: 1 / 3; transformOrigin: Item.TopLeft
+    BorderImage { visible: Theme.studio && !c.cream && c.height >= 34 * Theme.u; x: 0; y: 0; width: c.width * k; height: c.height * k; scale: 1 / k; readonly property real k: 3 / Math.min(1, Theme.u); transformOrigin: Item.TopLeft
         source: "assets/skin/screen-frame.png"; border { left: 40; right: 40; top: 40; bottom: 40 }
         horizontalTileMode: BorderImage.Stretch; verticalTileMode: BorderImage.Stretch; smooth: true }
     Column {

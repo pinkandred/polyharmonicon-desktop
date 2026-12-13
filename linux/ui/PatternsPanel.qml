@@ -27,7 +27,8 @@ Plate {
                 readonly property var info: dk.patterns[index]
                 readonly property bool active: info.active
                 readonly property bool has: info.has
-                readonly property color base: Theme.pattern[index]
+                readonly property color base: active ? Theme.coral
+                    : has ? Theme.mix(Theme.pattern[index], Theme.creamHi, 0.29) : Theme.cream
                 readonly property string sig: info.mini.join("") + "|" + dk.trackPage
                 onSigChanged: mini.requestPaint()
                 Rectangle { anchors.fill: parent; radius: 4 * Theme.u; color: Theme.alpha("#000000", 0.35); anchors.topMargin: Theme.u * (card.active ? 0.5 : 1.6) }
@@ -40,15 +41,22 @@ Plate {
                     gradient: Gradient { orientation: Gradient.Vertical
                         GradientStop { position: 0; color: Theme.lighter(card.base, card.has || card.active ? 0.10 : 0.0) }
                         GradientStop { position: 1; color: Theme.darker(card.base, 0.10) } }
-                    opacity: card.has || card.active ? 1 : 0.78
+                    opacity: card.has || card.active ? 1 : 0.92
                     border.color: card.active ? Theme.ink : Theme.darker(card.base, 0.35); border.width: card.active ? Math.max(2, Theme.u * 2) : 1
                     // studio skin: resin cap, glossy crown, darker lower edge
                     Rectangle { visible: Theme.studio; anchors.fill: parent; anchors.margins: Theme.u; radius: 3 * Theme.u; gradient: Gradient { orientation: Gradient.Vertical
                         GradientStop { position: 0; color: "#40FFFFFF" } GradientStop { position: 0.3; color: "#0CFFFFFF" } GradientStop { position: 0.65; color: "#00FFFFFF" } GradientStop { position: 1; color: "#2A301E08" } } }
                     Rectangle { visible: Theme.studio; x: 3 * Theme.u; y: 1.1 * Theme.u; width: parent.width - 6 * Theme.u; height: 1.1 * Theme.u; radius: height / 2; color: "#80FFFFFF" }
-                    Text { x: 6 * Theme.u; y: 4 * Theme.u; text: (index + 1); color: Theme.ink; font.family: Theme.sans; font.bold: true; font.pixelSize: 12 * Theme.u }
+                    Text { x: 6 * Theme.u; y: 4 * Theme.u; text: ("0" + (index + 1)).slice(-2); color: Theme.ink; font.family: Theme.sans; font.bold: true; font.pixelSize: 12 * Theme.u }
+                    Rectangle {
+                        visible: card.active
+                        anchors.right: parent.right; anchors.rightMargin: 7 * Theme.u
+                        y: 8 * Theme.u; width: 7 * Theme.u; height: width; radius: width / 2
+                        color: "#FFF2CB"; border.color: "#87432B"
+                    }
                     Canvas {
                         id: mini
+                        visible: card.has
                         x: 5 * Theme.u; y: 22 * Theme.u; width: parent.width - 10 * Theme.u; height: parent.height - 27 * Theme.u
                         onPaint: {
                             var g = getContext("2d"); g.reset()

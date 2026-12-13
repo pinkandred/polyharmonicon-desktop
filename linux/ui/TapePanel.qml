@@ -21,9 +21,17 @@ Item {
         id: head
         width: parent.width; height: parent.height * 0.185; radius: 6 * Theme.u; screws: true
         Column { anchors.centerIn: parent; spacing: 4 * Theme.u
-            Logo { anchors.horizontalCenter: parent.horizontalCenter; size: 52 * Theme.u }
+            Logo { anchors.horizontalCenter: parent.horizontalCenter; size: 42 * Theme.u }
             Text { anchors.horizontalCenter: parent.horizontalCenter; text: "POLYHARMONICON"; color: Theme.ink; font.family: Theme.sans; font.bold: true; font.pixelSize: 15 * Theme.u; font.letterSpacing: 1.6 * Theme.u }
-            Text { anchors.horizontalCenter: parent.horizontalCenter; text: tape.rec ? "● REC  " + Math.floor(tp.elapsed / 60) + ":" + ("0" + Math.floor(tp.elapsed % 60)).slice(-2) : "TAPE MACHINE"; color: tape.rec ? Theme.recRed : Theme.inkSoft; font.bold: tape.rec; font.family: Theme.narrow; font.pixelSize: 11.5 * Theme.u; font.letterSpacing: 2 * Theme.u }
+            Rectangle {
+                anchors.horizontalCenter: parent.horizontalCenter
+                width: 178 * Theme.u; height: 32 * Theme.u; radius: 4 * Theme.u
+                color: Theme.petrolDeep; border.color: Theme.brassLo
+                Text { anchors.centerIn: parent; text: tape.rec ? "● REC  " + Math.floor(tp.elapsed / 60) + ":" + ("0" + Math.floor(tp.elapsed % 60)).slice(-2) : (tape.on ? "TAPE ON" : "BYPASS") + "  ·  " + tape.speed + " IPS"
+                    color: tape.rec ? Theme.coral : tape.on ? Theme.lcd : Theme.screenDim
+                    font.family: Theme.mono; font.bold: true; font.pixelSize: 13 * Theme.u
+                }
+            }
         }
     }
     // ---------------------------------------------------------------- deck (authoritative bounds: 35 % of the panel)

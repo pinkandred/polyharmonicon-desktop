@@ -20,9 +20,9 @@ Plate {
             Layout.fillWidth: true; Layout.minimumWidth: 200 * Theme.u; Layout.fillHeight: true
             Logo { id: logo; x: 4 * Theme.u; anchors.verticalCenter: parent.verticalCenter; size: 64 * Theme.u }
             Column {
-                x: 92 * Theme.u; width: parent.width - 92 * Theme.u; anchors.verticalCenter: parent.verticalCenter; spacing: 5 * Theme.u
+                x: 92 * Theme.u; width: parent.width - 92 * Theme.u; anchors.verticalCenter: parent.verticalCenter; spacing: 6 * Theme.u
                 Text { width: parent.width; text: "POLYHARMONICON"; color: Theme.ink; font.family: Theme.sans; font.bold: true
-                    font.pixelSize: 39 * Theme.u; minimumPixelSize: 6; fontSizeMode: Text.HorizontalFit; font.letterSpacing: 3 * Theme.u; elide: Text.ElideNone }
+                    font.pixelSize: 31 * Theme.u; minimumPixelSize: 6; fontSizeMode: Text.HorizontalFit; font.letterSpacing: 3 * Theme.u; elide: Text.ElideNone }
                 Text { width: parent.width; text: "SEQUENCER  /  SYNTHESIZER  /  TAPE"; color: Theme.inkSoft; font.family: Theme.narrow
                     font.pixelSize: 13 * Theme.u; minimumPixelSize: 8; fontSizeMode: Text.HorizontalFit; font.letterSpacing: 2 * Theme.u }
             }
@@ -33,7 +33,7 @@ Plate {
             id: tstrip
             Layout.preferredWidth: 292 * Theme.u; Layout.preferredHeight: 68 * Theme.u; radius: 6 * Theme.u; color: Theme.petrolDeep
             border.color: "#031012"; border.width: Theme.u * 1.5
-            BorderImage { visible: Theme.studio; x: 0; y: 0; width: tstrip.width * 3; height: tstrip.height * 3; scale: 1 / 3; transformOrigin: Item.TopLeft
+            BorderImage { visible: Theme.studio; x: 0; y: 0; width: tstrip.width * k; height: tstrip.height * k; scale: 1 / k; readonly property real k: 3 / Math.min(1, Theme.u); transformOrigin: Item.TopLeft
                 source: "assets/skin/screen-frame.png"; border { left: 40; right: 40; top: 40; bottom: 40 }
                 horizontalTileMode: BorderImage.Stretch; verticalTileMode: BorderImage.Stretch; smooth: true }
             Row {
@@ -51,7 +51,7 @@ Plate {
             id: bpm
             objectName: "bpm"
             Layout.preferredWidth: 104 * Theme.u; Layout.preferredHeight: 68 * Theme.u; radius: 6 * Theme.u; color: Theme.petrolDeep; border.color: "#031012"; border.width: Theme.u * 1.5
-            BorderImage { visible: Theme.studio && true; x: 0; y: 0; width: bpm.width * 3; height: bpm.height * 3; scale: 1 / 3; transformOrigin: Item.TopLeft
+            BorderImage { visible: Theme.studio && true; x: 0; y: 0; width: bpm.width * k; height: bpm.height * k; scale: 1 / k; readonly property real k: 3 / Math.min(1, Theme.u); transformOrigin: Item.TopLeft
         source: "assets/skin/screen-frame.png"; border { left: 40; right: 40; top: 40; bottom: 40 }
         horizontalTileMode: BorderImage.Stretch; verticalTileMode: BorderImage.Stretch; smooth: true }
             Column { anchors.centerIn: parent; spacing: 0

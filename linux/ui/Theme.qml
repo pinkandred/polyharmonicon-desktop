@@ -7,30 +7,33 @@ QtObject {
     property real designW: 1672              // window width in design units (layout decisions)
     property real u: 1                       // px per design unit; bound by Main.qml
     // faceplate
-    readonly property color creamHi: "#EADCB8"
-    readonly property color cream: "#E0CFA6"
-    readonly property color creamLo: "#D2BF94"
-    readonly property color creamEdge: "#9C8A66"
+    readonly property color creamHi: "#F2E7CE"
+    readonly property color cream: "#DED1B6"
+    readonly property color creamLo: "#CABC9F"
+    readonly property color creamEdge: "#948366"
     readonly property color creamShade: "#B9A57C"
     readonly property color ink: "#26261F"
     readonly property color inkSoft: "#4A4636"
     readonly property color inkFaint: "#7A705A"
     // working surfaces
-    readonly property color petrolHi: "#15403F"
-    readonly property color petrol: "#0F3234"
-    readonly property color petrolLo: "#0A2527"
-    readonly property color petrolDeep: "#071B1D"
+    readonly property color petrolHi: "#1C4137"
+    readonly property color petrol: "#14332E"
+    readonly property color petrolLo: "#0A241F"
+    readonly property color petrolDeep: "#061A16"
     readonly property color grid: "#1B4746"
     readonly property color gridBeat: "#2A5F5C"
     readonly property color gridBar: "#3C7A72"
     readonly property color screenInk: "#DCE8D8"
     readonly property color screenDim: "#8FB0A6"
     readonly property color screenFaint: "#5C8079"
-    // Illuminated readouts only (curves, display text, page titles on the dark screens; never buttons): studio = bright teal, classic = the pale ink above
-    readonly property color lcd: studio ? "#46F2DC" : screenInk
-    readonly property color lcdDim: studio ? "#2FB5A5" : screenDim
-    readonly property color lcdFaint: studio ? "#1E7F78" : screenFaint
-    readonly property color screenGlow: "#2EF2D6"
+    // Illuminated readouts only (curves, display text, page titles on the dark screens; never buttons): studio = green phosphor, classic = the pale ink above
+    readonly property color lcd: studio ? "#A9F3BC" : screenInk
+    readonly property color lcdDim: studio ? "#86C9A3" : screenDim
+    readonly property color lcdFaint: studio ? "#75A78F" : screenFaint
+    readonly property color screenGlow: "#91E5AA"
+    // Amber marks a selected control. Coral marks the active pattern and the record path.
+    readonly property color amber: "#F6BC58"
+    readonly property color coral: "#EC7958"
     // hardware
     // Skin: "studio" = generated walnut / enamel plate / brass-bezel keys (assets/skin); "classic" = the previous procedural + photo look.
     // One switch, nothing else changes: set to "classic" to revert every skinned element at once.
@@ -39,7 +42,7 @@ QtObject {
     // performance pads under the studio skin: "rubber" | "bakelite" | "glass" | "classic" (the moulded cream cap)
     readonly property string padStyle: "bakelite"
     readonly property color brass: "#DCC896"
-    readonly property color brassHi: "#EADCB8"
+    readonly property color brassHi: "#F2E7CE"
     readonly property color brassLo: "#B09A6C"
     readonly property color woodHi: "#A25E30"
     readonly property color wood: "#7E4522"

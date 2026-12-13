@@ -55,13 +55,19 @@ Item {
             fillMode: Image.Stretch }
         // the cap catches the same top-left light as the plates: a gloss across the crown, a darker lower edge, a lit rim
         Rectangle { anchors.fill: parent; anchors.margins: Theme.u; radius: 5 * Theme.u; opacity: 1 - 0.55 * t.lum; gradient: Gradient { orientation: Gradient.Vertical
-            GradientStop { position: 0; color: "#46FFFFFF" } GradientStop { position: 0.28; color: "#10FFFFFF" } GradientStop { position: 0.6; color: "#00FFFFFF" } GradientStop { position: 1; color: "#30301E08" } } }
+            GradientStop { position: 0; color: "#24FFFFFF" } GradientStop { position: 0.28; color: "#16FFF9EF" } GradientStop { position: 0.6; color: "#22FFF9EF" } GradientStop { position: 1; color: "#38301E08" } } }
         Rectangle { x: 4 * Theme.u; y: 1.2 * Theme.u; width: parent.width - 8 * Theme.u; height: 1.2 * Theme.u; radius: height / 2; color: "#88FFFFFF"; opacity: 1 - 0.4 * t.lum }
+        Rectangle {
+            visible: t.lum > 0.01; opacity: t.lum
+            anchors.fill: parent; anchors.margins: Theme.u
+            radius: 6 * Theme.u; color: "transparent"
+            border.width: Math.max(1, 2 * Theme.u); border.color: Theme.lighter(t.tint, 0.5)
+        }
         // out of scale / unused
         Rectangle { x: 2.5 * Theme.u; y: 2.5 * Theme.u; width: parent.width - 5 * Theme.u; height: parent.height - 5 * Theme.u; radius: 4 * Theme.u; color: "#000000"; opacity: t.dim ? 0.35 : 0 }
         // root / selection index window
         Rectangle { visible: t.accent || t.lit; anchors.horizontalCenter: parent.horizontalCenter; y: 7 * Theme.u; width: 18 * Theme.u; height: 3 * Theme.u; radius: Theme.u
-            color: t.lit ? "#FFF8E6" : t.tint; border.color: "#33000000"; border.width: 0.5 * Theme.u }
+            color: t.lit ? "#FFF8E6" : Theme.coral; border.color: "#33000000"; border.width: 0.5 * Theme.u }
         Column { anchors.centerIn: parent; anchors.verticalCenterOffset: 1 * Theme.u; spacing: 1 * Theme.u
             Text { anchors.horizontalCenter: parent.horizontalCenter; text: t.label; visible: t.label.length > 0; color: t.inkOn
                 font.family: Theme.sans; font.bold: true; font.pixelSize: t.labelSize; horizontalAlignment: Text.AlignHCenter

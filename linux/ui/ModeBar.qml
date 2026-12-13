@@ -8,7 +8,7 @@ Plate {
     signal pick(string mode)
     radius: 8 * Theme.u
     screws: true
-    readonly property color lit: "#86EAD3"      // the lit-key teal
+    readonly property color lit: Theme.amber
     readonly property var modes: [
         { key: "SEQ", glyph: "grid" }, { key: "PLAY", glyph: "play" }, { key: "MOD", glyph: "wave" }, { key: "ENGINE", glyph: "gear" },
         { key: "FX", glyph: "dots" }, { key: "MIX", glyph: "sliders" }, { key: "SCALE", glyph: "keys" }, { key: "PTRN", glyph: "grid" } ]
@@ -23,8 +23,8 @@ Plate {
                 dark: true; active: mb.current === modelData.key; tint: mb.lit
                 onClicked: mb.pick(modelData.key)
                 Row { anchors.centerIn: parent; spacing: 9 * Theme.u
-                    ModeGlyph { kind: modelData.glyph; size: 22 * Theme.u; ink: mb.current === modelData.key ? "#0B2B27" : Theme.screenInk; anchors.verticalCenter: parent.verticalCenter }
-                    Text { text: modelData.key; color: mb.current === modelData.key ? "#0B2B27" : Theme.screenInk; font.family: Theme.sans; font.bold: true; font.pixelSize: 14 * Theme.u; font.letterSpacing: 1.2 * Theme.u; anchors.verticalCenter: parent.verticalCenter }
+                    ModeGlyph { kind: modelData.glyph; size: 22 * Theme.u; ink: mb.current === modelData.key ? Theme.ink : Theme.screenInk; anchors.verticalCenter: parent.verticalCenter }
+                    Text { text: modelData.key; color: mb.current === modelData.key ? Theme.ink : Theme.screenInk; font.family: Theme.sans; font.bold: true; font.pixelSize: 14 * Theme.u; font.letterSpacing: 1.2 * Theme.u; anchors.verticalCenter: parent.verticalCenter }
                 }
             }
         }
