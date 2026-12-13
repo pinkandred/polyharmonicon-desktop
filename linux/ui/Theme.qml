@@ -8,8 +8,8 @@ QtObject {
     property real u: 1                       // px per design unit; bound by Main.qml
     // The finish belongs to this desktop, independent of songs and transport.
     readonly property Settings preferences: Settings {
-        location: StandardPaths.writableLocation(StandardPaths.AppConfigLocation) + "/polyharmonicon-faceplate.ini"
-        property string finish: "Orbit"
+        location: StandardPaths.writableLocation(StandardPaths.AppConfigLocation) + "/polyharmonicon-rose.ini"
+        property string finish: "Rosette"
     }
     readonly property var finishes: [
         { name: "Orbit", shell: "#C2BBD5", glass: "#211B32", key: "#F6F2E9", root: "#CBC1EB", lamp: "#E1FC53", light: "#E4FF60", reel: "#E9E5F2", note: "#F598A0" },
@@ -17,14 +17,14 @@ QtObject {
         { name: "Lagoon", shell: "#8DD2C5", glass: "#142D4B", key: "#EFF9F0", root: "#98DDDA", lamp: "#FF9B70", light: "#95F7E8", reel: "#C5F2E8", note: "#FFCB76" },
         { name: "Sorbet", shell: "#F5A799", glass: "#431E37", key: "#FFECD9", root: "#FFBB91", lamp: "#FFE979", light: "#FFDF86", reel: "#FFD4BB", note: "#89E2D0" },
         { name: "Glacier", shell: "#B1CFF3", glass: "#172554", key: "#F4F7FF", root: "#94B8FC", lamp: "#8EFAEB", light: "#97FFF1", reel: "#DEECFE", note: "#FBABDA" },
-        { name: "Nocturne", shell: "#182943", glass: "#071525", key: "#E6E7DD", root: "#80CBC9", lamp: "#FFB489", light: "#93F5E8", reel: "#D48A61", note: "#7DE2D7" }
+        { name: "Rosette", shell: "#500C17", glass: "#200F17", key: "#FFEAC2", root: "#80CBC9", lamp: "#FFB95F", light: "#FFDB90", reel: "#D48A61", note: "#F39A6F" }
     ]
     readonly property var finish: finishes.find(f => f.name === preferences.finish) || finishes[0]
     readonly property bool orbit: finish.name === "Orbit"
-    readonly property bool night: finish.name === "Nocturne"
+    readonly property bool night: finish.name === "Rosette"
     readonly property color panelPrint: night ? "#F6D6B9" : ink
-    readonly property color panelDetail: night ? "#B6D5E2" : inkSoft
-    readonly property color shell: night ? "#A9BFD0" : finish.shell
+    readonly property color panelDetail: night ? "#F3CD99" : inkSoft
+    readonly property color shell: night ? "#DEB58A" : finish.shell
     readonly property color keyFace: finish.key
     readonly property color rootFace: finish.root
     readonly property color darkKey: orbit ? "#49415C" : lighter(petrolLo, 0.16)

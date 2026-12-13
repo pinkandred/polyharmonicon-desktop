@@ -29,7 +29,7 @@ Item {
         readonly property real avail: height - (hdr.y + hdr.height + 2 * Theme.u) - 10 * Theme.u
         MelodicRoll { id: roll; compact: ws.expand < 0.5
             x: 12 * Theme.u; y: hdr.y + hdr.height + 2 * Theme.u; width: parent.width - 24 * Theme.u
-            height: well.avail * (0.50 * (1 - ws.expand)) + (well.avail - ws.bottomH - 10 * Theme.u) * ws.expand
+            height: (well.avail - 40*Theme.u) * (1 - ws.expand) + (well.avail - ws.bottomH - 10 * Theme.u) * ws.expand
             newLen: ws.newLen; newVel: ws.newVel
             st: ws.st; sel: ws.sel; onSelect: (s) => ws.select(s); onCall: (n, a) => ws.call(n, a) }
 
@@ -40,31 +40,6 @@ Item {
             st: ws.st; onCall: (n, a) => ws.call(n, a)
             opacity: Math.max(0, 1 - ws.expand * 2.2); visible: opacity > 0.01
         }
-        // ---- PLAY: performance pads ----
-        Item {
-            id: padArea
-            x: 12 * Theme.u; y: genBar.y + genBar.height + 6 * Theme.u; width: parent.width - 24 * Theme.u
-            height: Math.max(0, parent.height - y - 10 * Theme.u)
-            opacity: Math.max(0, 1 - ws.expand * 2.2); visible: opacity > 0.01
-            readonly property real gap: (Theme.studio && Theme.padStyle !== "classic" ? 5 : 7) * Theme.u
-            readonly property real pw: (width - 7 * gap) / 8
-            readonly property real ph: (Math.max(1, height) - 3 * gap) / 4
-            Repeater {
-                model: 32
-                PadTile {
-                    objectName: "melPad" + index
-                    readonly property int r: Math.floor(index / 8)
-                    readonly property int c: index % 8
-                    readonly property var info: (dk.perf.rows && dk.perf.rows[r]) ? dk.perf.rows[r][c] : ({ name: "", root: false, "in": true })
-                    x: c * (padArea.pw + padArea.gap); y: r * (padArea.ph + padArea.gap); width: padArea.pw; height: padArea.ph
-                    tint: ws.tc; label: info.name; labelSize: Math.max(10, 15 * Theme.u); dim: info["in"] === false; accent: info.root === true
-                    sub: info.root === true ? "root" : ""
-                    onDown: ws.call("padDown", [["mel", r, c]])
-                    onUp: ws.call("padUp", [["mel", r, c]])
-                }
-            }
-        }
-
         // ---- SEQ: detail controls ----
         Item {
             id: seqBottom

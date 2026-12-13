@@ -18,21 +18,12 @@ Plate {
         // ---- logo + wordmark ----
         Item {
             Layout.fillWidth: true; Layout.minimumWidth: 200 * Theme.u; Layout.fillHeight: true
-            Logo { visible: !Theme.night; x: 4*Theme.u; size: 68*Theme.u; anchors.verticalCenter: parent.verticalCenter }
-            Item {
-                visible: Theme.night; width: 74*Theme.u; height: width; anchors.verticalCenter: parent.verticalCenter
-                Repeater {
-                    model: 3
-                    Rectangle { anchors.centerIn: parent; width: parent.width*0.94; height: width*0.42
-                        radius: height/2; rotation: 60*index; color: "transparent"; border.color: "#F3BD96"; border.width: Math.max(1,1.6*Theme.u) }
-                }
-                Rectangle { anchors.centerIn: parent; width: 15*Theme.u; height: width; radius: width/2; color: Theme.lcd }
-            }
+            Logo { visible: true; ink: Theme.panelPrint; x: 4*Theme.u; size: 68*Theme.u; anchors.verticalCenter: parent.verticalCenter }
             Column {
                 x: 88*Theme.u; width: parent.width-x; anchors.verticalCenter: parent.verticalCenter; spacing: 2*Theme.u
                 Text { width: parent.width; text: Theme.night ? "Polyharmonicon" : "polyharmonicon"; font.family: Theme.night ? "serif" : Theme.sans; font.italic: Theme.night; font.bold: !Theme.night
                     color: Theme.panelPrint; font.letterSpacing: (Theme.night ? -1 : -2)*Theme.u; font.pixelSize: 48*Theme.u; fontSizeMode: Text.HorizontalFit; minimumPixelSize: 8 }
-                Text { text: Theme.night ? "N O C T U R N E     /     A S T R A" : "SYNTHESIS   +   SEQUENCE   +   TAPE"; color: Theme.panelDetail; font.family: Theme.mono
+                Text { text: Theme.night ? "R O S E T T E    •    A S T R A" : "SYNTHESIS   +   SEQUENCE   +   TAPE"; color: Theme.panelDetail; font.family: Theme.mono
                     width: parent.width; font.pixelSize: 11*Theme.u; font.letterSpacing: 1.9*Theme.u; fontSizeMode: Text.HorizontalFit; minimumPixelSize: 6 }
             }
         }

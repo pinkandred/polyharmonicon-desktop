@@ -131,12 +131,6 @@ Window {
             Image { anchors.fill: parent; anchors.margins: 9*u; source: "assets/physical/phosphor-grain.png"; fillMode: Image.Tile; opacity: 0.055 }
         }
     }
-    Rectangle { x: m; y: bodyY - g/2; width: centerX + centerW - m; height: Math.max(1,u); color: "#715F5377" }
-    Rectangle { x: centerX + centerW + g/2; y: m; width: Math.max(1,u); height: win.height - 2*m; color: "#715F5377" }
-    Rectangle {
-        visible: Theme.night; anchors.fill: parent; anchors.margins: 11*u
-        radius: 16*u; color: "transparent"; border.color: "#986F59"
-    }
     // Flush slotted fasteners, clear of the playable area.
     Repeater {
         model: 4
@@ -160,30 +154,77 @@ Window {
         }
     }
     // ---- layout (design units × u) ----
-    readonly property real m: 30*u
-    readonly property real g: 16*u
-    readonly property real leftW: 252*u
-    readonly property real strumW: 94*u
-    readonly property real tapeW: 254*u
-    readonly property real topH: 98*u
-    readonly property real bodyY: m + topH + g
-    readonly property real bodyH: height - bodyY - m
-    readonly property real centerX: m + leftW + strumW + 2*g
-    readonly property real centerW: width - m - tapeW - g - centerX
-    readonly property real stageY: modeBar.y + modeBar.height + g
-    TopBar { id: topBar; x: m; y: m; width: centerX + centerW - m; height: topH; st: win.st; onCall: (n,a) => win.call(n,a) }
-    TracksPanel { id: tracks; x: m; y: bodyY; width: leftW; height: bodyH * 0.536; st: win.st; onCall: (n,a) => win.call(n,a) }
-    PatternsPanel { id: patterns; x: m; y: tracks.y + tracks.height + g; width: leftW; height: bodyY + bodyH - y; st: win.st; onCall: (n,a) => win.call(n,a) }
-    StrumStrip { x: m + leftW + g; y: bodyY; width: strumW; height: bodyH; st: win.st; onCall: (n,a) => win.call(n,a) }
-    TapePanel { meters: panel.meters; x: win.width - m - tapeW; y: m; width: tapeW; height: win.height - 2*m; st: win.st; onCall: (n,a) => win.call(n,a) }
-    ModeBar { id: modeBar; x: centerX; y: bodyY; width: centerW; height: 58*u; st: win.st; current: win.uiMode; onPick: (k) => win.uiMode = k }
+    readonly property real m: 28*u
+    readonly property real g: 14*u
+    readonly property real bodyY: 130*u
+    readonly property real bodyH: height-bodyY-110*u
+    readonly property bool radial: uiMode==="PLAY" && st.trackType==="melodic"
+    readonly property real diameter: Math.min(bodyH, width-1010*u)
+    readonly property real centerX: m+104*u+(radial ? diameter+g : 0)
+    readonly property real centerW: width-m-centerX
+    readonly property real stageY: bodyY
+    TopBar { x:m; y:20*u; width:win.width-2*m; height:96*u; st:win.st; onCall:(n,a)=>win.call(n,a) }
+    StrumStrip { x:m; y:bodyY; width:90*u; height:bodyH; st:win.st; onCall:(n,a)=>win.call(n,a) }
+    Loader {
+        active: win.radial
+        x: m+104*u; y: bodyY+(bodyH-height)/2; width: diameter; height: width
+        sourceComponent: Component {
+            Image {
+                id: rose
+                source: "assets/rose.jpg"; mipmap:true
+                Repeater {
+                    model:32
+                    Item {
+                        objectName:"melPad"+index
+                        readonly property int row: Math.floor(index/8)
+                        readonly property int col: index%8
+                        readonly property var note: win.dk.perf.rows?.[row]?.[col]
+                        readonly property real angle: (index%16+(index<16 ? 0 : 0.5))*Math.PI/8
+                        readonly property real distance: rose.width*(index<16 ? 0.395 : 0.258)
+                        width: rose.width*(index<16 ? 0.124 : 0.096); height: width
+                        x: rose.width*0.495+distance*Math.sin(angle)-width/2
+                        y: rose.height*0.493-distance*Math.cos(angle)-height/2
+                        scale: press.pressed ? 0.93 : 1
+                        Behavior on scale { NumberAnimation { duration: 45 } }
+                        Image { anchors.fill: parent; source:"assets/ivory.png"; mipmap:true }
+                        Rectangle { anchors.centerIn: parent; width:parent.width*0.8; height:width; radius:width/2
+                            color: press.pressed ? "#EBFF9A21" : parent.note?.root ? "#82F28843" : "transparent" }
+                        Text { anchors.centerIn:parent; text:parent.note?.name || ""; font.family:Theme.sans; font.bold:true
+                            color:"#401117"; font.pixelSize:parent.width*0.26 }
+                        MouseArea {
+                            id:press; anchors.fill:parent
+                            onPressed: win.call("padDown",[["mel",parent.row,parent.col]])
+                            onReleased: win.call("padUp",[["mel",parent.row,parent.col]])
+                            onCanceled: win.call("padUp",[["mel",parent.row,parent.col]])
+                        }
+                    }
+                }
+                Item {
+                    anchors.centerIn:parent; width:parent.width*0.43; height:width
+                    visible:win.st.playing && win.playCol>=0
+                    rotation:win.playCol*22.5
+                    Rectangle { anchors.horizontalCenter:parent.horizontalCenter; width:11*u; height:width; radius:width/2; color:"#FFF3BC"; border.color:"#A35306" }
+                }
+            }
+        }
+    }
+    PatternsPanel { x:centerX; y:bodyY+bodyH-198*u; width:centerW; height:100*u; st:win.st; onCall:(n,a)=>win.call(n,a) }
+    TracksPanel { x:centerX; y:bodyY+bodyH-88*u; width:centerW; height:88*u; st:win.st; onCall:(n,a)=>win.call(n,a) }
+    ModeBar { x:m; y:win.height-85*u; width:win.width-2*m-195*u; height:60*u; st:win.st; current:win.uiMode; onPick:(k)=>win.uiMode=k }
+    KeyButton { objectName:"deckOpen"; anchors.right:parent.right; anchors.rightMargin:m; y:win.height-80*u
+        width:176*u; height:50*u; text:"SR–1   /   TAPE"; active:win.dk.tape.on; onClicked:deck.open() }
+    Popup {
+        id:deck; x:win.width-width-m; y:10*u; width:282*u; height:win.height-20*u; padding:12*u; modal:true; focus:true
+        background:Rectangle { radius:12*u; color:Theme.finish.shell; border.color:Theme.brass }
+        contentItem:TapePanel { meters:panel.meters; st:win.st; onCall:(n,a)=>win.call(n,a) }
+    }
 
     // the instrument's own short read-out ("COPIED", "PASTED", "MUTATE"…): a small pill over the workspace, then gone
     Rectangle {
         id: toast
         readonly property string txt: (st.overlay && st.overlay.label) ? st.overlay.label + (st.overlay.value ? "  ·  " + st.overlay.value : "") : ""
         visible: txt.length > 0
-        x: centerX + (centerW - width) / 2; y: bodyY + bodyH - height - 8 * u; z: 40
+        x: centerX + (centerW - width) / 2; y: bodyY + bodyH - 210*u - height - 8 * u; z: 40
         width: toastText.implicitWidth + 28 * u; height: 28 * u; radius: 14 * u
         color: Theme.alpha("#04191B", 0.92); border.color: Theme.brass; border.width: Math.max(1, u)
         Text { id: toastText; anchors.centerIn: parent; text: toast.txt; color: Theme.brassHi; font.family: Theme.mono; font.bold: true; font.pixelSize: 12 * u; font.letterSpacing: 1 * u }
@@ -193,7 +234,7 @@ Window {
     // ---- the morphing workspace ----
     Item {
         id: stage
-        x: centerX; y: stageY; width: centerW; height: bodyY + bodyH - stageY
+        x: centerX; y: stageY; width: centerW; height: bodyH-210*u
         Workspace { anchors.fill: parent; st: win.st; uiMode: win.uiMode; sel: win.sel
             onSelect: (s) => win.sel = s; onOpenEngine: win.uiMode = "ENGINE"; onOpenFx: (t, sl) => { win.call("deskTrack", [t]); win.uiMode = "FX"; win.call("deskFxSelect", [sl]) }; onCall: (n, a) => win.call(n, a) }
     }

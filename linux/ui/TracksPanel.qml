@@ -10,44 +10,33 @@ Plate {
     radius: 8 * Theme.u
     readonly property real pad: 12 * Theme.u
 
-    Text { x: tp.pad + 2 * Theme.u; y: 9 * Theme.u; text: "01   TRACKS"; color: Theme.panelPrint; font.family: Theme.sans; font.bold: true; font.pixelSize: 15 * Theme.u; font.letterSpacing: 1.5 * Theme.u }
+    Text { x: tp.pad + 2 * Theme.u; y: 9 * Theme.u; text: "02   TRACKS"; color: Theme.panelPrint; font.family: Theme.sans; font.bold: true; font.pixelSize: 15 * Theme.u; font.letterSpacing: 1.5 * Theme.u }
     KeyButton { objectName: "trackPage"; anchors.right: parent.right; anchors.rightMargin: tp.pad; y: 5 * Theme.u; width: 78 * Theme.u; height: 24 * Theme.u; fontSize: 11 * Theme.u
         dark: dk.trackPage === 0; active: dk.trackPage === 1; tint: Theme.brass; text: "PAGE " + (dk.trackPage + 1) + (dk.trackPage === 0 ? " ▾" : " ▴")
         onClicked: tp.call("deskTrackPage", []) }
 
-    Column {
-        x: tp.pad; y: 36 * Theme.u; spacing: 4 * Theme.u
+    Row {
+        x:tp.pad; y:38*Theme.u; spacing:5*Theme.u
         Repeater {
-            model: 8
-            delegate: Item {
-                id: row
-                objectName: "trk" + index
-                readonly property int trk: dk.trackPage * 8 + index              // the track this selector addresses on the current page
-                readonly property var ti: dk.tracks[trk]
-                readonly property bool sel: st.track === trk
-                readonly property color tc: Theme.track[trk]
-                width: tp.width - 2 * tp.pad; height: (tp.height - 117*Theme.u)/8
-                Rectangle {
-                    anchors.fill: parent; radius: 4 * Theme.u
-                    gradient: Gradient { orientation: Gradient.Vertical
-                        GradientStop { position: 0; color: row.sel ? Theme.petrolHi : (rowMa.containsMouse ? Theme.creamHi : Theme.lighter(Theme.shell,0.52)) }
-                        GradientStop { position: 1; color: row.sel ? Theme.petrolDeep : Theme.lighter(Theme.shell,0.12) } }
-                    border.color: row.sel ? Theme.ink : Theme.shellShadow; border.width: row.sel ? Math.max(1.5, Theme.u * 1.5) : 1
+            model:8
+            KeyButton {
+                readonly property int trk: dk.trackPage*8+index
+                readonly property var info:dk.tracks[trk]
+                objectName:"trk"+trk
+                width:(tp.width-2*tp.pad-35*Theme.u)/8; height:46*Theme.u
+                active:tp.st.track===trk; dark:true
+                opacity:info.muted ? 0.5 : 1
+                onClicked:tp.call("deskTrack",[trk])
+                Column { anchors.centerIn:parent
+                    Text { text:(trk+1)+" "+info.name; color:active ? Theme.ink : Theme.screenInk; font.family:Theme.sans; font.bold:true; font.pixelSize:11*Theme.u }
+                    Text { text:info.engine; color:active ? Theme.ink : Theme.track[trk]; font.family:Theme.mono; font.pixelSize:10*Theme.u }
                 }
-                Text { x: 9 * Theme.u; anchors.verticalCenter: parent.verticalCenter; text: row.trk + 1; color: row.sel ? Theme.amber : Theme.ink; font.family: Theme.sans; font.bold: true; font.pixelSize: 12 * Theme.u }
-                Rectangle { x: 30 * Theme.u; anchors.verticalCenter: parent.verticalCenter; width: 10 * Theme.u; height: 10 * Theme.u; radius: 5 * Theme.u
-                    color: row.tc; border.color: Theme.darker(row.tc, 0.4); border.width: 1; opacity: row.ti.muted ? 0.35 : 1 }
-                Text { x: 52 * Theme.u; anchors.verticalCenter: parent.verticalCenter; text: row.ti.name
-                    color: row.sel ? Theme.creamHi : Theme.ink; opacity: row.ti.muted ? 0.45 : 1; font.family: Theme.sans; font.bold: row.sel; font.pixelSize: 12.5 * Theme.u; font.letterSpacing: 0.8 * Theme.u }
-                Text { anchors.right: parent.right; anchors.rightMargin: 9 * Theme.u; anchors.verticalCenter: parent.verticalCenter; text: row.ti.engine
-                    color: row.sel ? Theme.lcd : Theme.inkSoft; font.family: Theme.narrow; font.pixelSize: 10.5 * Theme.u; font.letterSpacing: 0.6 * Theme.u }
-                MouseArea { id: rowMa; anchors.fill: parent; hoverEnabled: true; onClicked: tp.call("deskTrack", [row.trk]) }
             }
         }
     }
     // octave
     Item {
-        anchors.bottom: parent.bottom; anchors.bottomMargin: 12 * Theme.u; x: tp.pad; width: parent.width - 2 * tp.pad; height: 34 * Theme.u
+        x: (parent.width-width)/2; width: 235*Theme.u; height: 34 * Theme.u
         readonly property bool pitched: st.trackType === "melodic" || st.trackType === "chord"
         Text { anchors.verticalCenter: parent.verticalCenter; text: "OCTAVE"; color: Theme.panelPrint; opacity: parent.pitched ? 1 : 0.4
             font.family: Theme.sans; font.bold: true; font.pixelSize: 12 * Theme.u; font.letterSpacing: 1 * Theme.u }

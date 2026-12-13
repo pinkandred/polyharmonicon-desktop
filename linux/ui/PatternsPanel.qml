@@ -10,14 +10,14 @@ Plate {
     radius: 8 * Theme.u
     readonly property real pad: 12 * Theme.u
 
-    Text { x: pp.pad + 2 * Theme.u; y: 9 * Theme.u; text: "02   PATTERNS"; color: Theme.panelPrint; font.family: Theme.sans; font.bold: true; font.pixelSize: 15 * Theme.u; font.letterSpacing: 1.5 * Theme.u }
+    Text { x: pp.pad + 2 * Theme.u; y: 9 * Theme.u; text: "01   PATTERNS"; color: Theme.panelPrint; font.family: Theme.sans; font.bold: true; font.pixelSize: 15 * Theme.u; font.letterSpacing: 1.5 * Theme.u }
 
     Grid {
         id: cards
         x: pp.pad; y: 36 * Theme.u
-        columns: 4; spacing: 6 * Theme.u
-        readonly property real cw: (pp.width - 2 * pp.pad - 3 * spacing) / 4
-        readonly property real ch: (pp.height - 149*Theme.u)/4
+        columns: 16; spacing: 6 * Theme.u
+        readonly property real cw: (pp.width - 2 * pp.pad - 15 * spacing) / 16
+        readonly property real ch: 58*Theme.u
         Repeater {
             model: 16
             delegate: Item {
@@ -76,9 +76,9 @@ Plate {
     }
     Grid {
         id: ops
-        x: pp.pad; y: cards.y + 4 * cards.ch + 3 * 6 * Theme.u + 12 * Theme.u
-        columns: 2; spacing: 8 * Theme.u
-        readonly property real bw: (pp.width - 2 * pp.pad - spacing) / 2
+        x: pp.width-width-pp.pad; y:0
+        columns: 4; spacing: 8 * Theme.u
+        readonly property real bw: 102*Theme.u
         Repeater {
             model: [["COPY", "copy"], ["DUPLICATE", "duplicate"], ["PASTE", "paste"], ["MUTATE", "mutate"]]
             KeyButton { physical: !Theme.studio && modelData[1] !== "mutate"; dark: Theme.studio && modelData[1] === "mutate"; objectName: "op-" + modelData[1]; width: ops.bw; height: (Theme.studio ? 30 : 27) * Theme.u; text: modelData[0]; fontSize: 10.5 * Theme.u
